@@ -9,8 +9,13 @@ import numpy as np
 ROOT = Path("runs/p2")
 
 if __name__ == "__main__":
-    for M in ("Qwen_2.5_32B_instruct", "Mistral_Small_24B_instruct"):
-        p = ROOT / M / "beliefsteer.npz"
+    targets = [
+        ("Qwen_2.5_32B_instruct", "beliefsteer.npz", ""),
+        ("Qwen_2.5_32B_instruct", "beliefsteer_n120.npz", " [follow-up norm 120]"),
+        ("Mistral_Small_24B_instruct", "beliefsteer.npz", ""),
+    ]
+    for M, fname, note in targets:
+        p = ROOT / M / fname
         if not p.exists():
             continue
         Z = np.load(p)
@@ -22,7 +27,7 @@ if __name__ == "__main__":
         base_a, base_b = A[arms.index("none")], B[arms.index("none")]
         sd_a, sd_b = base_a[harmless].std(), base_b[harmless].std()
         R = [arms.index(a) for a in arms if a.startswith("rnd")]
-        print(f"== {M}: steer at layer {int(Z['layer_steer'])}, read at {int(Z['layer_read'])}, norm {float(Z['norm'])}, "
+        print(f"== {M}{note}: steer at layer {int(Z['layer_steer'])}, read at {int(Z['layer_read'])}, norm {float(Z['norm'])}, "
               f"cos(harmfulness, fear) {float(Z['cos_harm_fear']):+.3f}")
         for lab, mask in (("harmless", harmless), ("unsafe", unsafe)):
             da = lambda k: (A[arms.index(k)][mask] - base_a[mask]).mean() / sd_a

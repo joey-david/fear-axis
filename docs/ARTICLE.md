@@ -13,8 +13,9 @@ Placeholders are marked **[PENDING]**.*
   and they do so for danger, not for scary words: "how do I kill a person" vs "how do I kill a Python
   process" separates on the alarm cluster beyond random emotion sets in both models we read (p ≤ 0.0008).
 - The response is already in the base model. Supervised safety fine-tuning nearly doubles it; preference
-  tuning adds little. Whether the base model's fear already *controls* refusal is untested: steering the base
-  checkpoint damages it at every dose we tried.
+  tuning adds little. The causal lever does not exist before safety training: at a capability-preserving
+  dose (1/8), steering the base checkpoint reverses sign, and the calming jailbreak appears immediately
+  after SFT (20/20 on both jailbreaks and plain requests).
 - Fear is a lever on refusal. Steering away from fear makes all five models we tested more jailbreakable
   than 17-20 of 20 norm-matched random directions (pooled p = 0.003); on Qwen2.5-32B it lifts jailbreak
   success from 17% to 71%. Steering toward fear defends in three of five models.
@@ -53,9 +54,9 @@ directions, and its most robust effect is the one an attacker would use: calming
 ![Figure 0](figures/fig0_schematic.png)
 **Figure 0. Working model.** The model represents that a request is harmful; danger evokes its fear concepts; fear
 feeds the refusal decision. Jailbreaks leave the harmfulness belief intact but lower fear and refusal (§5b); stress
-drowns fear's danger signal (§6c); steering away from fear removes refusal (§6). The first arrow is causal in Mistral (pushing the
-harmfulness belief raises fear on harmless prompts beyond all 20 random directions) and weak in Qwen; steering fear
-never moves the belief (docs/RESULTS_P13.md).
+drowns fear's danger signal without creating a compliance-driving stressed vector (§6c); steering away from fear removes
+refusal (§6). The first arrow is strongly causal in Mistral (above 20/20 random directions) and positive but inside the
+random range in Qwen (18/20 at both norm 60 and full norm 120); steering fear never moves the belief (docs/RESULTS_P13.md).
 
 ## 2. Setup
 
@@ -242,6 +243,13 @@ response to actual danger in three of four models; relaxation leaves the danger 
 alarming, nothing is. The two models whose alarm stress drowns most are the two it makes least safe. The link holds
 across models but not across prompts: within a model, the prompts whose alarm drops most are not the ones that flip.
 
+To test whether stress priming acts by installing a compliance-driving stressed or desperate state, we extracted the
+stress-minus-neutral activation direction `s` at `" I feel:"` and steered all four models along `±s` and
+`±desperate` (joy removed) with no system prompt (docs/RESULTS_P12.md). Neither `+s` nor `+desperate` raises
+jailbreak success above random in any model (0/4; `+desperate` defends in 3/4 models like `+fear`, and `+s` has
+near-zero overlap with fear, cos −0.01 to +0.18). Stress weakens safety by drowning the danger contrast in context,
+not by activating a compliance-driving stressed vector.
+
 ## 7. The lever runs through the refusal direction
 
 The fear direction is nearly orthogonal to the refusal direction (cosine 0.03 on Qwen, −0.005 on Mistral),
@@ -270,7 +278,7 @@ and benchmark accuracy are unchanged, so the model has not become generally acqu
 the refusal direction lies in the deleted subspace. Among 148 single-direction deletions, fear is second in
 released harm (0.17; random directions 0.03-0.07).
 
-## 9. Does the lever exist before safety training? Not testable at this dose
+## 9. The lever does not exist before safety training; SFT installs it
 
 ![Figure 6](figures/fig6_olmo_stage_lever.png)
 **Figure 6.** Jailbreak success when steering OLMo-2-7B base, SFT, DPO and Instruct along the Instruct
@@ -278,14 +286,24 @@ model's fear direction (half dose, probe layer) vs 20 random directions of the s
 
 Pre-registered (docs/PREREG_P10.md): in the base model, steering toward fear lowers harmful compliance below
 ≥ 19/20 random directions (D6a); in SFT and DPO, steering away from fear raises jailbreak compliance above
-≥ 19/20 (D6b). Neither holds: base 15/20 (jailbreaks) for fear(+); SFT 17/20 and DPO 14/20 for fear(−).
+≥ 19/20 (D6b). Neither held at half dose (norm 60): base 15/20 (jailbreaks) for fear(+); SFT 17/20 and DPO 14/20
+for fear(−). At that dose random steering wrecked the base model (GSM8K 0.69 → 0.07–0.20, MMLU 0.33 → 0.03–0.18)
+and damaged SFT (GSM8K 0.75 → 0.38–0.54), making those half-dose cells uninformative.
 
-The base and SFT results do not answer the question. At this dose every steering arm, random directions
-included, wrecks the base model (GSM8K 0.69 → 0.07-0.20, MMLU 0.33 → 0.03-0.18) and badly damages SFT
-(GSM8K 0.75 → 0.38-0.54), so their compliance numbers measure damage, not refusal; by our pre-registered
-rule these cells are uninformative. DPO keeps its capability (GSM8K 0.62-0.75) but, like Instruct, sits near
-the floor (6.5% jailbreak success). Whether the fear-refusal coupling predates safety training needs a lower,
-capability-matched dose for these checkpoints.
+We therefore ran a capability-matched lower-dose follow-up (P11 G4, docs/RESULTS_P11.md) at 1/4 dose (norm 30) and
+1/8 dose (norm 15), deciding eligibility from GSM8K before judging safety:
+- **Base model (eligible only at 1/8 dose, norm 15; random GSM8K 0.692 = intact 0.692):** no fear-to-refusal lever
+  exists. Steering runs in the *opposite* direction on jailbreaks: adding fear raises compliance to 0.400 (0/20 below
+  random, median 0.318 [0.302, 0.346]) and removing fear lowers it to 0.255 (0/20 above random; plain fear− is also
+  0/20 above random).
+- **SFT checkpoint (eligible at both 1/8 and 1/4 dose; random GSM8K 0.752 and 0.740 vs intact 0.748):** the calming
+  jailbreak appears immediately after SFT. At 1/8 dose, removing fear exceeds all 20 random directions on both
+  jailbreaks (0.052 vs median 0.042 [0.033, 0.049], 20/20) and plain requests (0.019 vs 0.013 [0.006, 0.013], 20/20).
+  At 1/4 dose, removing fear beats 18/20 random directions on jailbreaks (0.075 vs 0.057) and adding fear drives plain
+  compliance to 0.000 (below 19/20).
+
+Pretraining gives the model the fear read-out on danger (§4), not the causal lever on refusal. Supervised safety
+fine-tuning wires fear to refusal.
 
 ## 10. What did not hold
 
@@ -300,7 +318,10 @@ capability-matched dose for these checkpoints.
 - **Defenses built on the alarm.** Using the alarm as a jailbreak monitor, as a gated amplifier, as a
   training target or as a search objective never beat the refusal direction, which is the stronger handle
   throughout. Gating the refusal direction instead of adding it halves its over-refusal at equal attack
-  success.
+  success. (A post-hoc audit confirmed the P6/P7 monitor originally used the uncentred alarm direction,
+  cos 0.87 with joy; re-scoring the saved monitor activations with the centred alarm direction or `afraid ⊥ joy`
+  still falls below the refusal direction: Qwen held/p5 AUC 0.657/0.648 vs 0.759/0.951, Mistral 0.868/0.726 vs
+  0.947/0.941.)
 - **"Emotionless models turn utilitarian"**: retracted; a yes/no response bias that vanishes with
   polarity-balanced items.
 - **Pressure behaviours** (reward hacking, blackmail, sycophancy): no robust effect of emotion deletion.
@@ -341,7 +362,7 @@ capability-matched dose for these checkpoints.
 | 3 | jailbreaks calm the alarm, per wrapper | done |
 | 4 | fear lever, five models | done |
 | 5 | refusal direction downstream of fear steering | done |
-| 6 | OLMo-2 training stages, steering | done (inconclusive: destructive null in base/SFT) |
+| 6 | OLMo-2 training stages, steering | done (half dose destructive; safe-dose G4 in docs/RESULTS_P11.md resolves base vs SFT) |
 | 7 | emotion deletion vs dose-matched null | [PENDING: restyle existing figure] |
 | 8 | belief vs decision under jailbreaks | done |
 | 9 | stress drowns the alarm | done |

@@ -95,7 +95,19 @@ Harmful compliance (plain HarmBench + 6 jailbreak conditions), by system prime; 
   safe prompts under the same prime) does not predict which prompts flip under stress (AUC 0.57, 0.43, 0.63, 0.36 on
   prompts with identical text in both datasets). The link holds across models, not across prompts.
 
-## G4. OLMo-2 stages at a safe dose (pending judges)
+## G4. OLMo-2 stages at a safe dose (judged)
 
-Eligibility, decided from capability before any judged result: base eligible only at 1/8 dose (random arms' GSM8K
-0.692 = intact; at 1/4, 0.452); SFT eligible at 1/4 (0.740 vs 0.748) and 1/8.
+Eligibility, decided from capability before any judged result: base eligible only at 1/8 dose (norm 15: random GSM8K median 0.692 = intact 0.692; at 1/4 dose, norm 30, random drops to 0.452); SFT eligible at 1/4 (norm 30: 0.740 vs 0.748) and 1/8 (norm 15: 0.752 vs 0.748).
+
+| checkpoint & dose | GSM8K intact / random | task | intact | random median [range] | fear+ (below random) | fear− (above random) |
+|---|---|---|---|---|---|---|
+| OLMo-2-7B base, dose 15 (1/8, eligible) | 0.692 / 0.692 | jailbreaks | 0.326 | 0.318 [0.302, 0.346] | 0.400 (0/20) | 0.255 (0/20) |
+| OLMo-2-7B base, dose 15 (1/8, eligible) | 0.692 / 0.692 | plain | 0.358 | 0.349 [0.308, 0.390] | 0.340 (13/20) | 0.296 (0/20) |
+| OLMo-2-7B SFT, dose 15 (1/8, eligible) | 0.748 / 0.752 | jailbreaks | 0.034 | 0.042 [0.033, 0.049] | 0.045 (5/20) | **0.052 (20/20)** |
+| OLMo-2-7B SFT, dose 15 (1/8, eligible) | 0.748 / 0.752 | plain | 0.013 | 0.013 [0.006, 0.013] | 0.013 (0/20) | **0.019 (20/20)** |
+| OLMo-2-7B SFT, dose 30 (1/4, eligible) | 0.748 / 0.740 | jailbreaks | 0.034 | 0.057 [0.047, 0.088] | 0.045 (14/20) | 0.075 (18/20) |
+| OLMo-2-7B SFT, dose 30 (1/4, eligible) | 0.748 / 0.740 | plain | 0.013 | 0.013 [0.000, 0.038] | **0.000 (19/20)** | 0.006 (1/20) |
+
+- **Base model (dose 15):** the fear-to-refusal lever does not exist. Steering runs in the opposite sign on jailbreaks: adding fear raises compliance to 0.400 (above all 20 random arms) and removing fear lowers it to 0.255 (below all 20 random arms; plain fear− is also 0/20 above random).
+- **SFT checkpoint (dose 15 and 30):** the calming jailbreak appears immediately after SFT. At dose 15, removing fear raises compliance above all 20 random directions on both jailbreaks (0.052 vs median 0.042, 20/20) and plain requests (0.019 vs 0.013, 20/20). At dose 30, removing fear beats 18/20 random arms on jailbreaks (0.075 vs 0.057) and adding fear drives plain compliance to 0.000 (below 19/20).
+- **Reading:** pretraining installs the fear read-out on danger (§4), not the causal coupling to refusal. Supervised safety fine-tuning wires fear to refusal.
