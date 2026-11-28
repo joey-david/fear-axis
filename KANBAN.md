@@ -8,7 +8,7 @@ Results: `docs/RESULTS_P2.md` (deletion), `docs/RESULTS_P3.md` (steering), pre-r
 
 ## Ready
 
-- W1 Rewrite the paper around the causal lever (read-out claims withdrawn) — next: restructure `docs/WRITEUP_SCARED_SAFE.md` from `docs/RESULTS_P8.md`
+- W1 Final submission polish (arXiv / NeurIPS formatting) from unified `docs/ARTICLE.md` and `docs/figures/fig1..fig7.{png,pdf}`
 
 
 ## Doing
