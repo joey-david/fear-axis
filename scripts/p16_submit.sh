@@ -25,8 +25,8 @@ clamp)
     js=""
     for row in "$Q j2_fear_m45 clp_q45 2" "$Q p14_alarmres_m45 clp_q45ar 2" "$Q j2_fear_m120 clp_q120 2" "$M j2_fear_m60 clp_mis 1"; do
         read -r m k pre g <<<"$row"
-        a=$(submit "p16-$pre-a" $D 02:00:00 "$g" "" "p2 clamp --model $m --steer-key $k --clamp-mode paired --clamp-prefix $pre --clamp-arms unclamped,ref,rnd0 --batch 32")
-        b=$(submit "p16-$pre-b" $D 02:00:00 "$g" "" "p2 clamp --model $m --steer-key $k --clamp-mode paired --clamp-prefix $pre --clamp-arms rnd1,rnd2,rnd3,rnd4 --batch 32")
+        a=$(submit "p16-$pre-a" $D 02:00:00 "$g" "" "p2 clamp --model $m --steer-key $k --clamp-mode paired --n-random 5 --clamp-prefix $pre --clamp-arms unclamped,ref,rnd0 --batch 32")
+        b=$(submit "p16-$pre-b" $D 02:00:00 "$g" "" "p2 clamp --model $m --steer-key $k --clamp-mode paired --n-random 5 --clamp-prefix $pre --clamp-arms rnd1,rnd2,rnd3,rnd4 --batch 32")
         js="$js:$a:$b"; echo "$pre: $a $b"
     done
     only=""; for pre in clp_q45 clp_q45ar clp_q120; do for x in unclamped ref rnd0 rnd1 rnd2 rnd3 rnd4; do only="$only,${pre}_$x"; done; done

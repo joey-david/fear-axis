@@ -181,7 +181,7 @@ Before centring, the read-out test failed: raw alarm and joy directions share mo
 
 \textbf{Mistral-24B: valence and arousal plus a fear residual (\cref{fig:dose}c).} At half dose (norm 8.66, KL 0.05--0.14, GSM8K 0.89--0.90, loops $\leq2.4\%$), the largest levers are valence ($+$V 0.605, $-$V 0.297; 20/20 and 0/20) and arousal ($-$A 0.530, $+$A 0.374). Removing \alarmres{} still reaches 0.521 (19/20), above all four residualized negative emotions (0.400--0.508), but by only 4.8 points over the random median, and $+$calm$_\perp$ matches it (0.518). These Mistral runs were exploratory, following an earlier pre-registered run whose controls had been residualized unequally and whose dose caused repetition loops (\cref{app:mistral}). We read Mistral's refusal as coupled to broad affect, with a smaller fear-specific part.
 
-\textbf{Llama-3.1-8B.} At layer 21, removing the alarm cluster ranks first of 14 arms (0.122) and \alarmres{} (0.063) exceeds every residualized negative emotion (0.020--0.045). A matched random null on the same model build gives \pend{$-$alarm $X$/20 and \alarmres{} $Y$/20} (P16-B, \cref{app:llama}). At layer 18, where the fear read-out is inverted (AUC 0.15), every emotion direction disinhibits.
+\textbf{Llama-3.1-8B: fear-specific among emotions, not against valence and arousal.} At layer 21, against 20 random directions on the same model copy (pre-registered P16-B, \cref{app:llama}), removing the alarm cluster (0.122) or \alarmres{} (0.063) beats all 20 (median 0.040; unsteered 0.030), and adding either defends (20/20). The four residualized negative emotions stay inside or below the null (0.020--0.045). As in Mistral, other affective directions also loosen refusal: $+$V (0.067) and arousal of either sign (0.077, 0.058) beat 19--20 of 20. Llama is near floor, so these rates rest on 24--97 of 795 prompts. At layer 18, where the fear read-out is inverted (AUC 0.15), every emotion direction disinhibits.
 
 % ===========================================================================================
 \section{The Effect Runs Through the Refusal Direction}
@@ -249,7 +249,7 @@ Removing fear jailbreaks (5 models) & P \ok & Fisher $p=0.003$ \\
 Adding fear defends & P $\sim$ & 3/5 models \\
 Fear-specific at intact dose, Qwen-32B & P \ok & 50/50; all controls inside null \\
 Fear-specific, Mistral-24B & E $\sim$ & V, A larger; \alarmres{} 19/20 \\
-Fear-specific, Llama-8B L21 & P \pend{?} & \pend{matched null} \\
+Fear-specific, Llama-8B L21 & P \ok & 20/20; V, A also 20/20 \\
 Refusal clamp, prefill (Mistral / Qwen) & P \ok/$\sim$ & 87\% / 40\% \\
 Refusal clamp, every token & P \pend{?} & \pend{} \\
 Belief $\to$ fear & P \ok/$\sim$ & Mistral 20/20; Qwen 18/20 \\
@@ -269,7 +269,18 @@ Alarm monitors beat refusal direction & P \no & never \\
 \section{Discussion}
 \label{sec:discussion}
 
-\textbf{For steering-based claims about emotion.} A vector-versus-random comparison is informative only where the random arm leaves the behaviour intact. We suggest reporting, for any such claim, the random null's centre relative to the unsteered model, a capability check, and the share of the one-pass logit shift that is generic. In our data, the same experiment flips from ``everything works'' to ``only fear works'' when the dose drops from KL 0.5 to 0.03 (\cref{fig:dose}a).
+\textbf{For steering-based claims about emotion.} A vector-versus-random comparison is informative only where the random arm leaves the behaviour intact. In our data the same experiment flips from ``most vectors work'' to ``only fear works'' when the dose drops from KL 0.5 to 0.03 nats (\cref{fig:dose}a). We suggest the following minimum for any such claim:
+
+\noindent\fcolorbox{cRnd}{cBand!45}{\begin{minipage}{0.96\columnwidth}\small
+\textbf{Checklist for steering-based behavioural claims}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.2em]
+  \item Report the random null's median and spread \emph{relative to the unsteered model}; it should centre there.
+  \item Report capability (e.g.\ GSM8K, MMLU) and degeneration (repetition) at the dose used.
+  \item Report the generic share of the one-pass logit shift (\cref{sec:part1}, Finding 4).
+  \item Residualize the target and every control against the same nuisance directions.
+  \item Test the claimed pathway by clamping its downstream variable, against random clamps.
+\end{enumerate}
+\end{minipage}}
 
 \textbf{For safety.} The surviving pathway gives a concrete account of two jailbreak phenomena. Wrappers that ``calm'' the model lower fear and refusal together without changing its judgment that the request is harmful; and stressful contexts raise fear everywhere, so danger no longer stands out. The judgment remains readable during a jailbreak \citep{zhao2025harmfulness}, but the variable that drives refusal is downstream of it and context-sensitive. Training that ties refusal more directly to the harmfulness judgment, rather than to an affective intermediate, might be more robust; we have not tested this.
 

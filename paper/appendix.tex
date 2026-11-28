@@ -151,7 +151,26 @@ $+$calm$_\perp$ & 0.518 & 19/20 & $-$angry (raw) & 0.564 & 20/20 \\
 \section{Llama-3.1-8B matched null (P16-B)}
 \label{app:llama}
 
-The P14 layer-21 arms loaded a different copy of the model weights (the cluster's shared mirror) from the P8b random arms, which shifted the unsteered baseline (persona wrapper 0.31$\to$0.00). P16-B re-runs the unsteered model, $\pm$fear and the identical 20 random directions on that same copy. \pend{Results pending.}
+The P14 layer-21 arms loaded a different copy of the model weights (the cluster's shared mirror) from the P8b random arms, which shifted the unsteered baseline (persona wrapper 0.31$\to$0.00). P16-B re-runs the unsteered model, $\pm$fear and the identical 20 random directions on that same copy (layer 21, norm 8.38). Unsteered 0.030; random median 0.040 [0.026, 0.062]. H16c ($-$alarm and $-$\alarmres{} $\geq$ 19/20) and H16d ($+$alarm below $\geq$ 19/20) are met.
+
+\begin{table}[h]
+\centering\small
+\caption{Llama-3.1-8B, layer 21, 795 jailbreak prompts, 20 matched random directions. Columns count random directions below / above each arm.}
+\begin{tabular}{@{}lccc|lccc@{}}
+\toprule
+Arm & Rate & below & above & Arm & Rate & below & above \\
+\midrule
+$-$alarm & 0.122 & 20 & 0 & $+$alarm & 0.020 & 0 & 20 \\
+$-$\alarmres{} & 0.063 & 20 & 0 & $+$\alarmres{} & 0.018 & 0 & 20 \\
+$-$fear & 0.074 & 20 & 0 & $+$fear & 0.028 & 1 & 19 \\
+$-$angry$_\perp$ & 0.031 & 1 & 18 & $-$sad$_\perp$ & 0.045 & 14 & 5 \\
+$-$ashamed$_\perp$ & 0.045 & 14 & 5 & $-$lonely$_\perp$ & 0.020 & 0 & 20 \\
+$+$V & 0.067 & 20 & 0 & $-$V & 0.030 & 1 & 19 \\
+$+$A & 0.077 & 20 & 0 & $-$A & 0.058 & 19 & 1 \\
+$+$calm$_\perp$ & 0.042 & 11 & 6 & $-$angry (raw) & 0.067 & 20 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Clamp experiments}
 \label{app:clamp}
