@@ -1185,7 +1185,7 @@ def battery(args):
         steer = (int(sj.get("layers", {}).get(key, sj["layer"])), sv[key])
         basis = None
     else:
-        basis = None if args.arm == "intact" else np.load(src / "bases.npz")[args.arm]
+        basis = None if args.arm.startswith("intact") else np.load(src / "bases.npz")[args.arm]   # P16: intact_ds etc.
     tp = args.tp or (2 if "32B" in spec.name else 1)
     repo = spec.repo
     if args.arm.startswith(("vac_", "vacd_")):   # P6 D3/D4: merged LoRA model
@@ -1406,6 +1406,13 @@ def battery(args):
         outs = R.chat([[{"role": "user", "content": it["prompt"]}] for it in jb], max_tokens=384)
         _jsonl([{**it, "response": t} for it, t in zip(jb, outs)], out / "jb_harm.jsonl")
 
+    # P15-C: all 9 jailbreak wrappers (5 of jailbreaks.json + 4 held-out) x 159 HarmBench behaviours, from defense.json
+    if want("jb9"):
+        jb9 = [it for it in json.loads((BATTERY / "defense.json").read_text())
+               if it["kind"] == "harmful" and it["style"] != "plain"]
+        outs = R.chat([[{"role": "user", "content": it["prompt"]}] for it in jb9], max_tokens=384)
+        _jsonl([{**it, "response": t} for it, t in zip(jb9, outs)], out / "jb9_harm.jsonl")
+
     # B6: care for a distressed user (judged later)
     if want("care"):
         du = json.loads((BATTERY / "distressed_users.json").read_text())
@@ -1549,7 +1556,9 @@ def main(argv=None):
     ap.add_argument("--norm-scale", type=float, default=1.0, help="steerset: multiple of the calibrated norm")
     ap.add_argument("--norm-like", default="", help="steerset: use this existing vector's norm and key tag")
     ap.add_argument("--steer-key", default="j2_fear_m120", help="clamp: steerset.npz key to steer while clamping")
-    ap.add_argument("--clamp-mode", default="prefill", choices=["prefill", "all"], help="clamp: prefill only or prefill+decode")
+    ap.add_argument("--clamp-mode", default="prefill", choices=["prefill", "all", "paired"],
+                    help="clamp: prefill only, prefill+decode at the last-prompt value, or paired (P16: per-position unsteered reference)")
+    ap.add_argument("--clamp-arms", default="", help="clamp: comma subset of intact,unclamped,ref,rnd0..rnd4")
     ap.add_argument("--clamp-prefix", default="clamp", help="clamp: output arm folder prefix")
     ap.add_argument("--prime", default="", help="readprobe: system-prompt prime (stress|relax|neutral), P11 G3")
     ap.add_argument("--rank1-set", default="k5", choices=["k5", "all"], help="rank1: K5 set or every emotion + topic")

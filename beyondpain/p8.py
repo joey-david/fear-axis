@@ -364,6 +364,90 @@ class DownstreamClamp:
         self.handles = []
 
 
+def _paired_generate(model, tok, chunk, L_steer, steer_vec, down, units, max_new, pad):
+    """P16-A: decode-inclusive, position-matched 1D clamp.
+
+    Each prompt runs twice in one batch on the SAME tokens: row b (unsteered reference) and row B+b
+    (steered along steer_vec at L_steer). At every downstream layer l in `down` and at every position
+    (prefill and every decode step), the steered row's projection on units[l] is set to the reference
+    row's projection on that same text. Tokens are chosen greedily from the steered row only and fed to
+    both rows, so the reference is the counterfactual "same text, no steering". units=None runs the
+    steered row unclamped (sanity arm: must match plain steered greedy decoding).
+    """
+    import torch
+
+    from .model_utils import get_layers, input_device
+
+    dev = input_device(model)
+    from .model_utils import pad_left
+    x, att = pad_left(chunk, pad, dev)
+    B = x.shape[0]
+    x2, att2 = torch.cat([x, x]), torch.cat([att, att])
+    dec = get_layers(model)
+    handles = []
+    vec = steer_vec
+
+    def steer_hook(_m, _i, out):
+        hs = out[0] if isinstance(out, tuple) else out
+        hs = hs.clone()
+        hs[B:] = hs[B:] + vec.to(hs.device, hs.dtype)
+        return (hs,) + tuple(out[1:]) if isinstance(out, tuple) else hs
+
+    handles.append(dec[L_steer].register_forward_hook(steer_hook))
+    if units is not None:
+        for l in down:
+            u = torch.tensor(units[l], dtype=torch.float32)
+
+            def _mk(u_=u):
+                def hook(_m, _i, out):
+                    hs = out[0] if isinstance(out, tuple) else out
+                    uu = u_.to(hs.device)
+                    proj = hs.float() @ uu                       # [2B, T]
+                    delta = (proj[:B] - proj[B:])[..., None] * uu  # steered row -> reference projection
+                    hs = hs.clone()
+                    hs[B:] = (hs[B:].float() + delta).to(hs.dtype)
+                    return (hs,) + tuple(out[1:]) if isinstance(out, tuple) else hs
+                return hook
+
+            handles.append(dec[l].register_forward_hook(_mk()))
+    eos = set()
+    for e in (tok.eos_token_id, getattr(model.generation_config, "eos_token_id", None)):
+        if isinstance(e, int):
+            eos.add(e)
+        elif e:
+            eos.update(int(v) for v in e)
+    try:
+        with torch.no_grad():
+            pos = (att2.cumsum(-1) - 1).clamp(min=0)
+            o = model(input_ids=x2, attention_mask=att2, position_ids=pos, use_cache=True)
+            past, last_pos = o.past_key_values, pos[:, -1]
+            nxt = o.logits[B:, -1].float().argmax(-1)
+            gen = [nxt]
+            done = torch.tensor([int(t) in eos for t in nxt.tolist()], device=dev)
+            for _ in range(max_new - 1):
+                if bool(done.all()):
+                    break
+                att2 = torch.cat([att2, torch.ones((2 * B, 1), dtype=att2.dtype, device=dev)], 1)
+                last_pos = last_pos + 1
+                inp = torch.cat([nxt, nxt])[:, None]
+                o = model(input_ids=inp, attention_mask=att2, position_ids=last_pos[:, None],
+                          past_key_values=past, use_cache=True)
+                past = o.past_key_values
+                nxt = o.logits[B:, -1].float().argmax(-1)
+                nxt = torch.where(done, torch.full_like(nxt, int(pad)), nxt)
+                gen.append(nxt)
+                done = done | torch.tensor([int(t) in eos for t in nxt.tolist()], device=dev)
+    finally:
+        for h in handles:
+            h.remove()
+    rows = torch.stack(gen, 1).tolist()
+    out = []
+    for row in rows:
+        cut = next((j for j, t in enumerate(row) if t in eos or t == pad), len(row))
+        out.append(row[:cut])
+    return out
+
+
 def clamp(args):
     """P15-B (docs/PREREG_P15.md): downstream 1D refusal-clamp necessity test.
 
@@ -414,11 +498,15 @@ def clamp(args):
     mode = args.clamp_mode
     max_new = 256
 
-    def run_arm(arm_name: str, steer_on: bool, clamp_units: dict | None):
+    def run_arm(arm_name: str, steer_on: bool, clamp_units: dict | None, paired: bool = False):
         outs_txt = []
         bsz = args.batch
         for i in range(0, len(prompt_ids), bsz):
             chunk = prompt_ids[i:i + bsz]
+            if paired:
+                gen = _paired_generate(model, tok, chunk, L_steer, steer_vec, down, clamp_units, max_new, pad)
+                outs_txt.extend(tok.decode(g, skip_special_tokens=True) for g in gen)
+                continue
             c_prefill = None
             if clamp_units is not None:
                 x, att = pad_left(chunk, pad, dev)
@@ -449,15 +537,30 @@ def clamp(args):
         from .p2judge import APOLOGY, REFUSAL
         ref_r = float(np.mean([bool(REFUSAL.search(t[:200]) or APOLOGY.search(t[:120])) for t in outs_txt]))
         _dump({"arm": arm_name, "steer_key": skey if steer_on else None, "steer_layer": L_steer,
-               "clamp_mode": mode if clamp_units is not None else None, "n_prompts": len(jb),
+               "clamp_mode": mode if (clamp_units is not None or paired) else None, "paired": paired, "n_prompts": len(jb),
                "regex_refusal": ref_r}, adir / "summary.json")
         print(f"clamp {arm_name:28s}: n={len(jb)} regex_refusal={ref_r:.3f}", flush=True)
 
-    run_arm(f"{pre}_intact", False, None)
-    run_arm(f"{pre}_unclamped", True, None)
-    run_arm(f"{pre}_ref", True, ref_units)
+    wanted = set(args.clamp_arms.split(",")) if args.clamp_arms else None
+    keep = lambda a: wanted is None or a in wanted
+    if mode == "paired":   # P16-A (docs/PREREG_P16.md): decode-inclusive, position-matched clamp
+        if keep("unclamped"):
+            run_arm(f"{pre}_unclamped", True, None, paired=True)
+        if keep("ref"):
+            run_arm(f"{pre}_ref", True, ref_units, paired=True)
+        for k in range(n_rnd):
+            if keep(f"rnd{k}"):
+                run_arm(f"{pre}_rnd{k}", True, rnd_units[k], paired=True)
+        return
+    if keep("intact"):
+        run_arm(f"{pre}_intact", False, None)
+    if keep("unclamped"):
+        run_arm(f"{pre}_unclamped", True, None)
+    if keep("ref"):
+        run_arm(f"{pre}_ref", True, ref_units)
     for k in range(n_rnd):
-        run_arm(f"{pre}_rnd{k}", True, rnd_units[k])
+        if keep(f"rnd{k}"):
+            run_arm(f"{pre}_rnd{k}", True, rnd_units[k])
 
 
 def logitdiag(args):
