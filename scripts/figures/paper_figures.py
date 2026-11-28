@@ -358,12 +358,12 @@ def mediation():
     out = {}
     for x, (lab, M, pf, pp) in enumerate(cfg):
         it = rate(M, f"{pf or 'cl_q45'}_intact")
-        un = rate(M, f"{pp}_unclamped") or (rate(M, f"{pf}_unclamped") if pf else None)
-        gain = None if un is None else un - it
         ax.plot([x - 0.36, x + 0.36], [0, 0], color=C["ink"], lw=0.5)
-        bars = [("prefill", rate(M, f"{pf}_ref") if pf else None, rates(M, [f"{pf}_rnd{k}" for k in range(5)]) if pf else np.array([]), -0.13),
-                ("paired", rate(M, f"{pp}_ref"), rates(M, [f"{pp}_rnd{k}" for k in range(5)]), 0.13)]
-        for name, ref, rr, dx in bars:
+        bars = [("prefill", rate(M, f"{pf}_unclamped") if pf else None, rate(M, f"{pf}_ref") if pf else None,
+                 rates(M, [f"{pf}_rnd{k}" for k in range(5)]) if pf else np.array([]), -0.13),
+                ("paired", rate(M, f"{pp}_unclamped"), rate(M, f"{pp}_ref"), rates(M, [f"{pp}_rnd{k}" for k in range(5)]), 0.13)]
+        for name, un, ref, rr, dx in bars:
+            gain = None if un is None else un - it
             if ref is None or gain is None or gain <= 0:
                 continue
             cut = (un - ref) / gain
@@ -378,15 +378,16 @@ def mediation():
                     va="bottom" if cut >= 0 else "top", fontsize=5.4, color=C["defend"], fontweight="bold")
             out[(lab, name)] = (cut, rc)
     ax.axhline(70, color=C["fear"], lw=0.6, ls=":")
-    ax.text(3.45, 71, "pre-registered\n70% bar", fontsize=5.0, color=C["fear"], ha="right", va="bottom")
+    ax.text(1.5, 72, "70% bar", fontsize=5.0, color=C["fear"], ha="center", va="bottom")
     ax.set_xticks(range(len(cfg)), [c[0] for c in cfg], fontsize=5.5)
     ax.set_ylabel("% of jailbreak gain removed")
-    ax.set_ylim(-35, 118)
+    ax.set_ylim(-40, 158)
+    ax.set_yticks([-25, 0, 25, 50, 75, 100])
     h = [plt.Rectangle((0, 0), 1, 1, fc=C["defend_soft"], ec=C["defend"], hatch="////", lw=0.4),
          plt.Rectangle((0, 0), 1, 1, fc=C["defend"]),
          plt.Line2D([], [], ls="", marker="o", ms=2.5, color=C["rnd_dark"])]
     ax.legend(h, ["clamp r, prefill only", "clamp r, every token (paired)", "clamp random z ⊥ r"],
-              loc="upper left", fontsize=5.2, ncol=1, borderaxespad=0.1)
+              loc="upper right", fontsize=5.2, ncol=1, borderaxespad=0.1)
     ax.set_title("Clamping one refusal coordinate", loc="left")
     tag(ax, "b", x=-0.12)
 
@@ -445,10 +446,11 @@ def anatomy():
                    label=["harmfulness belief", "fear (alarm)", "refusal"][k] if m == 0 else None)
     ax.axhline(0, color=C["ink"], lw=0.5)
     ax.set_xticks([0, 1], ["Qwen-32B", "Mistral-24B"])
-    ax.set_xlim(-0.5, 2.45)
+    ax.set_xlim(-0.5, 1.5)
+    ax.set_ylim(-2.4, 1.05)
     ax.set_ylabel("harmful-specific shift\nunder jailbreak (SD)")
     ax.set_title("Jailbreaks spare belief")
-    ax.legend(loc="lower right", fontsize=5.2, borderaxespad=0.1, handlelength=0.8)
+    ax.legend(loc="upper center", fontsize=5.2, borderaxespad=0.1, handlelength=0.8, ncol=1)
     tag(ax, "a", x=-0.3)
 
     ax = fig.add_subplot(gs[1])
