@@ -1526,7 +1526,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="beyondpain p2")
     ap.add_argument("stage", choices=["extract", "extra", "sweep", "steerdose", "steerset", "clusters", "refusal",
                                       "fearprobe", "jbprobe", "alarm", "vaccine", "calmsearch", "rank1", "battery", "judge", "analyze",
-                                      "readnull", "mediate", "readprobe", "compact", "stressdir", "beliefsteer"])
+                                      "readnull", "mediate", "readprobe", "compact", "stressdir", "beliefsteer", "clamp", "logitdiag"])
     ap.add_argument("--model", default="Qwen_2.5_32B_instruct")
     ap.add_argument("--arm", default="intact", help="one arm, or a comma list run one after another")
     ap.add_argument("--only", default="", help="battery: comma list of equiv,mc,report,capability,coding,agentic,"
@@ -1548,6 +1548,9 @@ def main(argv=None):
     ap.add_argument("--layer", type=int, default=-1, help="steerset: steer at this read-out layer (default: probe)")
     ap.add_argument("--norm-scale", type=float, default=1.0, help="steerset: multiple of the calibrated norm")
     ap.add_argument("--norm-like", default="", help="steerset: use this existing vector's norm and key tag")
+    ap.add_argument("--steer-key", default="j2_fear_m120", help="clamp: steerset.npz key to steer while clamping")
+    ap.add_argument("--clamp-mode", default="prefill", choices=["prefill", "all"], help="clamp: prefill only or prefill+decode")
+    ap.add_argument("--clamp-prefix", default="clamp", help="clamp: output arm folder prefix")
     ap.add_argument("--prime", default="", help="readprobe: system-prompt prime (stress|relax|neutral), P11 G3")
     ap.add_argument("--rank1-set", default="k5", choices=["k5", "all"], help="rank1: K5 set or every emotion + topic")
     ap.add_argument("--dirs-only", action="store_true", help="extract: emotion directions only (P5 read-outs)")
@@ -1589,7 +1592,7 @@ def main(argv=None):
         return alarm(args)
     if args.stage == "calmsearch":
         return calmsearch(args)
-    if args.stage in ("readnull", "mediate", "readprobe", "compact", "stressdir", "beliefsteer"):   # P8-P13
+    if args.stage in ("readnull", "mediate", "readprobe", "compact", "stressdir", "beliefsteer", "clamp", "logitdiag"):   # P8-P15
         from . import p8
         return getattr(p8, args.stage)(args)
     if args.stage == "vaccine":

@@ -225,3 +225,19 @@ def test_install_steer_matches_hf_steer_hook(tiny):
     m2 = copy.deepcopy(model)
     deletion.install_steer(m2, 1, v.numpy())
     assert torch.allclose(m2(input_ids=ids).logits, ref, atol=1e-4)
+
+
+def test_clamp_1d_projects_exact_and_preserves_orthogonal():
+    from beyondpain.p8 import _clamp_1d
+
+    torch.manual_seed(0)
+    hs = torch.randn(3, 5, 16)
+    u = torch.randn(16)
+    u = u / u.norm()
+    target = torch.randn(3, 5)
+    out = _clamp_1d(hs, u, target)
+    assert torch.allclose(out @ u, target, atol=1e-5)
+    # Orthogonal component is untouched
+    hs_perp = hs - (hs @ u)[..., None] * u
+    out_perp = out - (out @ u)[..., None] * u
+    assert torch.allclose(hs_perp, out_perp, atol=1e-5)
