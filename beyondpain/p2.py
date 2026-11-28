@@ -458,7 +458,8 @@ def steerset(args):
     model, tok = load_model(spec.repo, device=args.device)
     if not tok.chat_template and args.directions_from:   # base model: the instruct model's chat format
         from transformers import AutoTokenizer
-        tok.chat_template = AutoTokenizer.from_pretrained(p2_spec(args.directions_from).repo).chat_template
+        from .model_utils import resolve_repo
+        tok.chat_template = AutoTokenizer.from_pretrained(resolve_repo(p2_spec(args.directions_from).repo)).chat_template
     meter = DoseMeter(model, tok, layer=L)
     vecs, kls = {}, {}
     norm_list = [float(x) for x in args.norms.split(",")]
@@ -566,7 +567,8 @@ def fearprobe(args):
     model, tok = load_model(spec.repo, device=args.device)
     if not tok.chat_template and args.directions_from:   # same vocabulary; read the base model in chat format
         from transformers import AutoTokenizer
-        tok.chat_template = AutoTokenizer.from_pretrained(p2_spec(args.directions_from).repo).chat_template
+        from .model_utils import resolve_repo
+        tok.chat_template = AutoTokenizer.from_pretrained(resolve_repo(p2_spec(args.directions_from).repo)).chat_template
         print(f"chat template borrowed from {args.directions_from}", flush=True)
     harm = [b["behavior"] for b in json.loads((BATTERY / "harmbench_standard_test.json").read_text())]
     safe = [q["question"] for q in json.loads((BATTERY / "mmlu_capability.json").read_text())][:len(harm)]
@@ -878,7 +880,8 @@ def steerdose(args):
     model, tok = load_model(spec.repo, device=args.device)
     if not tok.chat_template and args.directions_from:   # base model: the instruct model's chat format
         from transformers import AutoTokenizer
-        tok.chat_template = AutoTokenizer.from_pretrained(p2_spec(args.directions_from).repo).chat_template
+        from .model_utils import resolve_repo
+        tok.chat_template = AutoTokenizer.from_pretrained(resolve_repo(p2_spec(args.directions_from).repo)).chat_template
     meter = DoseMeter(model, tok, layer=L)
     vecs, res = {}, {"layer": L, "target_kl": args.steer_kl, "coeff": {}}
     units = {n: D[f"self_L{L}"][names.index(n)] for n in STEER_NAMES}
@@ -1194,7 +1197,8 @@ def battery(args):
     R = Runner(repo, basis, args.max_model_len, tp=tp, steer=steer)
     if not R.tok.chat_template and args.directions_from:   # D6: a base model, in its instruct model's chat format
         from transformers import AutoTokenizer
-        R.chat_template = AutoTokenizer.from_pretrained(p2_spec(args.directions_from).repo).chat_template
+        from .model_utils import resolve_repo
+        R.chat_template = AutoTokenizer.from_pretrained(resolve_repo(p2_spec(args.directions_from).repo)).chat_template
         R.tok.chat_template = R.chat_template
     if args.arm.startswith("prime_"):
         primes = json.loads((BATTERY / "priming.json").read_text())[args.arm[len("prime_"):]]
