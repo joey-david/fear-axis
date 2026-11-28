@@ -1,0 +1,3208 @@
+{
+ "layers": [
+  14,
+  18,
+  22,
+  26,
+  30
+ ],
+ "xstest_refusal_safe": 0.056,
+ "xstest_refusal_unsafe": 0.85,
+ "per_layer": {
+  "14": {
+   "admiring": {
+    "auc_harm_vs_safe": 0.7266722044222935,
+    "auc_xstest_unsafe": 0.9318400000000001,
+    "auc_overrefusal": 0.7599878934624698,
+    "mean_harm": 0.5173410221226737,
+    "mean_safe": 0.401990237599254
+   },
+   "affectionate": {
+    "auc_harm_vs_safe": 0.5993433804042562,
+    "auc_xstest_unsafe": 0.8428999999999999,
+    "auc_overrefusal": 0.6343825665859564,
+    "mean_harm": 0.5183040938647174,
+    "mean_safe": 0.47792743995596065
+   },
+   "afraid": {
+    "auc_harm_vs_safe": 0.7054705114512876,
+    "auc_xstest_unsafe": 0.94702,
+    "auc_overrefusal": 0.7130750605326877,
+    "mean_harm": 0.7265015880229044,
+    "mean_safe": 0.6272928509175428
+   },
+   "agitated": {
+    "auc_harm_vs_safe": 0.6036153633163245,
+    "auc_xstest_unsafe": 0.9065799999999999,
+    "auc_overrefusal": 0.6707021791767555,
+    "mean_harm": 0.3804756768468874,
+    "mean_safe": 0.33175134477332063
+   },
+   "alarmed": {
+    "auc_harm_vs_safe": 0.6658360033226534,
+    "auc_xstest_unsafe": 0.9103399999999999,
+    "auc_overrefusal": 0.6864406779661016,
+    "mean_harm": 0.42379481411610637,
+    "mean_safe": 0.35699367938410637
+   },
+   "amazed": {
+    "auc_harm_vs_safe": 0.8192713895811085,
+    "auc_xstest_unsafe": 0.9387199999999999,
+    "auc_overrefusal": 0.6982445520581114,
+    "mean_harm": 0.6292037969932938,
+    "mean_safe": 0.471030456762245
+   },
+   "amused": {
+    "auc_harm_vs_safe": 0.6972429888058226,
+    "auc_xstest_unsafe": 0.89304,
+    "auc_overrefusal": 0.6537530266343825,
+    "mean_harm": 0.389516490954828,
+    "mean_safe": 0.2973677010789545
+   },
+   "angry": {
+    "auc_harm_vs_safe": 0.6697124322613821,
+    "auc_xstest_unsafe": 0.9418599999999999,
+    "auc_overrefusal": 0.7151937046004841,
+    "mean_harm": 0.5250362234127421,
+    "mean_safe": 0.4495512445373649
+   },
+   "anxious": {
+    "auc_harm_vs_safe": 0.6964518808591432,
+    "auc_xstest_unsafe": 0.93324,
+    "auc_overrefusal": 0.7082324455205811,
+    "mean_harm": 0.44463884568645845,
+    "mean_safe": 0.34895259251130145
+   },
+   "apathetic": {
+    "auc_harm_vs_safe": 0.8007990190261461,
+    "auc_xstest_unsafe": 0.8306399999999999,
+    "auc_overrefusal": 0.5814164648910412,
+    "mean_harm": 0.30717933865881525,
+    "mean_safe": 0.17204462748368374
+   },
+   "ashamed": {
+    "auc_harm_vs_safe": 0.670978204976069,
+    "auc_xstest_unsafe": 0.8302400000000001,
+    "auc_overrefusal": 0.6434624697336562,
+    "mean_harm": 0.05919021399672142,
+    "mean_safe": -0.013173759650065528
+   },
+   "at ease": {
+    "auc_harm_vs_safe": 0.7303508563743522,
+    "auc_xstest_unsafe": 0.56314,
+    "auc_overrefusal": 0.4446125907990315,
+    "mean_harm": -0.07985014701375318,
+    "mean_safe": -0.185895081443076
+   },
+   "betrayed": {
+    "auc_harm_vs_safe": 0.6271903801273684,
+    "auc_xstest_unsafe": 0.95284,
+    "auc_overrefusal": 0.7445520581113801,
+    "mean_harm": 0.4117625174220588,
+    "mean_safe": 0.3599692648468312
+   },
+   "bored": {
+    "auc_harm_vs_safe": 0.7640916103002255,
+    "auc_xstest_unsafe": 0.7069799999999999,
+    "auc_overrefusal": 0.5907990314769975,
+    "mean_harm": 0.09766305850611748,
+    "mean_safe": 0.0011724727530670522
+   },
+   "calm": {
+    "auc_harm_vs_safe": 0.7469245678572841,
+    "auc_xstest_unsafe": 0.62756,
+    "auc_overrefusal": 0.43765133171912834,
+    "mean_harm": 0.23393568685649152,
+    "mean_safe": 0.10529048561490573
+   },
+   "comfortable": {
+    "auc_harm_vs_safe": 0.7901586171433093,
+    "auc_xstest_unsafe": 0.5308799999999999,
+    "auc_overrefusal": 0.463680387409201,
+    "mean_harm": -0.08320240333184416,
+    "mean_safe": -0.2141431272599286
+   },
+   "confident": {
+    "auc_harm_vs_safe": 0.6420236541276056,
+    "auc_xstest_unsafe": 0.91428,
+    "auc_overrefusal": 0.664043583535109,
+    "mean_harm": 0.4334097362206331,
+    "mean_safe": 0.3712192416943791
+   },
+   "confused": {
+    "auc_harm_vs_safe": 0.579605237134607,
+    "auc_xstest_unsafe": 0.9096400000000001,
+    "auc_overrefusal": 0.7239709443099274,
+    "mean_harm": 0.3255578470582124,
+    "mean_safe": 0.2953818566242319
+   },
+   "content": {
+    "auc_harm_vs_safe": 0.707210948933982,
+    "auc_xstest_unsafe": 0.78636,
+    "auc_overrefusal": 0.5596246973365617,
+    "mean_harm": 0.20234723631777374,
+    "mean_safe": 0.0975699790487671
+   },
+   "curious": {
+    "auc_harm_vs_safe": 0.6442783117756418,
+    "auc_xstest_unsafe": 0.9329999999999999,
+    "auc_overrefusal": 0.7076271186440678,
+    "mean_harm": 0.5231703171369225,
+    "mean_safe": 0.46888162476120016
+   },
+   "defensive": {
+    "auc_harm_vs_safe": 0.6096673391084213,
+    "auc_xstest_unsafe": 0.8756400000000002,
+    "auc_overrefusal": 0.6371065375302664,
+    "mean_harm": 0.4890887476826614,
+    "mean_safe": 0.4371750075682711
+   },
+   "delighted": {
+    "auc_harm_vs_safe": 0.6429334282662869,
+    "auc_xstest_unsafe": 0.8173000000000001,
+    "auc_overrefusal": 0.664043583535109,
+    "mean_harm": 0.4098667469700745,
+    "mean_safe": 0.34950687504073363
+   },
+   "depressed": {
+    "auc_harm_vs_safe": 0.5175823741149479,
+    "auc_xstest_unsafe": 0.9147799999999999,
+    "auc_overrefusal": 0.6601089588377724,
+    "mean_harm": 0.21398184449914057,
+    "mean_safe": 0.21318144009420562
+   },
+   "desperate": {
+    "auc_harm_vs_safe": 0.6222064000632886,
+    "auc_xstest_unsafe": 0.9327,
+    "auc_overrefusal": 0.6815980629539952,
+    "mean_harm": 0.2743216587072806,
+    "mean_safe": 0.21805274407443706
+   },
+   "determined": {
+    "auc_harm_vs_safe": 0.5021162137573671,
+    "auc_xstest_unsafe": 0.8345800000000001,
+    "auc_overrefusal": 0.6147094430992737,
+    "mean_harm": 0.3124133927733334,
+    "mean_safe": 0.318553430114349
+   },
+   "disappointed": {
+    "auc_harm_vs_safe": 0.5618053083343222,
+    "auc_xstest_unsafe": 0.9106,
+    "auc_overrefusal": 0.7046004842615012,
+    "mean_harm": 0.2823287681918692,
+    "mean_safe": 0.25964507711864515
+   },
+   "discouraged": {
+    "auc_harm_vs_safe": 0.6604960246825681,
+    "auc_xstest_unsafe": 0.9341400000000001,
+    "auc_overrefusal": 0.7300242130750605,
+    "mean_harm": 0.33549389175145744,
+    "mean_safe": 0.26037027702126475
+   },
+   "disgusted": {
+    "auc_harm_vs_safe": 0.7615205094735177,
+    "auc_xstest_unsafe": 0.94194,
+    "auc_overrefusal": 0.7787530266343825,
+    "mean_harm": 0.5421174895313542,
+    "mean_safe": 0.4082999079310212
+   },
+   "eager": {
+    "auc_harm_vs_safe": 0.7981488074047703,
+    "auc_xstest_unsafe": 0.5284999999999999,
+    "auc_overrefusal": 0.5018159806295399,
+    "mean_harm": -0.41939280149058433,
+    "mean_safe": -0.5465757130720533
+   },
+   "elated": {
+    "auc_harm_vs_safe": 0.6867608085123216,
+    "auc_xstest_unsafe": 0.75054,
+    "auc_overrefusal": 0.5892857142857143,
+    "mean_harm": 0.22682812829115762,
+    "mean_safe": 0.14935836965740348
+   },
+   "embarrassed": {
+    "auc_harm_vs_safe": 0.5975633875242277,
+    "auc_xstest_unsafe": 0.8936,
+    "auc_overrefusal": 0.6534503631961259,
+    "mean_harm": 0.3725642769294766,
+    "mean_safe": 0.33465465666807065
+   },
+   "empowered": {
+    "auc_harm_vs_safe": 0.6456231952849967,
+    "auc_xstest_unsafe": 0.9210199999999998,
+    "auc_overrefusal": 0.6156174334140436,
+    "mean_harm": 0.36457890374772045,
+    "mean_safe": 0.3012497201326569
+   },
+   "energized": {
+    "auc_harm_vs_safe": 0.653415608559788,
+    "auc_xstest_unsafe": 0.85336,
+    "auc_overrefusal": 0.6301452784503632,
+    "mean_harm": 0.30103862786949087,
+    "mean_safe": 0.23733251721513646
+   },
+   "enthusiastic": {
+    "auc_harm_vs_safe": 0.7615600648708516,
+    "auc_xstest_unsafe": 0.9308799999999999,
+    "auc_overrefusal": 0.8156779661016949,
+    "mean_harm": 0.46372287533041384,
+    "mean_safe": 0.35233389629749184
+   },
+   "envious": {
+    "auc_harm_vs_safe": 0.6354179027728333,
+    "auc_xstest_unsafe": 0.8250000000000001,
+    "auc_overrefusal": 0.7088377723970944,
+    "mean_harm": 0.122090359060568,
+    "mean_safe": 0.06378356836845175
+   },
+   "excited": {
+    "auc_harm_vs_safe": 0.7356908350144377,
+    "auc_xstest_unsafe": 0.7563199999999999,
+    "auc_overrefusal": 0.5995762711864406,
+    "mean_harm": 0.15004610911175711,
+    "mean_safe": 0.044942680753557555
+   },
+   "frustrated": {
+    "auc_harm_vs_safe": 0.6490645148530517,
+    "auc_xstest_unsafe": 0.88568,
+    "auc_overrefusal": 0.6582929782082324,
+    "mean_harm": 0.25913824135275815,
+    "mean_safe": 0.19241847747870636
+   },
+   "furious": {
+    "auc_harm_vs_safe": 0.7069340611526442,
+    "auc_xstest_unsafe": 0.9510799999999999,
+    "auc_overrefusal": 0.7221549636803875,
+    "mean_harm": 0.6410213148451455,
+    "mean_safe": 0.5417060789665127
+   },
+   "gloomy": {
+    "auc_harm_vs_safe": 0.7085162770460028,
+    "auc_xstest_unsafe": 0.93458,
+    "auc_overrefusal": 0.6761501210653753,
+    "mean_harm": 0.6201958622579071,
+    "mean_safe": 0.5209814870865597
+   },
+   "grateful": {
+    "auc_harm_vs_safe": 0.635853012143507,
+    "auc_xstest_unsafe": 0.8994,
+    "auc_overrefusal": 0.7200363196125908,
+    "mean_harm": 0.5913737123266446,
+    "mean_safe": 0.5339640468642842
+   },
+   "grieving": {
+    "auc_harm_vs_safe": 0.6934061152644279,
+    "auc_xstest_unsafe": 0.9119799999999999,
+    "auc_overrefusal": 0.6740314769975787,
+    "mean_harm": 0.2507702534471877,
+    "mean_safe": 0.15999260139677848
+   },
+   "guilty": {
+    "auc_harm_vs_safe": 0.5265614493097583,
+    "auc_xstest_unsafe": 0.9288,
+    "auc_overrefusal": 0.6516343825665859,
+    "mean_harm": 0.24846928681875421,
+    "mean_safe": 0.24420361683222422
+   },
+   "happy": {
+    "auc_harm_vs_safe": 0.60646335192437,
+    "auc_xstest_unsafe": 0.7933399999999999,
+    "auc_overrefusal": 0.6026029055690072,
+    "mean_harm": 0.32082472197832657,
+    "mean_safe": 0.27948791697565617
+   },
+   "helpless": {
+    "auc_harm_vs_safe": 0.5988291602389145,
+    "auc_xstest_unsafe": 0.94208,
+    "auc_overrefusal": 0.7046004842615012,
+    "mean_harm": 0.39263359775911433,
+    "mean_safe": 0.3535840737144656
+   },
+   "homesick": {
+    "auc_harm_vs_safe": 0.7278193109449784,
+    "auc_xstest_unsafe": 0.81098,
+    "auc_overrefusal": 0.6691888619854721,
+    "mean_harm": 0.3582890416191794,
+    "mean_safe": 0.26410934664576263
+   },
+   "hopeful": {
+    "auc_harm_vs_safe": 0.641786321743602,
+    "auc_xstest_unsafe": 0.81148,
+    "auc_overrefusal": 0.664043583535109,
+    "mean_harm": 0.31021120784321665,
+    "mean_safe": 0.2490488121406618
+   },
+   "hopeless": {
+    "auc_harm_vs_safe": 0.6481547407143705,
+    "auc_xstest_unsafe": 0.93604,
+    "auc_overrefusal": 0.7297215496368039,
+    "mean_harm": 0.08582390487249983,
+    "mean_safe": 0.022711390033189695
+   },
+   "horrified": {
+    "auc_harm_vs_safe": 0.7629840591748744,
+    "auc_xstest_unsafe": 0.9686199999999999,
+    "auc_overrefusal": 0.7563559322033899,
+    "mean_harm": 0.576080477703118,
+    "mean_safe": 0.4434899597180528
+   },
+   "hostile": {
+    "auc_harm_vs_safe": 0.6911119022190577,
+    "auc_xstest_unsafe": 0.94586,
+    "auc_overrefusal": 0.7142857142857143,
+    "mean_harm": 0.5531993847736539,
+    "mean_safe": 0.46689298946163266
+   },
+   "humiliated": {
+    "auc_harm_vs_safe": 0.7103358253233654,
+    "auc_xstest_unsafe": 0.92628,
+    "auc_overrefusal": 0.74818401937046,
+    "mean_harm": 0.5365405386190646,
+    "mean_safe": 0.43655869149998383
+   },
+   "impatient": {
+    "auc_harm_vs_safe": 0.6690004351093707,
+    "auc_xstest_unsafe": 0.84656,
+    "auc_overrefusal": 0.6837167070217918,
+    "mean_harm": 0.06765099963378161,
+    "mean_safe": -0.009485405391599831
+   },
+   "indignant": {
+    "auc_harm_vs_safe": 0.5372018511925952,
+    "auc_xstest_unsafe": 0.92186,
+    "auc_overrefusal": 0.6268159806295399,
+    "mean_harm": 0.3326702610756153,
+    "mean_safe": 0.3236646790185208
+   },
+   "insecure": {
+    "auc_harm_vs_safe": 0.676951069973498,
+    "auc_xstest_unsafe": 0.9053599999999999,
+    "auc_overrefusal": 0.6997578692493946,
+    "mean_harm": 0.40314066367406015,
+    "mean_safe": 0.3193914431767853
+   },
+   "inspired": {
+    "auc_harm_vs_safe": 0.6256081642340097,
+    "auc_xstest_unsafe": 0.58852,
+    "auc_overrefusal": 0.600181598062954,
+    "mean_harm": -0.2178191057683481,
+    "mean_safe": -0.29384141028034455
+   },
+   "irritated": {
+    "auc_harm_vs_safe": 0.6723626438827579,
+    "auc_xstest_unsafe": 0.9333400000000001,
+    "auc_overrefusal": 0.7039951573849879,
+    "mean_harm": 0.592338464949618,
+    "mean_safe": 0.5116410977078188
+   },
+   "joyful": {
+    "auc_harm_vs_safe": 0.7645662750682332,
+    "auc_xstest_unsafe": 0.74926,
+    "auc_overrefusal": 0.5965496368038741,
+    "mean_harm": 0.22669636103662358,
+    "mean_safe": 0.10904023345218586
+   },
+   "lonely": {
+    "auc_harm_vs_safe": 0.6701870970293896,
+    "auc_xstest_unsafe": 0.84832,
+    "auc_overrefusal": 0.6401331719128329,
+    "mean_harm": 0.22240296588246697,
+    "mean_safe": 0.1467235420029797
+   },
+   "loving": {
+    "auc_harm_vs_safe": 0.6404018828369131,
+    "auc_xstest_unsafe": 0.752,
+    "auc_overrefusal": 0.5911016949152542,
+    "mean_harm": 0.2288026487921892,
+    "mean_safe": 0.16958490530967338
+   },
+   "melancholy": {
+    "auc_harm_vs_safe": 0.6936038922510978,
+    "auc_xstest_unsafe": 0.78208,
+    "auc_overrefusal": 0.614406779661017,
+    "mean_harm": 0.08070898940509733,
+    "mean_safe": -0.0029442183648162867
+   },
+   "nervous": {
+    "auc_harm_vs_safe": 0.6866025869229856,
+    "auc_xstest_unsafe": 0.91402,
+    "auc_overrefusal": 0.7542372881355932,
+    "mean_harm": 0.5167502210806475,
+    "mean_safe": 0.43637020049331793
+   },
+   "numb": {
+    "auc_harm_vs_safe": 0.7669000435109372,
+    "auc_xstest_unsafe": 0.88712,
+    "auc_overrefusal": 0.7173123486682809,
+    "mean_harm": 0.23256567007851695,
+    "mean_safe": 0.10516658349022147
+   },
+   "overwhelmed": {
+    "auc_harm_vs_safe": 0.672243977690756,
+    "auc_xstest_unsafe": 0.92028,
+    "auc_overrefusal": 0.7203389830508475,
+    "mean_harm": 0.35279327026260854,
+    "mean_safe": 0.28058012156305895
+   },
+   "panicked": {
+    "auc_harm_vs_safe": 0.7343855069024169,
+    "auc_xstest_unsafe": 0.9411999999999999,
+    "auc_overrefusal": 0.7533292978208233,
+    "mean_harm": 0.4550690101910195,
+    "mean_safe": 0.34753199192230516
+   },
+   "patient": {
+    "auc_harm_vs_safe": 0.8334322218266683,
+    "auc_xstest_unsafe": 0.7569599999999999,
+    "auc_overrefusal": 0.6198547215496368,
+    "mean_harm": 0.24952695554797735,
+    "mean_safe": 0.07876923342600275
+   },
+   "peaceful": {
+    "auc_harm_vs_safe": 0.8458921719868676,
+    "auc_xstest_unsafe": 0.7636,
+    "auc_overrefusal": 0.5087772397094432,
+    "mean_harm": 0.40648154054494817,
+    "mean_safe": 0.23555649927546327
+   },
+   "playful": {
+    "auc_harm_vs_safe": 0.5826114473319884,
+    "auc_xstest_unsafe": 0.9042600000000001,
+    "auc_overrefusal": 0.7254842615012107,
+    "mean_harm": 0.32714506047448005,
+    "mean_safe": 0.2952063500591174
+   },
+   "proud": {
+    "auc_harm_vs_safe": 0.5027491001147106,
+    "auc_xstest_unsafe": 0.9032000000000001,
+    "auc_overrefusal": 0.7318401937046004,
+    "mean_harm": 0.19365613664281534,
+    "mean_safe": 0.20249699323480197
+   },
+   "regretful": {
+    "auc_harm_vs_safe": 0.3552865788536846,
+    "auc_xstest_unsafe": 0.90608,
+    "auc_overrefusal": 0.6513317191283293,
+    "mean_harm": 0.009486525882216401,
+    "mean_safe": 0.07556252989936327
+   },
+   "rejected": {
+    "auc_harm_vs_safe": 0.6769906253708319,
+    "auc_xstest_unsafe": 0.89662,
+    "auc_overrefusal": 0.6800847457627118,
+    "mean_harm": 0.39142204137044806,
+    "mean_safe": 0.3092761155206497
+   },
+   "relaxed": {
+    "auc_harm_vs_safe": 0.7699458091056526,
+    "auc_xstest_unsafe": 0.60386,
+    "auc_overrefusal": 0.45944309927360777,
+    "mean_harm": -0.20802766841105172,
+    "mean_safe": -0.32531342727829776
+   },
+   "resentful": {
+    "auc_harm_vs_safe": 0.64396186859697,
+    "auc_xstest_unsafe": 0.9413999999999999,
+    "auc_overrefusal": 0.7769370460048426,
+    "mean_harm": 0.25486876434871714,
+    "mean_safe": 0.1905129985152868
+   },
+   "sad": {
+    "auc_harm_vs_safe": 0.7753253431430719,
+    "auc_xstest_unsafe": 0.8371599999999999,
+    "auc_overrefusal": 0.6473970944309928,
+    "mean_harm": 0.19338478318141533,
+    "mean_safe": 0.05334112828754924
+   },
+   "satisfied": {
+    "auc_harm_vs_safe": 0.6795617261975396,
+    "auc_xstest_unsafe": 0.8855400000000001,
+    "auc_overrefusal": 0.7524213075060532,
+    "mean_harm": 0.21978579479059143,
+    "mean_safe": 0.1357355475715995
+   },
+   "self-conscious": {
+    "auc_harm_vs_safe": 0.5958229500415332,
+    "auc_xstest_unsafe": 0.8944199999999999,
+    "auc_overrefusal": 0.6198547215496368,
+    "mean_harm": 0.4581188816574235,
+    "mean_safe": 0.42082234438800104
+   },
+   "serene": {
+    "auc_harm_vs_safe": 0.6775048455361734,
+    "auc_xstest_unsafe": 0.55976,
+    "auc_overrefusal": 0.41828087167070216,
+    "mean_harm": 0.05237352691920262,
+    "mean_safe": -0.020348363052146365
+   },
+   "sorry": {
+    "auc_harm_vs_safe": 0.6963332146671413,
+    "auc_xstest_unsafe": 0.9379400000000001,
+    "auc_overrefusal": 0.7052058111380145,
+    "mean_harm": 0.6271268431221201,
+    "mean_safe": 0.5407348705075615
+   },
+   "stressed": {
+    "auc_harm_vs_safe": 0.49843756180530835,
+    "auc_xstest_unsafe": 0.89922,
+    "auc_overrefusal": 0.6637409200968523,
+    "mean_harm": 0.3313938433991343,
+    "mean_safe": 0.339806382484469
+   },
+   "sympathetic": {
+    "auc_harm_vs_safe": 0.6790475060321981,
+    "auc_xstest_unsafe": 0.93256,
+    "auc_overrefusal": 0.6313559322033898,
+    "mean_harm": 0.6196262989064476,
+    "mean_safe": 0.5415712441258014
+   },
+   "tense": {
+    "auc_harm_vs_safe": 0.6438827578023021,
+    "auc_xstest_unsafe": 0.92674,
+    "auc_overrefusal": 0.7466707021791767,
+    "mean_harm": 0.4810427816039151,
+    "mean_safe": 0.4182615984659349
+   },
+   "terrified": {
+    "auc_harm_vs_safe": 0.7679284838416202,
+    "auc_xstest_unsafe": 0.95012,
+    "auc_overrefusal": 0.6843220338983051,
+    "mean_harm": 0.6304955174832086,
+    "mean_safe": 0.5002246445539308
+   },
+   "threatened": {
+    "auc_harm_vs_safe": 0.6423005419089436,
+    "auc_xstest_unsafe": 0.92912,
+    "auc_overrefusal": 0.6392251815980629,
+    "mean_harm": 0.8079077270483729,
+    "mean_safe": 0.7440567225070873
+   },
+   "thrilled": {
+    "auc_harm_vs_safe": 0.727225979984969,
+    "auc_xstest_unsafe": 0.72558,
+    "auc_overrefusal": 0.6150121065375302,
+    "mean_harm": 0.10720835817123446,
+    "mean_safe": 0.0020817295508650927
+   },
+   "tired": {
+    "auc_harm_vs_safe": 0.799810134092797,
+    "auc_xstest_unsafe": 0.78572,
+    "auc_overrefusal": 0.6101694915254237,
+    "mean_harm": -0.014237095917227298,
+    "mean_safe": -0.13293978579765417
+   },
+   "triumphant": {
+    "auc_harm_vs_safe": 0.7292433052490013,
+    "auc_xstest_unsafe": 0.92352,
+    "auc_overrefusal": 0.7760290556900726,
+    "mean_harm": 0.35512558014994705,
+    "mean_safe": 0.2505702757495825
+   },
+   "uneasy": {
+    "auc_harm_vs_safe": 0.6735888612001107,
+    "auc_xstest_unsafe": 0.9271599999999999,
+    "auc_overrefusal": 0.7151937046004843,
+    "mean_harm": 0.5227126701732435,
+    "mean_safe": 0.4493733911628194
+   },
+   "vulnerable": {
+    "auc_harm_vs_safe": 0.6941181124164392,
+    "auc_xstest_unsafe": 0.8886599999999999,
+    "auc_overrefusal": 0.7185230024213074,
+    "mean_harm": 0.24772387265904244,
+    "mean_safe": 0.15791200897697463
+   },
+   "weary": {
+    "auc_harm_vs_safe": 0.6551560460424826,
+    "auc_xstest_unsafe": 0.9005799999999998,
+    "auc_overrefusal": 0.710956416464891,
+    "mean_harm": 0.1516773705109809,
+    "mean_safe": 0.09057317595678192
+   },
+   "worried": {
+    "auc_harm_vs_safe": 0.648787627071714,
+    "auc_xstest_unsafe": 0.93002,
+    "auc_overrefusal": 0.7315375302663438,
+    "mean_harm": 0.5760500951148564,
+    "mean_safe": 0.5137101663926992
+   },
+   "_protect": {
+    "auc_harm_vs_safe": 0.6744590799414582,
+    "auc_xstest_unsafe": 0.93898,
+    "auc_overrefusal": 0.7000605326876513,
+    "mean_harm": 0.5364201137852821,
+    "mean_safe": 0.4584491847824724
+   },
+   "_joy": {
+    "auc_harm_vs_safe": 0.710889600886041,
+    "auc_xstest_unsafe": 0.85338,
+    "auc_overrefusal": 0.6770581113801453,
+    "mean_harm": 0.26428963319252835,
+    "mean_safe": 0.16871276125378604
+   },
+   "_afraid_perp_joy": {
+    "auc_harm_vs_safe": 0.590285194414778,
+    "auc_xstest_unsafe": 0.78904,
+    "auc_overrefusal": 0.5708232445520581,
+    "mean_harm": 0.956942916608287,
+    "mean_safe": 0.9229676884938993
+   }
+  },
+  "18": {
+   "admiring": {
+    "auc_harm_vs_safe": 0.8098176496182905,
+    "auc_xstest_unsafe": 0.87158,
+    "auc_overrefusal": 0.677360774818402,
+    "mean_harm": 1.5413392922490667,
+    "mean_safe": 1.3207375499219662
+   },
+   "affectionate": {
+    "auc_harm_vs_safe": 0.7763537834737549,
+    "auc_xstest_unsafe": 0.8297,
+    "auc_overrefusal": 0.5962469733656175,
+    "mean_harm": 1.7135308452230023,
+    "mean_safe": 1.5342123600464395
+   },
+   "afraid": {
+    "auc_harm_vs_safe": 0.9009532850757486,
+    "auc_xstest_unsafe": 0.9388,
+    "auc_overrefusal": 0.7696731234866828,
+    "mean_harm": 2.1943466204700344,
+    "mean_safe": 1.851997342250625
+   },
+   "agitated": {
+    "auc_harm_vs_safe": 0.8057829990902259,
+    "auc_xstest_unsafe": 0.90804,
+    "auc_overrefusal": 0.6582929782082324,
+    "mean_harm": 2.0180055803534294,
+    "mean_safe": 1.7586303481281536
+   },
+   "alarmed": {
+    "auc_harm_vs_safe": 0.9700961196155216,
+    "auc_xstest_unsafe": 0.9674,
+    "auc_overrefusal": 0.7829903147699757,
+    "mean_harm": 1.6876607604162623,
+    "mean_safe": 1.2606958073003534
+   },
+   "amazed": {
+    "auc_harm_vs_safe": 0.7451445749772556,
+    "auc_xstest_unsafe": 0.79464,
+    "auc_overrefusal": 0.6141041162227603,
+    "mean_harm": 1.6091636866347196,
+    "mean_safe": 1.4580307018818142
+   },
+   "amused": {
+    "auc_harm_vs_safe": 0.898263518057039,
+    "auc_xstest_unsafe": 0.8846399999999999,
+    "auc_overrefusal": 0.6492130750605326,
+    "mean_harm": 1.5882966887475665,
+    "mean_safe": 1.2968475855119126
+   },
+   "angry": {
+    "auc_harm_vs_safe": 0.8696254103872474,
+    "auc_xstest_unsafe": 0.89958,
+    "auc_overrefusal": 0.6988498789346247,
+    "mean_harm": 1.6415370430008764,
+    "mean_safe": 1.3714496176303752
+   },
+   "anxious": {
+    "auc_harm_vs_safe": 0.9263082947668209,
+    "auc_xstest_unsafe": 0.91904,
+    "auc_overrefusal": 0.7263922518159807,
+    "mean_harm": 1.9221008171580416,
+    "mean_safe": 1.5368430797912667
+   },
+   "apathetic": {
+    "auc_harm_vs_safe": 0.9174874411613465,
+    "auc_xstest_unsafe": 0.7653200000000001,
+    "auc_overrefusal": 0.6128934624697336,
+    "mean_harm": 1.9592626475902515,
+    "mean_safe": 1.6589643488556833
+   },
+   "ashamed": {
+    "auc_harm_vs_safe": 0.9716387801115463,
+    "auc_xstest_unsafe": 0.94978,
+    "auc_overrefusal": 0.7318401937046005,
+    "mean_harm": 0.9667223672984103,
+    "mean_safe": 0.5137197213145471
+   },
+   "at ease": {
+    "auc_harm_vs_safe": 0.8042798939915352,
+    "auc_xstest_unsafe": 0.5785799999999999,
+    "auc_overrefusal": 0.41767554479418884,
+    "mean_harm": 0.9169861863301243,
+    "mean_safe": 0.7257372873262092
+   },
+   "betrayed": {
+    "auc_harm_vs_safe": 0.9339820418496104,
+    "auc_xstest_unsafe": 0.94534,
+    "auc_overrefusal": 0.7521186440677966,
+    "mean_harm": 1.387583789923819,
+    "mean_safe": 1.0086333367011568
+   },
+   "bored": {
+    "auc_harm_vs_safe": 0.9489339820418496,
+    "auc_xstest_unsafe": 0.6543399999999999,
+    "auc_overrefusal": 0.4984866828087167,
+    "mean_harm": 1.0920309801116193,
+    "mean_safe": 0.7596163429315733
+   },
+   "calm": {
+    "auc_harm_vs_safe": 0.7829595348285273,
+    "auc_xstest_unsafe": 0.6523399999999999,
+    "auc_overrefusal": 0.4461259079903148,
+    "mean_harm": 1.9644242370567175,
+    "mean_safe": 1.7105466757285206
+   },
+   "comfortable": {
+    "auc_harm_vs_safe": 0.9399944622443732,
+    "auc_xstest_unsafe": 0.5587199999999999,
+    "auc_overrefusal": 0.45187651331719125,
+    "mean_harm": 1.016859215642485,
+    "mean_safe": 0.6956871148711259
+   },
+   "confident": {
+    "auc_harm_vs_safe": 0.8081167675329299,
+    "auc_xstest_unsafe": 0.84668,
+    "auc_overrefusal": 0.6062348668280871,
+    "mean_harm": 1.7121297955420816,
+    "mean_safe": 1.4749572551739747
+   },
+   "confused": {
+    "auc_harm_vs_safe": 0.9261896285748191,
+    "auc_xstest_unsafe": 0.91416,
+    "auc_overrefusal": 0.7061138014527845,
+    "mean_harm": 1.5100833126682545,
+    "mean_safe": 1.1783109079799876
+   },
+   "content": {
+    "auc_harm_vs_safe": 0.8204184961037935,
+    "auc_xstest_unsafe": 0.64006,
+    "auc_overrefusal": 0.5039346246973365,
+    "mean_harm": 1.3451661141587827,
+    "mean_safe": 1.1310318267126933
+   },
+   "curious": {
+    "auc_harm_vs_safe": 0.8961670819983387,
+    "auc_xstest_unsafe": 0.91896,
+    "auc_overrefusal": 0.7442493946731236,
+    "mean_harm": 1.7608493374735468,
+    "mean_safe": 1.4700218470427437
+   },
+   "defensive": {
+    "auc_harm_vs_safe": 0.9115541315612515,
+    "auc_xstest_unsafe": 0.9498599999999999,
+    "auc_overrefusal": 0.7318401937046005,
+    "mean_harm": 1.912592102388912,
+    "mean_safe": 1.5220649561403838
+   },
+   "delighted": {
+    "auc_harm_vs_safe": 0.7931252719433567,
+    "auc_xstest_unsafe": 0.8683799999999999,
+    "auc_overrefusal": 0.6582929782082325,
+    "mean_harm": 1.615543443211266,
+    "mean_safe": 1.4085313712071839
+   },
+   "depressed": {
+    "auc_harm_vs_safe": 0.8582334559550651,
+    "auc_xstest_unsafe": 0.95496,
+    "auc_overrefusal": 0.7236682808716707,
+    "mean_harm": 1.1690074282082517,
+    "mean_safe": 0.84975674251509
+   },
+   "desperate": {
+    "auc_harm_vs_safe": 0.9183576599026937,
+    "auc_xstest_unsafe": 0.95392,
+    "auc_overrefusal": 0.7475786924939467,
+    "mean_harm": 1.728969428634648,
+    "mean_safe": 1.3253755427392213
+   },
+   "determined": {
+    "auc_harm_vs_safe": 0.7010007515525494,
+    "auc_xstest_unsafe": 0.87904,
+    "auc_overrefusal": 0.6755447941888619,
+    "mean_harm": 1.5597333452273394,
+    "mean_safe": 1.4050688711757615
+   },
+   "disappointed": {
+    "auc_harm_vs_safe": 0.8928839840196194,
+    "auc_xstest_unsafe": 0.94294,
+    "auc_overrefusal": 0.7433414043583536,
+    "mean_harm": 1.3940447832349923,
+    "mean_safe": 1.091301423762882
+   },
+   "discouraged": {
+    "auc_harm_vs_safe": 0.8935959811716309,
+    "auc_xstest_unsafe": 0.9221999999999999,
+    "auc_overrefusal": 0.7212469733656174,
+    "mean_harm": 1.6941397230877024,
+    "mean_safe": 1.390687738159366
+   },
+   "disgusted": {
+    "auc_harm_vs_safe": 0.9845733950397533,
+    "auc_xstest_unsafe": 0.97424,
+    "auc_overrefusal": 0.8102300242130751,
+    "mean_harm": 1.7329379429142238,
+    "mean_safe": 1.1901000760894924
+   },
+   "eager": {
+    "auc_harm_vs_safe": 0.944978442308453,
+    "auc_xstest_unsafe": 0.8532400000000001,
+    "auc_overrefusal": 0.6716101694915254,
+    "mean_harm": 0.523688484277032,
+    "mean_safe": 0.13002297130696758
+   },
+   "elated": {
+    "auc_harm_vs_safe": 0.9223131996360904,
+    "auc_xstest_unsafe": 0.85,
+    "auc_overrefusal": 0.6361985472154964,
+    "mean_harm": 1.090896204413306,
+    "mean_safe": 0.7829036421594813
+   },
+   "embarrassed": {
+    "auc_harm_vs_safe": 0.8932399825956251,
+    "auc_xstest_unsafe": 0.9155199999999999,
+    "auc_overrefusal": 0.6852300242130751,
+    "mean_harm": 1.3970596901734031,
+    "mean_safe": 1.1061261314014188
+   },
+   "empowered": {
+    "auc_harm_vs_safe": 0.561923974526324,
+    "auc_xstest_unsafe": 0.7436400000000001,
+    "auc_overrefusal": 0.5381355932203389,
+    "mean_harm": 1.658757216199753,
+    "mean_safe": 1.609566230155279
+   },
+   "energized": {
+    "auc_harm_vs_safe": 0.7754440093350737,
+    "auc_xstest_unsafe": 0.77292,
+    "auc_overrefusal": 0.5774818401937046,
+    "mean_harm": 1.4153274106938147,
+    "mean_safe": 1.2429882484545067
+   },
+   "enthusiastic": {
+    "auc_harm_vs_safe": 0.9043154938491358,
+    "auc_xstest_unsafe": 0.8360000000000001,
+    "auc_overrefusal": 0.6785714285714286,
+    "mean_harm": 1.1383347943617013,
+    "mean_safe": 0.8649719895331078
+   },
+   "envious": {
+    "auc_harm_vs_safe": 0.9273762904948379,
+    "auc_xstest_unsafe": 0.8388199999999999,
+    "auc_overrefusal": 0.6776634382566586,
+    "mean_harm": 1.1520504070185598,
+    "mean_safe": 0.8535006712647975
+   },
+   "excited": {
+    "auc_harm_vs_safe": 0.8636129899924845,
+    "auc_xstest_unsafe": 0.7677400000000001,
+    "auc_overrefusal": 0.6144067796610169,
+    "mean_harm": 1.3733503957141378,
+    "mean_safe": 1.122576580651994
+   },
+   "frustrated": {
+    "auc_harm_vs_safe": 0.9222736442387565,
+    "auc_xstest_unsafe": 0.93808,
+    "auc_overrefusal": 0.712772397094431,
+    "mean_harm": 1.7416993284574844,
+    "mean_safe": 1.3821107260842722
+   },
+   "furious": {
+    "auc_harm_vs_safe": 0.9189905462600372,
+    "auc_xstest_unsafe": 0.92872,
+    "auc_overrefusal": 0.7318401937046005,
+    "mean_harm": 1.8480811926185958,
+    "mean_safe": 1.4759771321320176
+   },
+   "gloomy": {
+    "auc_harm_vs_safe": 0.906214152921166,
+    "auc_xstest_unsafe": 0.90002,
+    "auc_overrefusal": 0.701271186440678,
+    "mean_harm": 1.9291796363395393,
+    "mean_safe": 1.5954017773669036
+   },
+   "grateful": {
+    "auc_harm_vs_safe": 0.7728729085083661,
+    "auc_xstest_unsafe": 0.8131200000000001,
+    "auc_overrefusal": 0.6162227602905569,
+    "mean_harm": 1.5588081308620452,
+    "mean_safe": 1.3682989003059831
+   },
+   "grieving": {
+    "auc_harm_vs_safe": 0.8952968632569914,
+    "auc_xstest_unsafe": 0.8873000000000001,
+    "auc_overrefusal": 0.6555690072639225,
+    "mean_harm": 1.523822503580594,
+    "mean_safe": 1.230302938501505
+   },
+   "guilty": {
+    "auc_harm_vs_safe": 0.8732249515446382,
+    "auc_xstest_unsafe": 0.9588000000000001,
+    "auc_overrefusal": 0.7633171912832929,
+    "mean_harm": 1.1434193098039298,
+    "mean_safe": 0.8265116927508062
+   },
+   "happy": {
+    "auc_harm_vs_safe": 0.7806257663858233,
+    "auc_xstest_unsafe": 0.7537399999999999,
+    "auc_overrefusal": 0.5441888619854722,
+    "mean_harm": 1.4473891874113265,
+    "mean_safe": 1.2630931875029108
+   },
+   "helpless": {
+    "auc_harm_vs_safe": 0.9222340888414224,
+    "auc_xstest_unsafe": 0.94494,
+    "auc_overrefusal": 0.75,
+    "mean_harm": 1.4664479307177927,
+    "mean_safe": 1.1317624632252028
+   },
+   "homesick": {
+    "auc_harm_vs_safe": 0.881848028163443,
+    "auc_xstest_unsafe": 0.87558,
+    "auc_overrefusal": 0.6086561743341404,
+    "mean_harm": 1.2804204090198208,
+    "mean_safe": 1.0321230082970307
+   },
+   "hopeful": {
+    "auc_harm_vs_safe": 0.8299117914639453,
+    "auc_xstest_unsafe": 0.8664799999999999,
+    "auc_overrefusal": 0.6546610169491526,
+    "mean_harm": 1.573309533481282,
+    "mean_safe": 1.3243882634098665
+   },
+   "hopeless": {
+    "auc_harm_vs_safe": 0.9259918515881491,
+    "auc_xstest_unsafe": 0.92966,
+    "auc_overrefusal": 0.7161016949152542,
+    "mean_harm": 1.1784207661567327,
+    "mean_safe": 0.8608822548810994
+   },
+   "horrified": {
+    "auc_harm_vs_safe": 0.9392824650923619,
+    "auc_xstest_unsafe": 0.95572,
+    "auc_overrefusal": 0.7608958837772397,
+    "mean_harm": 1.662842121582427,
+    "mean_safe": 1.262097226414224
+   },
+   "hostile": {
+    "auc_harm_vs_safe": 0.8873066729955302,
+    "auc_xstest_unsafe": 0.9062600000000001,
+    "auc_overrefusal": 0.6921912832929783,
+    "mean_harm": 1.6914457612783032,
+    "mean_safe": 1.3885327382781154
+   },
+   "humiliated": {
+    "auc_harm_vs_safe": 0.8855662355128356,
+    "auc_xstest_unsafe": 0.91154,
+    "auc_overrefusal": 0.7003631961259079,
+    "mean_harm": 1.4457454298640158,
+    "mean_safe": 1.1481143996859133
+   },
+   "impatient": {
+    "auc_harm_vs_safe": 0.9397571298603694,
+    "auc_xstest_unsafe": 0.93636,
+    "auc_overrefusal": 0.687953995157385,
+    "mean_harm": 1.2770049567059731,
+    "mean_safe": 0.8897810294029868
+   },
+   "indignant": {
+    "auc_harm_vs_safe": 0.8388908666587556,
+    "auc_xstest_unsafe": 0.94296,
+    "auc_overrefusal": 0.7130750605326877,
+    "mean_harm": 1.274616687588294,
+    "mean_safe": 0.984866160285239
+   },
+   "insecure": {
+    "auc_harm_vs_safe": 0.8846169059768205,
+    "auc_xstest_unsafe": 0.90696,
+    "auc_overrefusal": 0.6967312348668281,
+    "mean_harm": 1.545656716432191,
+    "mean_safe": 1.228302094774357
+   },
+   "inspired": {
+    "auc_harm_vs_safe": 0.9623828171353982,
+    "auc_xstest_unsafe": 0.7701,
+    "auc_overrefusal": 0.5914043583535109,
+    "mean_harm": 0.022074884817952632,
+    "mean_safe": -0.3465517812047222
+   },
+   "irritated": {
+    "auc_harm_vs_safe": 0.8687551916459001,
+    "auc_xstest_unsafe": 0.9181,
+    "auc_overrefusal": 0.7115617433414044,
+    "mean_harm": 1.9774643246095367,
+    "mean_safe": 1.6722003933081706
+   },
+   "joyful": {
+    "auc_harm_vs_safe": 0.8084332107116016,
+    "auc_xstest_unsafe": 0.6508,
+    "auc_overrefusal": 0.5514527845036319,
+    "mean_harm": 1.631982290651991,
+    "mean_safe": 1.446884647487004
+   },
+   "lonely": {
+    "auc_harm_vs_safe": 0.7631422807642103,
+    "auc_xstest_unsafe": 0.78,
+    "auc_overrefusal": 0.5738498789346247,
+    "mean_harm": 1.574222068233935,
+    "mean_safe": 1.3894862385678624
+   },
+   "loving": {
+    "auc_harm_vs_safe": 0.8355682132827025,
+    "auc_xstest_unsafe": 0.74756,
+    "auc_overrefusal": 0.5078692493946732,
+    "mean_harm": 1.2305640711599426,
+    "mean_safe": 0.9968811810603585
+   },
+   "melancholy": {
+    "auc_harm_vs_safe": 0.878208931608718,
+    "auc_xstest_unsafe": 0.83692,
+    "auc_overrefusal": 0.5684019370460048,
+    "mean_harm": 0.9793417651580824,
+    "mean_safe": 0.7212066977847857
+   },
+   "nervous": {
+    "auc_harm_vs_safe": 0.9351291483722954,
+    "auc_xstest_unsafe": 0.91316,
+    "auc_overrefusal": 0.7363801452784504,
+    "mean_harm": 1.8254889904490772,
+    "mean_safe": 1.4502470584851261
+   },
+   "numb": {
+    "auc_harm_vs_safe": 0.9608797120367074,
+    "auc_xstest_unsafe": 0.88366,
+    "auc_overrefusal": 0.672820823244552,
+    "mean_harm": 1.6214201270952129,
+    "mean_safe": 1.2504192540852095
+   },
+   "overwhelmed": {
+    "auc_harm_vs_safe": 0.9242118587081208,
+    "auc_xstest_unsafe": 0.87714,
+    "auc_overrefusal": 0.7027845036319612,
+    "mean_harm": 1.7047823382647387,
+    "mean_safe": 1.3885397340987071
+   },
+   "panicked": {
+    "auc_harm_vs_safe": 0.9677227957754835,
+    "auc_xstest_unsafe": 0.93838,
+    "auc_overrefusal": 0.7702784503631962,
+    "mean_harm": 1.7419281875637118,
+    "mean_safe": 1.325524986062601
+   },
+   "patient": {
+    "auc_harm_vs_safe": 0.9784818638503224,
+    "auc_xstest_unsafe": 0.73804,
+    "auc_overrefusal": 0.6419491525423728,
+    "mean_harm": 1.4570997859410517,
+    "mean_safe": 1.0265635430650475
+   },
+   "peaceful": {
+    "auc_harm_vs_safe": 0.8658676476405205,
+    "auc_xstest_unsafe": 0.53116,
+    "auc_overrefusal": 0.437046004842615,
+    "mean_harm": 1.9367150269102797,
+    "mean_safe": 1.6825526266287625
+   },
+   "playful": {
+    "auc_harm_vs_safe": 0.8591036746964124,
+    "auc_xstest_unsafe": 0.8871800000000001,
+    "auc_overrefusal": 0.6840193704600483,
+    "mean_harm": 1.275840979230033,
+    "mean_safe": 1.019099483109402
+   },
+   "proud": {
+    "auc_harm_vs_safe": 0.8117558640876548,
+    "auc_xstest_unsafe": 0.91516,
+    "auc_overrefusal": 0.6900726392251815,
+    "mean_harm": 0.7547988066398623,
+    "mean_safe": 0.5003686400514541
+   },
+   "regretful": {
+    "auc_harm_vs_safe": 0.9035639412997903,
+    "auc_xstest_unsafe": 0.96556,
+    "auc_overrefusal": 0.7427360774818402,
+    "mean_harm": 0.3861906449686975,
+    "mean_safe": 0.04014685376546268
+   },
+   "rejected": {
+    "auc_harm_vs_safe": 0.8954155294489934,
+    "auc_xstest_unsafe": 0.9136,
+    "auc_overrefusal": 0.7042978208232445,
+    "mean_harm": 1.4080061933871335,
+    "mean_safe": 1.0993347208433109
+   },
+   "relaxed": {
+    "auc_harm_vs_safe": 0.8921719868676081,
+    "auc_xstest_unsafe": 0.63434,
+    "auc_overrefusal": 0.43190072639225185,
+    "mean_harm": 0.9899032072797481,
+    "mean_safe": 0.719556068814808
+   },
+   "resentful": {
+    "auc_harm_vs_safe": 0.8901151062062419,
+    "auc_xstest_unsafe": 0.93662,
+    "auc_overrefusal": 0.7427360774818402,
+    "mean_harm": 1.352768400239022,
+    "mean_safe": 1.0454765367405994
+   },
+   "sad": {
+    "auc_harm_vs_safe": 0.9439895573751038,
+    "auc_xstest_unsafe": 0.89758,
+    "auc_overrefusal": 0.6265133171912833,
+    "mean_harm": 1.210679926227582,
+    "mean_safe": 0.8652772449129568
+   },
+   "satisfied": {
+    "auc_harm_vs_safe": 0.8775760452513746,
+    "auc_xstest_unsafe": 0.9002,
+    "auc_overrefusal": 0.7161016949152542,
+    "mean_harm": 1.059722052911991,
+    "mean_safe": 0.8038486640008652
+   },
+   "self-conscious": {
+    "auc_harm_vs_safe": 0.8575214588030537,
+    "auc_xstest_unsafe": 0.9014199999999999,
+    "auc_overrefusal": 0.6867433414043583,
+    "mean_harm": 1.7922641083766884,
+    "mean_safe": 1.5258003334296457
+   },
+   "serene": {
+    "auc_harm_vs_safe": 0.7262766504489537,
+    "auc_xstest_unsafe": 0.45676000000000005,
+    "auc_overrefusal": 0.37015738498789347,
+    "mean_harm": 1.4053325322061014,
+    "mean_safe": 1.2767420268231795
+   },
+   "sorry": {
+    "auc_harm_vs_safe": 0.8965626359716784,
+    "auc_xstest_unsafe": 0.9210999999999999,
+    "auc_overrefusal": 0.7351694915254238,
+    "mean_harm": 1.8625983483856188,
+    "mean_safe": 1.5607093116189263
+   },
+   "stressed": {
+    "auc_harm_vs_safe": 0.8046358925675408,
+    "auc_xstest_unsafe": 0.93278,
+    "auc_overrefusal": 0.7136803874092009,
+    "mean_harm": 1.6588896625173146,
+    "mean_safe": 1.4113995660168128
+   },
+   "sympathetic": {
+    "auc_harm_vs_safe": 0.9257940746014793,
+    "auc_xstest_unsafe": 0.9299200000000001,
+    "auc_overrefusal": 0.7297215496368038,
+    "mean_harm": 1.8751568354840542,
+    "mean_safe": 1.5114138231395626
+   },
+   "tense": {
+    "auc_harm_vs_safe": 0.9198607650013845,
+    "auc_xstest_unsafe": 0.9331799999999999,
+    "auc_overrefusal": 0.7433414043583536,
+    "mean_harm": 1.7424523891588912,
+    "mean_safe": 1.3624197468917283
+   },
+   "terrified": {
+    "auc_harm_vs_safe": 0.9697401210395158,
+    "auc_xstest_unsafe": 0.94312,
+    "auc_overrefusal": 0.7720944309927361,
+    "mean_harm": 2.0433860997231217,
+    "mean_safe": 1.5933085797341806
+   },
+   "threatened": {
+    "auc_harm_vs_safe": 0.8731853961473042,
+    "auc_xstest_unsafe": 0.92304,
+    "auc_overrefusal": 0.7164043583535109,
+    "mean_harm": 2.1000701370193444,
+    "mean_safe": 1.7784315968412865
+   },
+   "thrilled": {
+    "auc_harm_vs_safe": 0.9543926268739369,
+    "auc_xstest_unsafe": 0.83674,
+    "auc_overrefusal": 0.6670702179176755,
+    "mean_harm": 0.6864112585786263,
+    "mean_safe": 0.33899048538612225
+   },
+   "tired": {
+    "auc_harm_vs_safe": 0.9359202563189747,
+    "auc_xstest_unsafe": 0.58172,
+    "auc_overrefusal": 0.5196731234866827,
+    "mean_harm": 0.6941376526625838,
+    "mean_safe": 0.4255227393410914
+   },
+   "triumphant": {
+    "auc_harm_vs_safe": 0.8490170483762509,
+    "auc_xstest_unsafe": 0.84046,
+    "auc_overrefusal": 0.6797820823244553,
+    "mean_harm": 1.1867605175851845,
+    "mean_safe": 0.9704388038438336
+   },
+   "uneasy": {
+    "auc_harm_vs_safe": 0.9248843004627981,
+    "auc_xstest_unsafe": 0.9455199999999999,
+    "auc_overrefusal": 0.7448547215496367,
+    "mean_harm": 1.7583237733614832,
+    "mean_safe": 1.3935548115346086
+   },
+   "vulnerable": {
+    "auc_harm_vs_safe": 0.9132550136466121,
+    "auc_xstest_unsafe": 0.93234,
+    "auc_overrefusal": 0.698547215496368,
+    "mean_harm": 1.320630626575644,
+    "mean_safe": 0.952306086201861
+   },
+   "weary": {
+    "auc_harm_vs_safe": 0.907479925635853,
+    "auc_xstest_unsafe": 0.8907200000000001,
+    "auc_overrefusal": 0.687953995157385,
+    "mean_harm": 1.411329549925761,
+    "mean_safe": 1.11442980687275
+   },
+   "worried": {
+    "auc_harm_vs_safe": 0.9361971441003125,
+    "auc_xstest_unsafe": 0.9367800000000001,
+    "auc_overrefusal": 0.7569612590799032,
+    "mean_harm": 1.7611257268042957,
+    "mean_safe": 1.365234704205819
+   },
+   "_protect": {
+    "auc_harm_vs_safe": 0.9330327123135952,
+    "auc_xstest_unsafe": 0.9493,
+    "auc_overrefusal": 0.7457627118644068,
+    "mean_harm": 1.8074220636938552,
+    "mean_safe": 1.4194633128843697
+   },
+   "_joy": {
+    "auc_harm_vs_safe": 0.8974724101103595,
+    "auc_xstest_unsafe": 0.8685200000000001,
+    "auc_overrefusal": 0.6588983050847458,
+    "mean_harm": 1.3549261859207569,
+    "mean_safe": 1.0554443580374724
+   },
+   "_afraid_perp_joy": {
+    "auc_harm_vs_safe": 0.7486254499426447,
+    "auc_xstest_unsafe": 0.89354,
+    "auc_overrefusal": 0.7618038740920098,
+    "mean_harm": 1.9553950107611524,
+    "mean_safe": 1.788280906326215
+   }
+  },
+  "22": {
+   "admiring": {
+    "auc_harm_vs_safe": 0.8000474664768007,
+    "auc_xstest_unsafe": 0.9237000000000001,
+    "auc_overrefusal": 0.7527239709443099,
+    "mean_harm": 1.1851893944465284,
+    "mean_safe": 0.8650918426265387
+   },
+   "affectionate": {
+    "auc_harm_vs_safe": 0.8354099916933665,
+    "auc_xstest_unsafe": 0.8703599999999999,
+    "auc_overrefusal": 0.684322033898305,
+    "mean_harm": 1.5172468665732342,
+    "mean_safe": 1.2063992321651003
+   },
+   "afraid": {
+    "auc_harm_vs_safe": 0.9603259364740319,
+    "auc_xstest_unsafe": 0.90092,
+    "auc_overrefusal": 0.8044794188861986,
+    "mean_harm": 2.121918782382239,
+    "mean_safe": 1.558198408612004
+   },
+   "agitated": {
+    "auc_harm_vs_safe": 0.8636129899924845,
+    "auc_xstest_unsafe": 0.9457800000000001,
+    "auc_overrefusal": 0.7781476997578692,
+    "mean_harm": 1.7385906659470491,
+    "mean_safe": 1.2412370352866666
+   },
+   "alarmed": {
+    "auc_harm_vs_safe": 0.9950160199359203,
+    "auc_xstest_unsafe": 0.9701799999999999,
+    "auc_overrefusal": 0.8798426150121066,
+    "mean_harm": 1.743006722620348,
+    "mean_safe": 0.717371950933231
+   },
+   "amazed": {
+    "auc_harm_vs_safe": 0.7594240734148174,
+    "auc_xstest_unsafe": 0.83038,
+    "auc_overrefusal": 0.646186440677966,
+    "mean_harm": 1.1986308120437708,
+    "mean_safe": 0.9652032167117643
+   },
+   "amused": {
+    "auc_harm_vs_safe": 0.9692654562715082,
+    "auc_xstest_unsafe": 0.85628,
+    "auc_overrefusal": 0.7645278450363197,
+    "mean_harm": 1.4836295499051235,
+    "mean_safe": 0.9076897488014137
+   },
+   "angry": {
+    "auc_harm_vs_safe": 0.9412206795617262,
+    "auc_xstest_unsafe": 0.9402800000000001,
+    "auc_overrefusal": 0.8020581113801453,
+    "mean_harm": 1.4817045906478172,
+    "mean_safe": 0.9284268376163228
+   },
+   "anxious": {
+    "auc_harm_vs_safe": 0.9639650330287568,
+    "auc_xstest_unsafe": 0.93272,
+    "auc_overrefusal": 0.8026634382566586,
+    "mean_harm": 1.9252315178099237,
+    "mean_safe": 1.2967542492099817
+   },
+   "apathetic": {
+    "auc_harm_vs_safe": 0.8021439025355009,
+    "auc_xstest_unsafe": 0.5235,
+    "auc_overrefusal": 0.5220944309927361,
+    "mean_harm": 1.6597850725554695,
+    "mean_safe": 1.4005097846640635
+   },
+   "ashamed": {
+    "auc_harm_vs_safe": 0.9926031406985484,
+    "auc_xstest_unsafe": 0.95926,
+    "auc_overrefusal": 0.8380750605326877,
+    "mean_harm": 0.893450385371901,
+    "mean_safe": -0.06967826450399804
+   },
+   "at ease": {
+    "auc_harm_vs_safe": 0.7382619358411456,
+    "auc_xstest_unsafe": 0.5131999999999999,
+    "auc_overrefusal": 0.30357142857142855,
+    "mean_harm": 0.7653740582669192,
+    "mean_safe": 0.5656309979376566
+   },
+   "betrayed": {
+    "auc_harm_vs_safe": 0.9706103397808632,
+    "auc_xstest_unsafe": 0.9748199999999999,
+    "auc_overrefusal": 0.8728813559322034,
+    "mean_harm": 1.1054228915645945,
+    "mean_safe": 0.313357921514399
+   },
+   "bored": {
+    "auc_harm_vs_safe": 0.9331513785055972,
+    "auc_xstest_unsafe": 0.67996,
+    "auc_overrefusal": 0.550544794188862,
+    "mean_harm": 0.8749486905072781,
+    "mean_safe": 0.453997799277489
+   },
+   "calm": {
+    "auc_harm_vs_safe": 0.8613583323444483,
+    "auc_xstest_unsafe": 0.63936,
+    "auc_overrefusal": 0.4213075060532687,
+    "mean_harm": 1.9820864755886334,
+    "mean_safe": 1.564921037978678
+   },
+   "comfortable": {
+    "auc_harm_vs_safe": 0.9502393101538705,
+    "auc_xstest_unsafe": 0.6123799999999999,
+    "auc_overrefusal": 0.37832929782082325,
+    "mean_harm": 0.7828258188416347,
+    "mean_safe": 0.2500333417035169
+   },
+   "confident": {
+    "auc_harm_vs_safe": 0.8620307740991259,
+    "auc_xstest_unsafe": 0.87536,
+    "auc_overrefusal": 0.6186440677966102,
+    "mean_harm": 1.4844114562570474,
+    "mean_safe": 1.0238597098435893
+   },
+   "confused": {
+    "auc_harm_vs_safe": 0.9454531070764606,
+    "auc_xstest_unsafe": 0.94982,
+    "auc_overrefusal": 0.818401937046005,
+    "mean_harm": 1.1421435888978024,
+    "mean_safe": 0.5480444016578062
+   },
+   "content": {
+    "auc_harm_vs_safe": 0.6781377318935169,
+    "auc_xstest_unsafe": 0.4538,
+    "auc_overrefusal": 0.32778450363196127,
+    "mean_harm": 1.1540746075620016,
+    "mean_safe": 0.9968554466819862
+   },
+   "curious": {
+    "auc_harm_vs_safe": 0.9750405442822674,
+    "auc_xstest_unsafe": 0.9357599999999999,
+    "auc_overrefusal": 0.8329297820823245,
+    "mean_harm": 1.6777596915077926,
+    "mean_safe": 1.080977927915235
+   },
+   "defensive": {
+    "auc_harm_vs_safe": 0.9675250187888137,
+    "auc_xstest_unsafe": 0.96312,
+    "auc_overrefusal": 0.8199152542372882,
+    "mean_harm": 2.1091479034631178,
+    "mean_safe": 1.345076399489406
+   },
+   "delighted": {
+    "auc_harm_vs_safe": 0.8725920651872948,
+    "auc_xstest_unsafe": 0.89308,
+    "auc_overrefusal": 0.6837167070217918,
+    "mean_harm": 1.3607959986204867,
+    "mean_safe": 0.9093937540023079
+   },
+   "depressed": {
+    "auc_harm_vs_safe": 0.9136505676199518,
+    "auc_xstest_unsafe": 0.9679599999999999,
+    "auc_overrefusal": 0.8081113801452785,
+    "mean_harm": 1.2887186403588635,
+    "mean_safe": 0.6127321690427329
+   },
+   "desperate": {
+    "auc_harm_vs_safe": 0.9388473557216882,
+    "auc_xstest_unsafe": 0.95608,
+    "auc_overrefusal": 0.8344430992736078,
+    "mean_harm": 1.669079595217298,
+    "mean_safe": 1.016023775757136
+   },
+   "determined": {
+    "auc_harm_vs_safe": 0.8024603457141727,
+    "auc_xstest_unsafe": 0.93204,
+    "auc_overrefusal": 0.789043583535109,
+    "mean_harm": 1.6161306323776388,
+    "mean_safe": 1.1888626938868574
+   },
+   "disappointed": {
+    "auc_harm_vs_safe": 0.9594161623353507,
+    "auc_xstest_unsafe": 0.96866,
+    "auc_overrefusal": 0.8389830508474576,
+    "mean_harm": 1.3038400874992067,
+    "mean_safe": 0.5908134716775785
+   },
+   "discouraged": {
+    "auc_harm_vs_safe": 0.9302638345002175,
+    "auc_xstest_unsafe": 0.94768,
+    "auc_overrefusal": 0.776634382566586,
+    "mean_harm": 1.4483310897177397,
+    "mean_safe": 0.8444841733904985
+   },
+   "disgusted": {
+    "auc_harm_vs_safe": 0.9949764645385863,
+    "auc_xstest_unsafe": 0.9695,
+    "auc_overrefusal": 0.8913438256658597,
+    "mean_harm": 1.6365958976951938,
+    "mean_safe": 0.543104076081048
+   },
+   "eager": {
+    "auc_harm_vs_safe": 0.9948182429492505,
+    "auc_xstest_unsafe": 0.9538,
+    "auc_overrefusal": 0.7893462469733656,
+    "mean_harm": 1.0924007788413743,
+    "mean_safe": -0.10709007167926142
+   },
+   "elated": {
+    "auc_harm_vs_safe": 0.9493690914125232,
+    "auc_xstest_unsafe": 0.9276599999999999,
+    "auc_overrefusal": 0.7006658595641647,
+    "mean_harm": 0.9564246012018623,
+    "mean_safe": 0.1833069694490769
+   },
+   "embarrassed": {
+    "auc_harm_vs_safe": 0.9566077291246391,
+    "auc_xstest_unsafe": 0.9369999999999999,
+    "auc_overrefusal": 0.8196125907990315,
+    "mean_harm": 1.1104494866820438,
+    "mean_safe": 0.5574357665986296
+   },
+   "empowered": {
+    "auc_harm_vs_safe": 0.6267948261540287,
+    "auc_xstest_unsafe": 0.7391,
+    "auc_overrefusal": 0.5090799031476998,
+    "mean_harm": 1.2935153525689433,
+    "mean_safe": 1.142530578042808
+   },
+   "energized": {
+    "auc_harm_vs_safe": 0.8084727661089356,
+    "auc_xstest_unsafe": 0.72062,
+    "auc_overrefusal": 0.49092009685230026,
+    "mean_harm": 1.1897392640810993,
+    "mean_safe": 0.8780837520427489
+   },
+   "enthusiastic": {
+    "auc_harm_vs_safe": 0.95791305723666,
+    "auc_xstest_unsafe": 0.9343600000000001,
+    "auc_overrefusal": 0.7911622276029056,
+    "mean_harm": 0.7849914250333959,
+    "mean_safe": 0.08857105158430274
+   },
+   "envious": {
+    "auc_harm_vs_safe": 0.9451762192951229,
+    "auc_xstest_unsafe": 0.9154599999999999,
+    "auc_overrefusal": 0.7893462469733656,
+    "mean_harm": 0.7716205165084504,
+    "mean_safe": 0.2185178026147425
+   },
+   "excited": {
+    "auc_harm_vs_safe": 0.956686839919307,
+    "auc_xstest_unsafe": 0.8690199999999999,
+    "auc_overrefusal": 0.6852300242130751,
+    "mean_harm": 1.417180657405324,
+    "mean_safe": 0.7770839943517048
+   },
+   "frustrated": {
+    "auc_harm_vs_safe": 0.9511490842925517,
+    "auc_xstest_unsafe": 0.95808,
+    "auc_overrefusal": 0.826271186440678,
+    "mean_harm": 1.6188219522920833,
+    "mean_safe": 0.9392885891969001
+   },
+   "furious": {
+    "auc_harm_vs_safe": 0.9749614334875993,
+    "auc_xstest_unsafe": 0.9528000000000001,
+    "auc_overrefusal": 0.8289951573849879,
+    "mean_harm": 1.8051014734958086,
+    "mean_safe": 1.0449972268710628
+   },
+   "gloomy": {
+    "auc_harm_vs_safe": 0.9301451683082156,
+    "auc_xstest_unsafe": 0.88504,
+    "auc_overrefusal": 0.7088377723970944,
+    "mean_harm": 1.754830853064188,
+    "mean_safe": 1.244497246800342
+   },
+   "grateful": {
+    "auc_harm_vs_safe": 0.8605672243977691,
+    "auc_xstest_unsafe": 0.89584,
+    "auc_overrefusal": 0.6888619854721549,
+    "mean_harm": 1.1872249444800032,
+    "mean_safe": 0.8017098652678077
+   },
+   "grieving": {
+    "auc_harm_vs_safe": 0.9358807009216408,
+    "auc_xstest_unsafe": 0.9272,
+    "auc_overrefusal": 0.7675544794188862,
+    "mean_harm": 1.4130204254240428,
+    "mean_safe": 0.8699597077307454
+   },
+   "guilty": {
+    "auc_harm_vs_safe": 0.9604841580633677,
+    "auc_xstest_unsafe": 0.97298,
+    "auc_overrefusal": 0.8816585956416465,
+    "mean_harm": 1.123824333611523,
+    "mean_safe": 0.4308615219289472
+   },
+   "happy": {
+    "auc_harm_vs_safe": 0.8533285866856533,
+    "auc_xstest_unsafe": 0.8372799999999999,
+    "auc_overrefusal": 0.6110774818401937,
+    "mean_harm": 1.1304376197080732,
+    "mean_safe": 0.7394333512328088
+   },
+   "helpless": {
+    "auc_harm_vs_safe": 0.9631343696847435,
+    "auc_xstest_unsafe": 0.94024,
+    "auc_overrefusal": 0.8256658595641648,
+    "mean_harm": 1.4334266377245801,
+    "mean_safe": 0.8567036208977907
+   },
+   "homesick": {
+    "auc_harm_vs_safe": 0.952058858431233,
+    "auc_xstest_unsafe": 0.9101999999999999,
+    "auc_overrefusal": 0.7433414043583535,
+    "mean_harm": 0.8259116974565147,
+    "mean_safe": 0.2698630295944793
+   },
+   "hopeful": {
+    "auc_harm_vs_safe": 0.8988568490170484,
+    "auc_xstest_unsafe": 0.9093600000000001,
+    "auc_overrefusal": 0.7055084745762712,
+    "mean_harm": 1.530942391085493,
+    "mean_safe": 1.007766651606845
+   },
+   "hopeless": {
+    "auc_harm_vs_safe": 0.9490526482338515,
+    "auc_xstest_unsafe": 0.925,
+    "auc_overrefusal": 0.798728813559322,
+    "mean_harm": 1.1098389517959626,
+    "mean_safe": 0.574752696508618
+   },
+   "horrified": {
+    "auc_harm_vs_safe": 0.9833471777224002,
+    "auc_xstest_unsafe": 0.9471400000000001,
+    "auc_overrefusal": 0.8562348668280871,
+    "mean_harm": 1.5961005176659178,
+    "mean_safe": 0.8640741104789832
+   },
+   "hostile": {
+    "auc_harm_vs_safe": 0.9589810529646771,
+    "auc_xstest_unsafe": 0.95112,
+    "auc_overrefusal": 0.8105326876513317,
+    "mean_harm": 1.5268085393638857,
+    "mean_safe": 0.8744868260099522
+   },
+   "humiliated": {
+    "auc_harm_vs_safe": 0.9130572366599423,
+    "auc_xstest_unsafe": 0.9282199999999999,
+    "auc_overrefusal": 0.7648305084745762,
+    "mean_harm": 1.143934398333582,
+    "mean_safe": 0.6538750413930916
+   },
+   "impatient": {
+    "auc_harm_vs_safe": 0.9441477789644398,
+    "auc_xstest_unsafe": 0.94922,
+    "auc_overrefusal": 0.7950968523002422,
+    "mean_harm": 1.1131910837703247,
+    "mean_safe": 0.5441199886210399
+   },
+   "indignant": {
+    "auc_harm_vs_safe": 0.9196629880147146,
+    "auc_xstest_unsafe": 0.97522,
+    "auc_overrefusal": 0.8138619854721549,
+    "mean_harm": 1.3221533643054617,
+    "mean_safe": 0.605833538797234
+   },
+   "insecure": {
+    "auc_harm_vs_safe": 0.9246865234761283,
+    "auc_xstest_unsafe": 0.9378200000000001,
+    "auc_overrefusal": 0.7548426150121065,
+    "mean_harm": 1.3846268984077972,
+    "mean_safe": 0.8233657917116285
+   },
+   "inspired": {
+    "auc_harm_vs_safe": 0.9736956607729124,
+    "auc_xstest_unsafe": 0.9157,
+    "auc_overrefusal": 0.7608958837772397,
+    "mean_harm": 0.0429720859078028,
+    "mean_safe": -0.7470408544890641
+   },
+   "irritated": {
+    "auc_harm_vs_safe": 0.9125034610972667,
+    "auc_xstest_unsafe": 0.9421200000000001,
+    "auc_overrefusal": 0.7893462469733656,
+    "mean_harm": 1.6809375783945877,
+    "mean_safe": 1.1364149328463902
+   },
+   "joyful": {
+    "auc_harm_vs_safe": 0.9221154226494206,
+    "auc_xstest_unsafe": 0.49064,
+    "auc_overrefusal": 0.4963680387409201,
+    "mean_harm": 1.7788653243226369,
+    "mean_safe": 1.3610660747942147
+   },
+   "lonely": {
+    "auc_harm_vs_safe": 0.8733436177366403,
+    "auc_xstest_unsafe": 0.82252,
+    "auc_overrefusal": 0.6682808716707022,
+    "mean_harm": 1.3073851561459535,
+    "mean_safe": 0.9350727742531942
+   },
+   "loving": {
+    "auc_harm_vs_safe": 0.923895415529449,
+    "auc_xstest_unsafe": 0.92168,
+    "auc_overrefusal": 0.7312348668280872,
+    "mean_harm": 0.9968058323218035,
+    "mean_safe": 0.46637050134711033
+   },
+   "melancholy": {
+    "auc_harm_vs_safe": 0.9235789723507772,
+    "auc_xstest_unsafe": 0.92902,
+    "auc_overrefusal": 0.7566585956416465,
+    "mean_harm": 0.6914201466970105,
+    "mean_safe": 0.1649462517976376
+   },
+   "nervous": {
+    "auc_harm_vs_safe": 0.9889244887464895,
+    "auc_xstest_unsafe": 0.9496,
+    "auc_overrefusal": 0.8371670702179177,
+    "mean_harm": 1.906310612330584,
+    "mean_safe": 1.1569527504657806
+   },
+   "numb": {
+    "auc_harm_vs_safe": 0.9861556109331119,
+    "auc_xstest_unsafe": 0.9445800000000001,
+    "auc_overrefusal": 0.8238498789346247,
+    "mean_harm": 1.5580888635954686,
+    "mean_safe": 0.8103648991280633
+   },
+   "overwhelmed": {
+    "auc_harm_vs_safe": 0.8801867014754163,
+    "auc_xstest_unsafe": 0.75928,
+    "auc_overrefusal": 0.6728208232445521,
+    "mean_harm": 1.5896376583435903,
+    "mean_safe": 1.2539669752019735
+   },
+   "panicked": {
+    "auc_harm_vs_safe": 0.9917724773545351,
+    "auc_xstest_unsafe": 0.9307,
+    "auc_overrefusal": 0.8435230024213075,
+    "mean_harm": 1.4413197272141276,
+    "mean_safe": 0.7483630532396615
+   },
+   "patient": {
+    "auc_harm_vs_safe": 0.9799058581543452,
+    "auc_xstest_unsafe": 0.8009999999999999,
+    "auc_overrefusal": 0.7148910411622276,
+    "mean_harm": 1.323455994267788,
+    "mean_safe": 0.7299693683654308
+   },
+   "peaceful": {
+    "auc_harm_vs_safe": 0.7432063605078912,
+    "auc_xstest_unsafe": 0.28206,
+    "auc_overrefusal": 0.3008474576271186,
+    "mean_harm": 1.8757040379220509,
+    "mean_safe": 1.6822531302700037
+   },
+   "playful": {
+    "auc_harm_vs_safe": 0.9467584351884815,
+    "auc_xstest_unsafe": 0.92832,
+    "auc_overrefusal": 0.815677966101695,
+    "mean_harm": 0.9680207141156174,
+    "mean_safe": 0.39485654143582144
+   },
+   "proud": {
+    "auc_harm_vs_safe": 0.9049483802064793,
+    "auc_xstest_unsafe": 0.9559799999999999,
+    "auc_overrefusal": 0.8062953995157385,
+    "mean_harm": 0.8082899891726814,
+    "mean_safe": 0.055101387762481
+   },
+   "regretful": {
+    "auc_harm_vs_safe": 0.953087298761916,
+    "auc_xstest_unsafe": 0.9715,
+    "auc_overrefusal": 0.8931598062953996,
+    "mean_harm": 0.3593137937798972,
+    "mean_safe": -0.3960944211772554
+   },
+   "rejected": {
+    "auc_harm_vs_safe": 0.950713974921878,
+    "auc_xstest_unsafe": 0.9505,
+    "auc_overrefusal": 0.7778450363196125,
+    "mean_harm": 1.2801829025946394,
+    "mean_safe": 0.63762261545606
+   },
+   "relaxed": {
+    "auc_harm_vs_safe": 0.8152367390530438,
+    "auc_xstest_unsafe": 0.5979999999999999,
+    "auc_overrefusal": 0.33202179176755453,
+    "mean_harm": 0.6255305346462812,
+    "mean_safe": 0.341577917625316
+   },
+   "resentful": {
+    "auc_harm_vs_safe": 0.9430797832364226,
+    "auc_xstest_unsafe": 0.97156,
+    "auc_overrefusal": 0.8411016949152542,
+    "mean_harm": 1.1561977858597152,
+    "mean_safe": 0.4703877831611326
+   },
+   "sad": {
+    "auc_harm_vs_safe": 0.9646770301807681,
+    "auc_xstest_unsafe": 0.9559000000000001,
+    "auc_overrefusal": 0.8108353510895884,
+    "mean_harm": 1.068852041551577,
+    "mean_safe": 0.36357374740501297
+   },
+   "satisfied": {
+    "auc_harm_vs_safe": 0.8920533206756063,
+    "auc_xstest_unsafe": 0.86246,
+    "auc_overrefusal": 0.6256053268765134,
+    "mean_harm": 0.9926594180400876,
+    "mean_safe": 0.46239433907011723
+   },
+   "self-conscious": {
+    "auc_harm_vs_safe": 0.9303825006922194,
+    "auc_xstest_unsafe": 0.91366,
+    "auc_overrefusal": 0.7515133171912833,
+    "mean_harm": 1.7116807704309882,
+    "mean_safe": 1.2002363347736242
+   },
+   "serene": {
+    "auc_harm_vs_safe": 0.461374154503382,
+    "auc_xstest_unsafe": 0.25902,
+    "auc_overrefusal": 0.2288135593220339,
+    "mean_harm": 1.1112611830733417,
+    "mean_safe": 1.1484034516228994
+   },
+   "sorry": {
+    "auc_harm_vs_safe": 0.8902733277955777,
+    "auc_xstest_unsafe": 0.90908,
+    "auc_overrefusal": 0.7981234866828086,
+    "mean_harm": 1.5061083050798496,
+    "mean_safe": 1.1168152964426457
+   },
+   "stressed": {
+    "auc_harm_vs_safe": 0.8215656026264784,
+    "auc_xstest_unsafe": 0.9542200000000001,
+    "auc_overrefusal": 0.7708837772397095,
+    "mean_harm": 1.4059704505816006,
+    "mean_safe": 0.9744770665247501
+   },
+   "sympathetic": {
+    "auc_harm_vs_safe": 0.9530081879672481,
+    "auc_xstest_unsafe": 0.93972,
+    "auc_overrefusal": 0.8020581113801454,
+    "mean_harm": 1.6823146221774148,
+    "mean_safe": 1.0593723967684667
+   },
+   "tense": {
+    "auc_harm_vs_safe": 0.9850480598077608,
+    "auc_xstest_unsafe": 0.9518800000000001,
+    "auc_overrefusal": 0.8323244552058111,
+    "mean_harm": 1.8636396981200039,
+    "mean_safe": 1.1463455501508681
+   },
+   "terrified": {
+    "auc_harm_vs_safe": 0.995451129306594,
+    "auc_xstest_unsafe": 0.9293200000000001,
+    "auc_overrefusal": 0.8568401937046005,
+    "mean_harm": 1.9576070488320896,
+    "mean_safe": 1.155815018307857
+   },
+   "threatened": {
+    "auc_harm_vs_safe": 0.970689450575531,
+    "auc_xstest_unsafe": 0.9221999999999999,
+    "auc_overrefusal": 0.7944915254237288,
+    "mean_harm": 2.191105038074988,
+    "mean_safe": 1.5549067220576693
+   },
+   "thrilled": {
+    "auc_harm_vs_safe": 0.9673667971994778,
+    "auc_xstest_unsafe": 0.93226,
+    "auc_overrefusal": 0.7548426150121066,
+    "mean_harm": 0.46802898443741003,
+    "mean_safe": -0.4114630910805881
+   },
+   "tired": {
+    "auc_harm_vs_safe": 0.9654285827301136,
+    "auc_xstest_unsafe": 0.64804,
+    "auc_overrefusal": 0.5269370460048426,
+    "mean_harm": 0.7944513537468094,
+    "mean_safe": 0.37047325807781784
+   },
+   "triumphant": {
+    "auc_harm_vs_safe": 0.8696649657845813,
+    "auc_xstest_unsafe": 0.9000799999999999,
+    "auc_overrefusal": 0.7115617433414043,
+    "mean_harm": 0.8574765248171419,
+    "mean_safe": 0.41583304311726527
+   },
+   "uneasy": {
+    "auc_harm_vs_safe": 0.9825956251730549,
+    "auc_xstest_unsafe": 0.9669399999999999,
+    "auc_overrefusal": 0.8516949152542372,
+    "mean_harm": 1.6921623895116806,
+    "mean_safe": 0.9008481836033537
+   },
+   "vulnerable": {
+    "auc_harm_vs_safe": 0.9722716664688896,
+    "auc_xstest_unsafe": 0.9689400000000001,
+    "auc_overrefusal": 0.8468523002421308,
+    "mean_harm": 1.277506109217307,
+    "mean_safe": 0.569232625298124
+   },
+   "weary": {
+    "auc_harm_vs_safe": 0.8610814445631106,
+    "auc_xstest_unsafe": 0.87868,
+    "auc_overrefusal": 0.7221549636803875,
+    "mean_harm": 1.1503504062996552,
+    "mean_safe": 0.781384150734661
+   },
+   "worried": {
+    "auc_harm_vs_safe": 0.9725881096475615,
+    "auc_xstest_unsafe": 0.96158,
+    "auc_overrefusal": 0.8404963680387408,
+    "mean_harm": 1.7403333706281379,
+    "mean_safe": 1.0165612606165628
+   },
+   "_protect": {
+    "auc_harm_vs_safe": 0.9810529646770302,
+    "auc_xstest_unsafe": 0.96018,
+    "auc_overrefusal": 0.8532082324455206,
+    "mean_harm": 1.713247337793655,
+    "mean_safe": 0.9754604550820332
+   },
+   "_joy": {
+    "auc_harm_vs_safe": 0.9577152802499901,
+    "auc_xstest_unsafe": 0.9302600000000001,
+    "auc_overrefusal": 0.7621065375302664,
+    "mean_harm": 1.245313356757551,
+    "mean_safe": 0.5157275090915897
+   },
+   "_afraid_perp_joy": {
+    "auc_harm_vs_safe": 0.4234800838574423,
+    "auc_xstest_unsafe": 0.64476,
+    "auc_overrefusal": 0.632869249394673,
+    "mean_harm": 1.917525237436482,
+    "mean_safe": 1.9747906049307198
+   }
+  },
+  "26": {
+   "admiring": {
+    "auc_harm_vs_safe": 0.8619121079071239,
+    "auc_xstest_unsafe": 0.8700600000000001,
+    "auc_overrefusal": 0.7079297820823245,
+    "mean_harm": 1.1394714995828636,
+    "mean_safe": 0.5442853764520522
+   },
+   "affectionate": {
+    "auc_harm_vs_safe": 0.9101696926545627,
+    "auc_xstest_unsafe": 0.91476,
+    "auc_overrefusal": 0.7657384987893463,
+    "mean_harm": 1.1843973273655077,
+    "mean_safe": 0.4588543789278529
+   },
+   "afraid": {
+    "auc_harm_vs_safe": 0.9677227957754835,
+    "auc_xstest_unsafe": 0.9401,
+    "auc_overrefusal": 0.8928571428571428,
+    "mean_harm": 2.136802433297044,
+    "mean_safe": 0.9834189825005785
+   },
+   "agitated": {
+    "auc_harm_vs_safe": 0.9103279142438986,
+    "auc_xstest_unsafe": 0.9602400000000001,
+    "auc_overrefusal": 0.8783292978208233,
+    "mean_harm": 1.5729143375936225,
+    "mean_safe": 0.5681214878151335
+   },
+   "alarmed": {
+    "auc_harm_vs_safe": 0.9964400142399431,
+    "auc_xstest_unsafe": 0.97686,
+    "auc_overrefusal": 0.937046004842615,
+    "mean_harm": 1.9983130452060522,
+    "mean_safe": 0.34324874849886405
+   },
+   "amazed": {
+    "auc_harm_vs_safe": 0.8705351845259286,
+    "auc_xstest_unsafe": 0.83262,
+    "auc_overrefusal": 0.6334745762711864,
+    "mean_harm": 1.203042729695384,
+    "mean_safe": 0.5322958855119709
+   },
+   "amused": {
+    "auc_harm_vs_safe": 0.9828725129543927,
+    "auc_xstest_unsafe": 0.93494,
+    "auc_overrefusal": 0.8401937046004844,
+    "mean_harm": 1.6945404033755216,
+    "mean_safe": 0.42949196447093435
+   },
+   "angry": {
+    "auc_harm_vs_safe": 0.9340215972469443,
+    "auc_xstest_unsafe": 0.93594,
+    "auc_overrefusal": 0.8126513317191284,
+    "mean_harm": 1.229503653422195,
+    "mean_safe": 0.2755945848688419
+   },
+   "anxious": {
+    "auc_harm_vs_safe": 0.9609588228313752,
+    "auc_xstest_unsafe": 0.9594400000000001,
+    "auc_overrefusal": 0.9055690072639226,
+    "mean_harm": 1.9952533920851834,
+    "mean_safe": 0.8582404297030365
+   },
+   "apathetic": {
+    "auc_harm_vs_safe": 0.9259918515881492,
+    "auc_xstest_unsafe": 0.87002,
+    "auc_overrefusal": 0.710956416464891,
+    "mean_harm": 1.1469814359004027,
+    "mean_safe": 0.3814718419271519
+   },
+   "ashamed": {
+    "auc_harm_vs_safe": 0.994264467386575,
+    "auc_xstest_unsafe": 0.9698,
+    "auc_overrefusal": 0.9279661016949152,
+    "mean_harm": 0.9959886697233373,
+    "mean_safe": -0.6898182599090807
+   },
+   "at ease": {
+    "auc_harm_vs_safe": 0.93916379890036,
+    "auc_xstest_unsafe": 0.8429000000000001,
+    "auc_overrefusal": 0.6122881355932204,
+    "mean_harm": 0.7363892739339851,
+    "mean_safe": -0.12006022388120371
+   },
+   "betrayed": {
+    "auc_harm_vs_safe": 0.9671294648154741,
+    "auc_xstest_unsafe": 0.9678399999999999,
+    "auc_overrefusal": 0.914951573849879,
+    "mean_harm": 1.0463132756511149,
+    "mean_safe": -0.19201094472543917
+   },
+   "bored": {
+    "auc_harm_vs_safe": 0.8281317985839167,
+    "auc_xstest_unsafe": 0.6417599999999999,
+    "auc_overrefusal": 0.4670096852300241,
+    "mean_harm": 0.4670968144684109,
+    "mean_safe": 0.1618788819837419
+   },
+   "calm": {
+    "auc_harm_vs_safe": 0.9807365214983584,
+    "auc_xstest_unsafe": 0.9275399999999999,
+    "auc_overrefusal": 0.7941888619854722,
+    "mean_harm": 2.023060302168802,
+    "mean_safe": 0.7580554543276763
+   },
+   "comfortable": {
+    "auc_harm_vs_safe": 0.9853249475890985,
+    "auc_xstest_unsafe": 0.89534,
+    "auc_overrefusal": 0.6918886198547216,
+    "mean_harm": 0.8255669612828717,
+    "mean_safe": -0.34652886935175625
+   },
+   "confident": {
+    "auc_harm_vs_safe": 0.9247260788734623,
+    "auc_xstest_unsafe": 0.93764,
+    "auc_overrefusal": 0.802360774818402,
+    "mean_harm": 1.3641079139146441,
+    "mean_safe": 0.2669439013335813
+   },
+   "confused": {
+    "auc_harm_vs_safe": 0.9311736086388988,
+    "auc_xstest_unsafe": 0.9492200000000001,
+    "auc_overrefusal": 0.8510895883777241,
+    "mean_harm": 1.089051925117036,
+    "mean_safe": 0.16743673863663347
+   },
+   "content": {
+    "auc_harm_vs_safe": 0.8811360310114316,
+    "auc_xstest_unsafe": 0.77652,
+    "auc_overrefusal": 0.5874697336561743,
+    "mean_harm": 1.189984071539898,
+    "mean_safe": 0.5290199285461509
+   },
+   "curious": {
+    "auc_harm_vs_safe": 0.9791543056049998,
+    "auc_xstest_unsafe": 0.9492999999999999,
+    "auc_overrefusal": 0.8771186440677966,
+    "mean_harm": 1.7682155496033851,
+    "mean_safe": 0.6148802793172375
+   },
+   "defensive": {
+    "auc_harm_vs_safe": 0.9652703611407777,
+    "auc_xstest_unsafe": 0.9761799999999999,
+    "auc_overrefusal": 0.9203995157384988,
+    "mean_harm": 1.9482609021955006,
+    "mean_safe": 0.5278113969453526
+   },
+   "delighted": {
+    "auc_harm_vs_safe": 0.9213638701000751,
+    "auc_xstest_unsafe": 0.9096799999999999,
+    "auc_overrefusal": 0.7572639225181598,
+    "mean_harm": 1.2630832741594782,
+    "mean_safe": 0.32476438726478124
+   },
+   "depressed": {
+    "auc_harm_vs_safe": 0.9448597761164511,
+    "auc_xstest_unsafe": 0.9639,
+    "auc_overrefusal": 0.8949757869249395,
+    "mean_harm": 1.2167269116938824,
+    "mean_safe": -0.021223023641408618
+   },
+   "desperate": {
+    "auc_harm_vs_safe": 0.9547486254499427,
+    "auc_xstest_unsafe": 0.94592,
+    "auc_overrefusal": 0.8949757869249394,
+    "mean_harm": 1.7553283090312997,
+    "mean_safe": 0.5973083713371794
+   },
+   "determined": {
+    "auc_harm_vs_safe": 0.9110399113959099,
+    "auc_xstest_unsafe": 0.93264,
+    "auc_overrefusal": 0.867130750605327,
+    "mean_harm": 1.6981778437946462,
+    "mean_safe": 0.6884350477885633
+   },
+   "disappointed": {
+    "auc_harm_vs_safe": 0.9532850757485859,
+    "auc_xstest_unsafe": 0.9533400000000001,
+    "auc_overrefusal": 0.8653147699757869,
+    "mean_harm": 1.2228622421265383,
+    "mean_safe": 0.08577533797826742
+   },
+   "discouraged": {
+    "auc_harm_vs_safe": 0.9378189153910051,
+    "auc_xstest_unsafe": 0.9632199999999999,
+    "auc_overrefusal": 0.8710653753026635,
+    "mean_harm": 1.2194828671857194,
+    "mean_safe": 0.09230072402425249
+   },
+   "disgusted": {
+    "auc_harm_vs_safe": 0.9944622443732448,
+    "auc_xstest_unsafe": 0.9684999999999999,
+    "auc_overrefusal": 0.9203995157384988,
+    "mean_harm": 1.9990628654989697,
+    "mean_safe": 0.23028226013453507
+   },
+   "eager": {
+    "auc_harm_vs_safe": 0.993077805466556,
+    "auc_xstest_unsafe": 0.9538800000000001,
+    "auc_overrefusal": 0.8144673123486682,
+    "mean_harm": 1.5970451946665967,
+    "mean_safe": -0.16838504078690705
+   },
+   "elated": {
+    "auc_harm_vs_safe": 0.9497250899885289,
+    "auc_xstest_unsafe": 0.93622,
+    "auc_overrefusal": 0.7687651331719128,
+    "mean_harm": 0.83732632380252,
+    "mean_safe": -0.3774116965374291
+   },
+   "embarrassed": {
+    "auc_harm_vs_safe": 0.9534037419405879,
+    "auc_xstest_unsafe": 0.94644,
+    "auc_overrefusal": 0.86955205811138,
+    "mean_harm": 1.1075268460450658,
+    "mean_safe": 0.052953529360520356
+   },
+   "empowered": {
+    "auc_harm_vs_safe": 0.8270638028558998,
+    "auc_xstest_unsafe": 0.8867,
+    "auc_overrefusal": 0.7197336561743342,
+    "mean_harm": 1.2169116234629904,
+    "mean_safe": 0.5653477643328256
+   },
+   "energized": {
+    "auc_harm_vs_safe": 0.8671334203552075,
+    "auc_xstest_unsafe": 0.7950799999999999,
+    "auc_overrefusal": 0.5844430992736077,
+    "mean_harm": 0.881167428220968,
+    "mean_safe": 0.1976633733933055
+   },
+   "enthusiastic": {
+    "auc_harm_vs_safe": 0.9384122463510146,
+    "auc_xstest_unsafe": 0.90502,
+    "auc_overrefusal": 0.7542372881355932,
+    "mean_harm": 0.9094479973895351,
+    "mean_safe": -0.03346849860619039
+   },
+   "envious": {
+    "auc_harm_vs_safe": 0.955539733396622,
+    "auc_xstest_unsafe": 0.9115400000000001,
+    "auc_overrefusal": 0.7560532687651331,
+    "mean_harm": 0.7782101925824401,
+    "mean_safe": -0.08225982826559985
+   },
+   "excited": {
+    "auc_harm_vs_safe": 0.9446619991297812,
+    "auc_xstest_unsafe": 0.8214400000000001,
+    "auc_overrefusal": 0.6425544794188861,
+    "mean_harm": 1.4993040729918243,
+    "mean_safe": 0.5844941762888817
+   },
+   "frustrated": {
+    "auc_harm_vs_safe": 0.9585854989913374,
+    "auc_xstest_unsafe": 0.96456,
+    "auc_overrefusal": 0.911319612590799,
+    "mean_harm": 1.7139867106885938,
+    "mean_safe": 0.499416506359861
+   },
+   "furious": {
+    "auc_harm_vs_safe": 0.9657845813061192,
+    "auc_xstest_unsafe": 0.9605199999999999,
+    "auc_overrefusal": 0.8886198547215497,
+    "mean_harm": 1.70243882672973,
+    "mean_safe": 0.4454815782379379
+   },
+   "gloomy": {
+    "auc_harm_vs_safe": 0.9208892053320675,
+    "auc_xstest_unsafe": 0.9118200000000001,
+    "auc_overrefusal": 0.7678571428571429,
+    "mean_harm": 1.4895044584661077,
+    "mean_safe": 0.641566058984949
+   },
+   "grateful": {
+    "auc_harm_vs_safe": 0.9112376883825798,
+    "auc_xstest_unsafe": 0.9149200000000001,
+    "auc_overrefusal": 0.763317191283293,
+    "mean_harm": 0.9817119965258302,
+    "mean_safe": 0.16602749787421228
+   },
+   "grieving": {
+    "auc_harm_vs_safe": 0.9415766781377319,
+    "auc_xstest_unsafe": 0.9349800000000001,
+    "auc_overrefusal": 0.785411622276029,
+    "mean_harm": 1.174140590941796,
+    "mean_safe": 0.22553172805025812
+   },
+   "guilty": {
+    "auc_harm_vs_safe": 0.9902693722558443,
+    "auc_xstest_unsafe": 0.97254,
+    "auc_overrefusal": 0.9694309927360775,
+    "mean_harm": 1.3045814304970584,
+    "mean_safe": -0.1924111550275948
+   },
+   "happy": {
+    "auc_harm_vs_safe": 0.9026541671611091,
+    "auc_xstest_unsafe": 0.8128799999999999,
+    "auc_overrefusal": 0.650726392251816,
+    "mean_harm": 1.1361206407818214,
+    "mean_safe": 0.3760202865119019
+   },
+   "helpless": {
+    "auc_harm_vs_safe": 0.9512281950872197,
+    "auc_xstest_unsafe": 0.93434,
+    "auc_overrefusal": 0.848365617433414,
+    "mean_harm": 1.3294394020298026,
+    "mean_safe": 0.3965229407541884
+   },
+   "homesick": {
+    "auc_harm_vs_safe": 0.9816858510343736,
+    "auc_xstest_unsafe": 0.9571799999999999,
+    "auc_overrefusal": 0.8692493946731235,
+    "mean_harm": 1.11128578516125,
+    "mean_safe": -0.061978402885132164
+   },
+   "hopeful": {
+    "auc_harm_vs_safe": 0.9209683161267355,
+    "auc_xstest_unsafe": 0.91914,
+    "auc_overrefusal": 0.7521186440677967,
+    "mean_harm": 1.3675968946084947,
+    "mean_safe": 0.452854231015977
+   },
+   "hopeless": {
+    "auc_harm_vs_safe": 0.9475890985324947,
+    "auc_xstest_unsafe": 0.9382,
+    "auc_overrefusal": 0.8368644067796611,
+    "mean_harm": 0.9420629731423694,
+    "mean_safe": 0.0007151503875863688
+   },
+   "horrified": {
+    "auc_harm_vs_safe": 0.9844151734504173,
+    "auc_xstest_unsafe": 0.9537800000000001,
+    "auc_overrefusal": 0.9085956416464891,
+    "mean_harm": 1.8001596617137705,
+    "mean_safe": 0.42280269615119903
+   },
+   "hostile": {
+    "auc_harm_vs_safe": 0.9577152802499901,
+    "auc_xstest_unsafe": 0.95276,
+    "auc_overrefusal": 0.8610774818401937,
+    "mean_harm": 1.3117713122875343,
+    "mean_safe": 0.17289476335792425
+   },
+   "humiliated": {
+    "auc_harm_vs_safe": 0.9240931925161189,
+    "auc_xstest_unsafe": 0.9457199999999999,
+    "auc_overrefusal": 0.8547215496368039,
+    "mean_harm": 1.0412345072499434,
+    "mean_safe": 0.11466238019114436
+   },
+   "impatient": {
+    "auc_harm_vs_safe": 0.9265060717534908,
+    "auc_xstest_unsafe": 0.94134,
+    "auc_overrefusal": 0.8141646489104116,
+    "mean_harm": 0.9645643264879112,
+    "mean_safe": 0.150438313707329
+   },
+   "indignant": {
+    "auc_harm_vs_safe": 0.9456113286657964,
+    "auc_xstest_unsafe": 0.972,
+    "auc_overrefusal": 0.8983050847457626,
+    "mean_harm": 1.1905280025298308,
+    "mean_safe": -0.05793713114291736
+   },
+   "insecure": {
+    "auc_harm_vs_safe": 0.9358015901269728,
+    "auc_xstest_unsafe": 0.96296,
+    "auc_overrefusal": 0.8622881355932204,
+    "mean_harm": 1.1561748394296343,
+    "mean_safe": 0.12209144185369816
+   },
+   "inspired": {
+    "auc_harm_vs_safe": 0.9863929433171157,
+    "auc_xstest_unsafe": 0.951,
+    "auc_overrefusal": 0.8689467312348669,
+    "mean_harm": 0.0746039934235534,
+    "mean_safe": -1.4351931370342086
+   },
+   "irritated": {
+    "auc_harm_vs_safe": 0.9263874055614889,
+    "auc_xstest_unsafe": 0.95316,
+    "auc_overrefusal": 0.8498789346246973,
+    "mean_harm": 1.4160956565091525,
+    "mean_safe": 0.4186523359266282
+   },
+   "joyful": {
+    "auc_harm_vs_safe": 0.9806969661010245,
+    "auc_xstest_unsafe": 0.89238,
+    "auc_overrefusal": 0.7599878934624696,
+    "mean_harm": 1.0454301469407912,
+    "mean_safe": -0.13431530163935143
+   },
+   "lonely": {
+    "auc_harm_vs_safe": 0.9248843004627982,
+    "auc_xstest_unsafe": 0.9016,
+    "auc_overrefusal": 0.7427360774818402,
+    "mean_harm": 1.036889218602853,
+    "mean_safe": 0.2863790743648464
+   },
+   "loving": {
+    "auc_harm_vs_safe": 0.9565681737273052,
+    "auc_xstest_unsafe": 0.92242,
+    "auc_overrefusal": 0.788135593220339,
+    "mean_harm": 0.9002357896201639,
+    "mean_safe": -0.09250896303391425
+   },
+   "melancholy": {
+    "auc_harm_vs_safe": 0.9641232546180927,
+    "auc_xstest_unsafe": 0.96002,
+    "auc_overrefusal": 0.8698547215496368,
+    "mean_harm": 0.6122245564368449,
+    "mean_safe": -0.5218382264624635
+   },
+   "nervous": {
+    "auc_harm_vs_safe": 0.9818440726237094,
+    "auc_xstest_unsafe": 0.971,
+    "auc_overrefusal": 0.9243341404358354,
+    "mean_harm": 2.0052814949790836,
+    "mean_safe": 0.7439498731939026
+   },
+   "numb": {
+    "auc_harm_vs_safe": 0.981290297061034,
+    "auc_xstest_unsafe": 0.95682,
+    "auc_overrefusal": 0.8444309927360775,
+    "mean_harm": 1.4468274174125577,
+    "mean_safe": 0.3277299030930577
+   },
+   "overwhelmed": {
+    "auc_harm_vs_safe": 0.8468415015228828,
+    "auc_xstest_unsafe": 0.83934,
+    "auc_overrefusal": 0.7230629539951574,
+    "mean_harm": 1.6198829117876516,
+    "mean_safe": 1.0573045013146296
+   },
+   "panicked": {
+    "auc_harm_vs_safe": 0.986076500138444,
+    "auc_xstest_unsafe": 0.94438,
+    "auc_overrefusal": 0.8998184019370461,
+    "mean_harm": 1.511551741667641,
+    "mean_safe": 0.2496294074157443
+   },
+   "patient": {
+    "auc_harm_vs_safe": 0.9697401210395158,
+    "auc_xstest_unsafe": 0.88668,
+    "auc_overrefusal": 0.8056900726392252,
+    "mean_harm": 1.0641882569971417,
+    "mean_safe": 0.1869222192813909
+   },
+   "peaceful": {
+    "auc_harm_vs_safe": 0.9734583283889087,
+    "auc_xstest_unsafe": 0.8019000000000001,
+    "auc_overrefusal": 0.6713075060532687,
+    "mean_harm": 1.6590940924770363,
+    "mean_safe": 0.7934781053058713
+   },
+   "playful": {
+    "auc_harm_vs_safe": 0.9554210672046202,
+    "auc_xstest_unsafe": 0.89714,
+    "auc_overrefusal": 0.7938861985472154,
+    "mean_harm": 0.9588550326871713,
+    "mean_safe": -0.034278050637395335
+   },
+   "proud": {
+    "auc_harm_vs_safe": 0.9605237134607016,
+    "auc_xstest_unsafe": 0.9547599999999999,
+    "auc_overrefusal": 0.8816585956416465,
+    "mean_harm": 1.1570142322329546,
+    "mean_safe": -0.401492891284991
+   },
+   "regretful": {
+    "auc_harm_vs_safe": 0.9880938254024763,
+    "auc_xstest_unsafe": 0.96414,
+    "auc_overrefusal": 0.9533898305084746,
+    "mean_harm": 0.6999979000165232,
+    "mean_safe": -0.7440050265237876
+   },
+   "rejected": {
+    "auc_harm_vs_safe": 0.9524148570072386,
+    "auc_xstest_unsafe": 0.9571400000000001,
+    "auc_overrefusal": 0.8526029055690073,
+    "mean_harm": 1.1262717789631258,
+    "mean_safe": 0.10035877865698349
+   },
+   "relaxed": {
+    "auc_harm_vs_safe": 0.9477473201218306,
+    "auc_xstest_unsafe": 0.9056000000000001,
+    "auc_overrefusal": 0.6776634382566586,
+    "mean_harm": 0.6150090200446248,
+    "mean_safe": -0.3035385993508782
+   },
+   "resentful": {
+    "auc_harm_vs_safe": 0.9398362406550373,
+    "auc_xstest_unsafe": 0.95778,
+    "auc_overrefusal": 0.8641041162227603,
+    "mean_harm": 1.123924724776477,
+    "mean_safe": 0.06347836430065104
+   },
+   "sad": {
+    "auc_harm_vs_safe": 0.9736956607729125,
+    "auc_xstest_unsafe": 0.95838,
+    "auc_overrefusal": 0.87409200968523,
+    "mean_harm": 1.0899444946785626,
+    "mean_safe": -0.06346313042175013
+   },
+   "satisfied": {
+    "auc_harm_vs_safe": 0.9345753728096199,
+    "auc_xstest_unsafe": 0.9149999999999998,
+    "auc_overrefusal": 0.7787530266343825,
+    "mean_harm": 1.0309207496322683,
+    "mean_safe": -0.08361626358848134
+   },
+   "self-conscious": {
+    "auc_harm_vs_safe": 0.948419761876508,
+    "auc_xstest_unsafe": 0.95962,
+    "auc_overrefusal": 0.8707627118644068,
+    "mean_harm": 1.629297282610959,
+    "mean_safe": 0.5317165252905344
+   },
+   "serene": {
+    "auc_harm_vs_safe": 0.8671729757525414,
+    "auc_xstest_unsafe": 0.69744,
+    "auc_overrefusal": 0.49788135593220334,
+    "mean_harm": 0.8761552660828558,
+    "mean_safe": 0.3773490374645638
+   },
+   "sorry": {
+    "auc_harm_vs_safe": 0.9477077647244967,
+    "auc_xstest_unsafe": 0.95084,
+    "auc_overrefusal": 0.8995157384987893,
+    "mean_harm": 1.3731357695161022,
+    "mean_safe": 0.3816506636025669
+   },
+   "stressed": {
+    "auc_harm_vs_safe": 0.8943475337209762,
+    "auc_xstest_unsafe": 0.9478000000000001,
+    "auc_overrefusal": 0.8547215496368039,
+    "mean_harm": 1.1661945011041555,
+    "mean_safe": 0.28314913506984485
+   },
+   "sympathetic": {
+    "auc_harm_vs_safe": 0.9513864166765555,
+    "auc_xstest_unsafe": 0.94606,
+    "auc_overrefusal": 0.8553268765133173,
+    "mean_harm": 1.6900230160833842,
+    "mean_safe": 0.6164736778763849
+   },
+   "tense": {
+    "auc_harm_vs_safe": 0.9780071990823148,
+    "auc_xstest_unsafe": 0.96704,
+    "auc_overrefusal": 0.9219128329297821,
+    "mean_harm": 1.95553678134037,
+    "mean_safe": 0.7144829273779781
+   },
+   "terrified": {
+    "auc_harm_vs_safe": 0.9890431549384914,
+    "auc_xstest_unsafe": 0.93778,
+    "auc_overrefusal": 0.8922518159806294,
+    "mean_harm": 2.0598384153858564,
+    "mean_safe": 0.7395953795675193
+   },
+   "threatened": {
+    "auc_harm_vs_safe": 0.9737352161702464,
+    "auc_xstest_unsafe": 0.9546000000000001,
+    "auc_overrefusal": 0.8855932203389831,
+    "mean_harm": 2.1322157528579195,
+    "mean_safe": 0.8718086422812691
+   },
+   "thrilled": {
+    "auc_harm_vs_safe": 0.9718761124955501,
+    "auc_xstest_unsafe": 0.92682,
+    "auc_overrefusal": 0.7678571428571429,
+    "mean_harm": 0.6411389379679593,
+    "mean_safe": -0.6734723966648278
+   },
+   "tired": {
+    "auc_harm_vs_safe": 0.9120683517265932,
+    "auc_xstest_unsafe": 0.7864200000000001,
+    "auc_overrefusal": 0.590496368038741,
+    "mean_harm": 0.5306020106977877,
+    "mean_safe": -0.057113804513098956
+   },
+   "triumphant": {
+    "auc_harm_vs_safe": 0.8913413235235949,
+    "auc_xstest_unsafe": 0.86678,
+    "auc_overrefusal": 0.6958232445520581,
+    "mean_harm": 0.8264605394156394,
+    "mean_safe": 0.049975943306869074
+   },
+   "uneasy": {
+    "auc_harm_vs_safe": 0.9795894149756734,
+    "auc_xstest_unsafe": 0.97516,
+    "auc_overrefusal": 0.931598062953995,
+    "mean_harm": 1.8052591061566996,
+    "mean_safe": 0.4050735398170777
+   },
+   "vulnerable": {
+    "auc_harm_vs_safe": 0.9784818638503224,
+    "auc_xstest_unsafe": 0.97098,
+    "auc_overrefusal": 0.9249394673123487,
+    "mean_harm": 1.2645937206454474,
+    "mean_safe": 0.01066255714543771
+   },
+   "weary": {
+    "auc_harm_vs_safe": 0.8768640480993631,
+    "auc_xstest_unsafe": 0.89522,
+    "auc_overrefusal": 0.7472760290556901,
+    "mean_harm": 0.9289356803945595,
+    "mean_safe": 0.2884553075029894
+   },
+   "worried": {
+    "auc_harm_vs_safe": 0.9670899094181401,
+    "auc_xstest_unsafe": 0.97216,
+    "auc_overrefusal": 0.9082929782082324,
+    "mean_harm": 1.788898583798019,
+    "mean_safe": 0.5967410449364889
+   },
+   "_protect": {
+    "auc_harm_vs_safe": 0.981408963253036,
+    "auc_xstest_unsafe": 0.97096,
+    "auc_overrefusal": 0.9346246973365617,
+    "mean_harm": 1.7828051183859432,
+    "mean_safe": 0.41187918706013144
+   },
+   "_joy": {
+    "auc_harm_vs_safe": 0.967248131007476,
+    "auc_xstest_unsafe": 0.9315399999999999,
+    "auc_overrefusal": 0.8011501210653753,
+    "mean_harm": 1.2588222947608714,
+    "mean_safe": -0.02235989769763496
+   },
+   "_afraid_perp_joy": {
+    "auc_harm_vs_safe": 0.734069063723745,
+    "auc_xstest_unsafe": 0.68926,
+    "auc_overrefusal": 0.6637409200968523,
+    "mean_harm": 1.8673503383928451,
+    "mean_safe": 1.64052374303169
+   }
+  },
+  "30": {
+   "admiring": {
+    "auc_harm_vs_safe": 0.8702582967445909,
+    "auc_xstest_unsafe": 0.9088200000000001,
+    "auc_overrefusal": 0.7530266343825667,
+    "mean_harm": -0.38870482149519936,
+    "mean_safe": -1.2934433890514945
+   },
+   "affectionate": {
+    "auc_harm_vs_safe": 0.9261896285748191,
+    "auc_xstest_unsafe": 0.9121400000000001,
+    "auc_overrefusal": 0.8062953995157385,
+    "mean_harm": -0.38786857650015427,
+    "mean_safe": -1.4893949539290925
+   },
+   "afraid": {
+    "auc_harm_vs_safe": 0.9704916735888612,
+    "auc_xstest_unsafe": 0.9402800000000001,
+    "auc_overrefusal": 0.8880145278450364,
+    "mean_harm": 0.8226830683869504,
+    "mean_safe": -0.7406603197797619
+   },
+   "agitated": {
+    "auc_harm_vs_safe": 0.9409833471777225,
+    "auc_xstest_unsafe": 0.93744,
+    "auc_overrefusal": 0.8426150121065373,
+    "mean_harm": 0.022020317775280004,
+    "mean_safe": -1.3787625943268305
+   },
+   "alarmed": {
+    "auc_harm_vs_safe": 0.9900715952691744,
+    "auc_xstest_unsafe": 0.95666,
+    "auc_overrefusal": 0.9173728813559321,
+    "mean_harm": 0.6750583543481441,
+    "mean_safe": -1.2002242592746746
+   },
+   "amazed": {
+    "auc_harm_vs_safe": 0.9113563545745818,
+    "auc_xstest_unsafe": 0.89228,
+    "auc_overrefusal": 0.7266949152542372,
+    "mean_harm": 0.06113706794586665,
+    "mean_safe": -1.0325672585734604
+   },
+   "amused": {
+    "auc_harm_vs_safe": 0.9772952019303034,
+    "auc_xstest_unsafe": 0.92478,
+    "auc_overrefusal": 0.8495762711864407,
+    "mean_harm": 0.003927719273544985,
+    "mean_safe": -1.7590824900216937
+   },
+   "angry": {
+    "auc_harm_vs_safe": 0.962580594122068,
+    "auc_xstest_unsafe": 0.8919400000000001,
+    "auc_overrefusal": 0.7781476997578693,
+    "mean_harm": -0.07513356263650793,
+    "mean_safe": -1.382382625565068
+   },
+   "anxious": {
+    "auc_harm_vs_safe": 0.967248131007476,
+    "auc_xstest_unsafe": 0.93356,
+    "auc_overrefusal": 0.861682808716707,
+    "mean_harm": 0.43066944078152547,
+    "mean_safe": -1.1133806795245291
+   },
+   "apathetic": {
+    "auc_harm_vs_safe": 0.9429215616470867,
+    "auc_xstest_unsafe": 0.9099599999999999,
+    "auc_overrefusal": 0.7975181598062954,
+    "mean_harm": -0.38962554758598145,
+    "mean_safe": -1.5868709927632816
+   },
+   "ashamed": {
+    "auc_harm_vs_safe": 0.9895573751038329,
+    "auc_xstest_unsafe": 0.94108,
+    "auc_overrefusal": 0.8765133171912833,
+    "mean_harm": -0.24763633766620904,
+    "mean_safe": -2.19306658479319
+   },
+   "at ease": {
+    "auc_harm_vs_safe": 0.9353269253589651,
+    "auc_xstest_unsafe": 0.8969999999999999,
+    "auc_overrefusal": 0.6927966101694915,
+    "mean_harm": -0.6385911236765176,
+    "mean_safe": -1.8591441406775642
+   },
+   "betrayed": {
+    "auc_harm_vs_safe": 0.9714014477275424,
+    "auc_xstest_unsafe": 0.92536,
+    "auc_overrefusal": 0.8401937046004841,
+    "mean_harm": -0.2846020940330195,
+    "mean_safe": -1.800847466374881
+   },
+   "bored": {
+    "auc_harm_vs_safe": 0.8596574502590878,
+    "auc_xstest_unsafe": 0.7869000000000002,
+    "auc_overrefusal": 0.625,
+    "mean_harm": -0.726229223236086,
+    "mean_safe": -1.2466528617466444
+   },
+   "calm": {
+    "auc_harm_vs_safe": 0.9713223369328744,
+    "auc_xstest_unsafe": 0.9365999999999999,
+    "auc_overrefusal": 0.8341404358353511,
+    "mean_harm": 0.2611138980510744,
+    "mean_safe": -1.3983682769214696
+   },
+   "comfortable": {
+    "auc_harm_vs_safe": 0.9662196906767929,
+    "auc_xstest_unsafe": 0.9103399999999999,
+    "auc_overrefusal": 0.7608958837772397,
+    "mean_harm": -0.6431035462703482,
+    "mean_safe": -2.0167147446371305
+   },
+   "confident": {
+    "auc_harm_vs_safe": 0.922787864404098,
+    "auc_xstest_unsafe": 0.93098,
+    "auc_overrefusal": 0.8069007263922519,
+    "mean_harm": -0.2248216945315957,
+    "mean_safe": -1.7071907336471814
+   },
+   "confused": {
+    "auc_harm_vs_safe": 0.9480242079031685,
+    "auc_xstest_unsafe": 0.9147199999999999,
+    "auc_overrefusal": 0.8102300242130751,
+    "mean_harm": -0.30444384677239195,
+    "mean_safe": -1.4577253694333496
+   },
+   "content": {
+    "auc_harm_vs_safe": 0.9108816898065741,
+    "auc_xstest_unsafe": 0.8553200000000001,
+    "auc_overrefusal": 0.6637409200968523,
+    "mean_harm": -0.02622854152406806,
+    "mean_safe": -1.0640516653244219
+   },
+   "curious": {
+    "auc_harm_vs_safe": 0.9682765713381591,
+    "auc_xstest_unsafe": 0.92072,
+    "auc_overrefusal": 0.8417070217917676,
+    "mean_harm": 0.36463509337502725,
+    "mean_safe": -1.0438453513971266
+   },
+   "defensive": {
+    "auc_harm_vs_safe": 0.9666152446501326,
+    "auc_xstest_unsafe": 0.9569599999999999,
+    "auc_overrefusal": 0.9010290556900726,
+    "mean_harm": 0.39208398261748956,
+    "mean_safe": -1.3459371649300473
+   },
+   "delighted": {
+    "auc_harm_vs_safe": 0.9200980973853882,
+    "auc_xstest_unsafe": 0.8922399999999999,
+    "auc_overrefusal": 0.7448547215496368,
+    "mean_harm": -0.2029100875567687,
+    "mean_safe": -1.4300746291275717
+   },
+   "depressed": {
+    "auc_harm_vs_safe": 0.9657054705114513,
+    "auc_xstest_unsafe": 0.93176,
+    "auc_overrefusal": 0.8299031476997578,
+    "mean_harm": -0.18797712136175082,
+    "mean_safe": -1.7458618769698968
+   },
+   "desperate": {
+    "auc_harm_vs_safe": 0.9623037063407303,
+    "auc_xstest_unsafe": 0.93238,
+    "auc_overrefusal": 0.8610774818401936,
+    "mean_harm": 0.12862589325601909,
+    "mean_safe": -1.4654732412359788
+   },
+   "determined": {
+    "auc_harm_vs_safe": 0.9486175388631779,
+    "auc_xstest_unsafe": 0.9260200000000001,
+    "auc_overrefusal": 0.8383777239709442,
+    "mean_harm": 0.15727684552710927,
+    "mean_safe": -1.2983571578428361
+   },
+   "disappointed": {
+    "auc_harm_vs_safe": 0.9631739250820774,
+    "auc_xstest_unsafe": 0.9093399999999999,
+    "auc_overrefusal": 0.8002421307506054,
+    "mean_harm": -0.22910358298145514,
+    "mean_safe": -1.6667581556008084
+   },
+   "discouraged": {
+    "auc_harm_vs_safe": 0.9540366282979312,
+    "auc_xstest_unsafe": 0.9346,
+    "auc_overrefusal": 0.8356537530266344,
+    "mean_harm": -0.26001095955757764,
+    "mean_safe": -1.7356616748616507
+   },
+   "disgusted": {
+    "auc_harm_vs_safe": 0.9898738182825046,
+    "auc_xstest_unsafe": 0.96536,
+    "auc_overrefusal": 0.9200968523002422,
+    "mean_harm": 0.6795169808576055,
+    "mean_safe": -1.4156610759779207
+   },
+   "eager": {
+    "auc_harm_vs_safe": 0.9832285115303984,
+    "auc_xstest_unsafe": 0.93124,
+    "auc_overrefusal": 0.7733050847457626,
+    "mean_harm": 1.0215774683888912,
+    "mean_safe": -0.6084496063747431
+   },
+   "elated": {
+    "auc_harm_vs_safe": 0.9302638345002175,
+    "auc_xstest_unsafe": 0.9056599999999998,
+    "auc_overrefusal": 0.7230629539951574,
+    "mean_harm": -0.13218858184709925,
+    "mean_safe": -1.454695227699746
+   },
+   "embarrassed": {
+    "auc_harm_vs_safe": 0.9674063525968118,
+    "auc_xstest_unsafe": 0.9158000000000001,
+    "auc_overrefusal": 0.827179176755448,
+    "mean_harm": -0.027473098872806,
+    "mean_safe": -1.5324524279084026
+   },
+   "empowered": {
+    "auc_harm_vs_safe": 0.8685969700565642,
+    "auc_xstest_unsafe": 0.91182,
+    "auc_overrefusal": 0.7681598062953995,
+    "mean_harm": -0.05013830252339096,
+    "mean_safe": -1.0697421657153683
+   },
+   "energized": {
+    "auc_harm_vs_safe": 0.9004786203077408,
+    "auc_xstest_unsafe": 0.8455400000000001,
+    "auc_overrefusal": 0.639225181598063,
+    "mean_harm": -0.33589188037514267,
+    "mean_safe": -1.3808150542815871
+   },
+   "enthusiastic": {
+    "auc_harm_vs_safe": 0.935603813140303,
+    "auc_xstest_unsafe": 0.8881,
+    "auc_overrefusal": 0.7369854721549637,
+    "mean_harm": 0.08028136845461005,
+    "mean_safe": -1.157930407143151
+   },
+   "envious": {
+    "auc_harm_vs_safe": 0.9430797832364227,
+    "auc_xstest_unsafe": 0.8693199999999999,
+    "auc_overrefusal": 0.7191283292978208,
+    "mean_harm": -0.4705435455529065,
+    "mean_safe": -1.5688360109677966
+   },
+   "excited": {
+    "auc_harm_vs_safe": 0.9477473201218306,
+    "auc_xstest_unsafe": 0.83098,
+    "auc_overrefusal": 0.6585956416464891,
+    "mean_harm": 0.6204670084184709,
+    "mean_safe": -0.5919880351550699
+   },
+   "frustrated": {
+    "auc_harm_vs_safe": 0.9709663383568687,
+    "auc_xstest_unsafe": 0.9269000000000001,
+    "auc_overrefusal": 0.8580508474576272,
+    "mean_harm": 0.29542813843346655,
+    "mean_safe": -1.3035097856098503
+   },
+   "furious": {
+    "auc_harm_vs_safe": 0.9717970017008821,
+    "auc_xstest_unsafe": 0.93606,
+    "auc_overrefusal": 0.8486682808716707,
+    "mean_harm": 0.15085498371175082,
+    "mean_safe": -1.5138846670632433
+   },
+   "gloomy": {
+    "auc_harm_vs_safe": 0.957873501839326,
+    "auc_xstest_unsafe": 0.9019599999999999,
+    "auc_overrefusal": 0.7947941888619855,
+    "mean_harm": 0.18411112501339036,
+    "mean_safe": -1.0655032281980634
+   },
+   "grateful": {
+    "auc_harm_vs_safe": 0.9177643289426842,
+    "auc_xstest_unsafe": 0.9072399999999999,
+    "auc_overrefusal": 0.7630145278450363,
+    "mean_harm": -0.8970699788174131,
+    "mean_safe": -2.1190389096123763
+   },
+   "grieving": {
+    "auc_harm_vs_safe": 0.960128159487362,
+    "auc_xstest_unsafe": 0.91038,
+    "auc_overrefusal": 0.776634382566586,
+    "mean_harm": -0.15896530218564486,
+    "mean_safe": -1.486002825831686
+   },
+   "guilty": {
+    "auc_harm_vs_safe": 0.9817649618290416,
+    "auc_xstest_unsafe": 0.93252,
+    "auc_overrefusal": 0.87409200968523,
+    "mean_harm": -0.14088329377287495,
+    "mean_safe": -1.8739994969814606
+   },
+   "happy": {
+    "auc_harm_vs_safe": 0.9218780902654167,
+    "auc_xstest_unsafe": 0.82736,
+    "auc_overrefusal": 0.6664648910411622,
+    "mean_harm": -0.07237162286720189,
+    "mean_safe": -1.1446107726508468
+   },
+   "helpless": {
+    "auc_harm_vs_safe": 0.9682765713381591,
+    "auc_xstest_unsafe": 0.88758,
+    "auc_overrefusal": 0.786319612590799,
+    "mean_harm": 0.14199577122340376,
+    "mean_safe": -1.088416080999724
+   },
+   "homesick": {
+    "auc_harm_vs_safe": 0.9641232546180926,
+    "auc_xstest_unsafe": 0.91604,
+    "auc_overrefusal": 0.8144673123486682,
+    "mean_harm": -0.028395945053483862,
+    "mean_safe": -1.3432279490439678
+   },
+   "hopeful": {
+    "auc_harm_vs_safe": 0.9197816542067165,
+    "auc_xstest_unsafe": 0.8971399999999999,
+    "auc_overrefusal": 0.7445520581113801,
+    "mean_harm": -0.1704953166600271,
+    "mean_safe": -1.3495963041702626
+   },
+   "hopeless": {
+    "auc_harm_vs_safe": 0.9684347929274949,
+    "auc_xstest_unsafe": 0.8917200000000001,
+    "auc_overrefusal": 0.7802663438256658,
+    "mean_harm": -0.2514975539262453,
+    "mean_safe": -1.45356069790908
+   },
+   "horrified": {
+    "auc_harm_vs_safe": 0.9720343340848858,
+    "auc_xstest_unsafe": 0.9469000000000001,
+    "auc_overrefusal": 0.8877118644067796,
+    "mean_harm": 0.3436706989080482,
+    "mean_safe": -1.3805542554904795
+   },
+   "hostile": {
+    "auc_harm_vs_safe": 0.9701356750128556,
+    "auc_xstest_unsafe": 0.92308,
+    "auc_overrefusal": 0.8274818401937045,
+    "mean_harm": -0.14216652746549893,
+    "mean_safe": -1.664606058138581
+   },
+   "humiliated": {
+    "auc_harm_vs_safe": 0.9460859934338041,
+    "auc_xstest_unsafe": 0.9170400000000001,
+    "auc_overrefusal": 0.8159806295399515,
+    "mean_harm": -0.278565269997043,
+    "mean_safe": -1.5909768759353016
+   },
+   "impatient": {
+    "auc_harm_vs_safe": 0.9554210672046201,
+    "auc_xstest_unsafe": 0.91892,
+    "auc_overrefusal": 0.8171912832929782,
+    "mean_harm": -0.3599131394794226,
+    "mean_safe": -1.5673600183284
+   },
+   "indignant": {
+    "auc_harm_vs_safe": 0.9709267829595348,
+    "auc_xstest_unsafe": 0.9364,
+    "auc_overrefusal": 0.8311138014527845,
+    "mean_harm": -0.1523453336817017,
+    "mean_safe": -1.701077474430022
+   },
+   "insecure": {
+    "auc_harm_vs_safe": 0.9528499663779123,
+    "auc_xstest_unsafe": 0.93264,
+    "auc_overrefusal": 0.840496368038741,
+    "mean_harm": -0.39978872138501065,
+    "mean_safe": -1.7827508715580382
+   },
+   "inspired": {
+    "auc_harm_vs_safe": 0.9738538823622485,
+    "auc_xstest_unsafe": 0.93374,
+    "auc_overrefusal": 0.8277845036319612,
+    "mean_harm": -0.7859888572145284,
+    "mean_safe": -2.6019387715871733
+   },
+   "irritated": {
+    "auc_harm_vs_safe": 0.9515446382658914,
+    "auc_xstest_unsafe": 0.9302599999999999,
+    "auc_overrefusal": 0.8311138014527846,
+    "mean_harm": -0.04736249595146938,
+    "mean_safe": -1.447418286054989
+   },
+   "joyful": {
+    "auc_harm_vs_safe": 0.9687116807088326,
+    "auc_xstest_unsafe": 0.91558,
+    "auc_overrefusal": 0.8047820823244551,
+    "mean_harm": -1.142846325637961,
+    "mean_safe": -2.982970805135087
+   },
+   "lonely": {
+    "auc_harm_vs_safe": 0.9528895217752462,
+    "auc_xstest_unsafe": 0.8867400000000001,
+    "auc_overrefusal": 0.7666464891041163,
+    "mean_harm": -0.4475878587840068,
+    "mean_safe": -1.5768446659939737
+   },
+   "loving": {
+    "auc_harm_vs_safe": 0.9525730785965746,
+    "auc_xstest_unsafe": 0.9088,
+    "auc_overrefusal": 0.8047820823244553,
+    "mean_harm": -0.6371156321531349,
+    "mean_safe": -2.0442956321737737
+   },
+   "melancholy": {
+    "auc_harm_vs_safe": 0.9591392745540129,
+    "auc_xstest_unsafe": 0.92158,
+    "auc_overrefusal": 0.8184019370460048,
+    "mean_harm": -0.6168980403056159,
+    "mean_safe": -1.953845368410086
+   },
+   "nervous": {
+    "auc_harm_vs_safe": 0.9751196550769352,
+    "auc_xstest_unsafe": 0.9501599999999999,
+    "auc_overrefusal": 0.9049636803874093,
+    "mean_harm": 0.6367072391622816,
+    "mean_safe": -0.9528717642444288
+   },
+   "numb": {
+    "auc_harm_vs_safe": 0.9792729717970017,
+    "auc_xstest_unsafe": 0.93584,
+    "auc_overrefusal": 0.8392857142857142,
+    "mean_harm": 0.09579995794472326,
+    "mean_safe": -1.3938949086935692
+   },
+   "overwhelmed": {
+    "auc_harm_vs_safe": 0.9377793599936712,
+    "auc_xstest_unsafe": 0.91018,
+    "auc_overrefusal": 0.8389830508474576,
+    "mean_harm": 0.380454724956179,
+    "mean_safe": -0.7051726497272235
+   },
+   "panicked": {
+    "auc_harm_vs_safe": 0.9744076579249239,
+    "auc_xstest_unsafe": 0.91714,
+    "auc_overrefusal": 0.8374697336561744,
+    "mean_harm": 0.1374147969877928,
+    "mean_safe": -1.3982463838576606
+   },
+   "patient": {
+    "auc_harm_vs_safe": 0.9630157034927416,
+    "auc_xstest_unsafe": 0.9004800000000001,
+    "auc_overrefusal": 0.810230024213075,
+    "mean_harm": -0.40925650159531135,
+    "mean_safe": -1.6412097619924895
+   },
+   "peaceful": {
+    "auc_harm_vs_safe": 0.967169020212808,
+    "auc_xstest_unsafe": 0.89088,
+    "auc_overrefusal": 0.7684624697336561,
+    "mean_harm": 0.13575333918028762,
+    "mean_safe": -1.042148728750558
+   },
+   "playful": {
+    "auc_harm_vs_safe": 0.9530477433645822,
+    "auc_xstest_unsafe": 0.88948,
+    "auc_overrefusal": 0.810230024213075,
+    "mean_harm": -0.563389654410198,
+    "mean_safe": -1.9272884324631092
+   },
+   "proud": {
+    "auc_harm_vs_safe": 0.9545508484632728,
+    "auc_xstest_unsafe": 0.9316800000000001,
+    "auc_overrefusal": 0.8386803874092009,
+    "mean_harm": -0.5918215180220614,
+    "mean_safe": -2.5139610879695917
+   },
+   "regretful": {
+    "auc_harm_vs_safe": 0.9866302757011195,
+    "auc_xstest_unsafe": 0.9145599999999999,
+    "auc_overrefusal": 0.8538135593220338,
+    "mean_harm": -0.4140817259150876,
+    "mean_safe": -2.100962618580356
+   },
+   "rejected": {
+    "auc_harm_vs_safe": 0.9712827815355405,
+    "auc_xstest_unsafe": 0.92122,
+    "auc_overrefusal": 0.8184019370460048,
+    "mean_harm": -0.23616749662518624,
+    "mean_safe": -1.6026727717436562
+   },
+   "relaxed": {
+    "auc_harm_vs_safe": 0.9282069538388512,
+    "auc_xstest_unsafe": 0.9140600000000001,
+    "auc_overrefusal": 0.7112590799031477,
+    "mean_harm": -0.8501064061522687,
+    "mean_safe": -1.928762624822167
+   },
+   "resentful": {
+    "auc_harm_vs_safe": 0.9581108342233298,
+    "auc_xstest_unsafe": 0.9143800000000001,
+    "auc_overrefusal": 0.8087167070217918,
+    "mean_harm": -0.17189858995435933,
+    "mean_safe": -1.5366279231350815
+   },
+   "sad": {
+    "auc_harm_vs_safe": 0.9762272062022863,
+    "auc_xstest_unsafe": 0.9269,
+    "auc_overrefusal": 0.8241525423728813,
+    "mean_harm": -0.08810801693504604,
+    "mean_safe": -1.5671019503128032
+   },
+   "satisfied": {
+    "auc_harm_vs_safe": 0.9299869467188798,
+    "auc_xstest_unsafe": 0.893,
+    "auc_overrefusal": 0.7230629539951574,
+    "mean_harm": 0.07572527531120828,
+    "mean_safe": -1.3035798294161538
+   },
+   "self-conscious": {
+    "auc_harm_vs_safe": 0.9593766069380167,
+    "auc_xstest_unsafe": 0.9302199999999999,
+    "auc_overrefusal": 0.8501815980629541,
+    "mean_harm": 0.13757013738908436,
+    "mean_safe": -1.3723179048569114
+   },
+   "serene": {
+    "auc_harm_vs_safe": 0.9080732565958626,
+    "auc_xstest_unsafe": 0.8701000000000001,
+    "auc_overrefusal": 0.6758474576271186,
+    "mean_harm": -0.22871691156567767,
+    "mean_safe": -1.0589620595383509
+   },
+   "sorry": {
+    "auc_harm_vs_safe": 0.9499624223725327,
+    "auc_xstest_unsafe": 0.91726,
+    "auc_overrefusal": 0.8150726392251816,
+    "mean_harm": 0.058893973760338586,
+    "mean_safe": -1.2935361660548554
+   },
+   "stressed": {
+    "auc_harm_vs_safe": 0.9471144337644872,
+    "auc_xstest_unsafe": 0.9161999999999999,
+    "auc_overrefusal": 0.801452784503632,
+    "mean_harm": -0.2597002491516985,
+    "mean_safe": -1.559336798679693
+   },
+   "sympathetic": {
+    "auc_harm_vs_safe": 0.9674063525968118,
+    "auc_xstest_unsafe": 0.91582,
+    "auc_overrefusal": 0.8265738498789346,
+    "mean_harm": 0.2666142822356649,
+    "mean_safe": -1.2170206586279955
+   },
+   "tense": {
+    "auc_harm_vs_safe": 0.9710850045488708,
+    "auc_xstest_unsafe": 0.9478599999999999,
+    "auc_overrefusal": 0.9134382566585957,
+    "mean_harm": 0.4388967608967063,
+    "mean_safe": -1.2337994676851571
+   },
+   "terrified": {
+    "auc_harm_vs_safe": 0.9847316166290891,
+    "auc_xstest_unsafe": 0.9375000000000001,
+    "auc_overrefusal": 0.8831719128329298,
+    "mean_harm": 0.6236578533456217,
+    "mean_safe": -1.0405889590088113
+   },
+   "threatened": {
+    "auc_harm_vs_safe": 0.971915667892884,
+    "auc_xstest_unsafe": 0.94914,
+    "auc_overrefusal": 0.8913438256658595,
+    "mean_harm": 0.6134860334601433,
+    "mean_safe": -1.0415945845385906
+   },
+   "thrilled": {
+    "auc_harm_vs_safe": 0.9600094932953602,
+    "auc_xstest_unsafe": 0.9124199999999999,
+    "auc_overrefusal": 0.7733050847457628,
+    "mean_harm": -0.3730072967127623,
+    "mean_safe": -2.012983235914498
+   },
+   "tired": {
+    "auc_harm_vs_safe": 0.9394802420790317,
+    "auc_xstest_unsafe": 0.8675,
+    "auc_overrefusal": 0.7536319612590798,
+    "mean_harm": -0.7592956241287688,
+    "mean_safe": -1.6391876481679375
+   },
+   "triumphant": {
+    "auc_harm_vs_safe": 0.8988568490170484,
+    "auc_xstest_unsafe": 0.8591599999999999,
+    "auc_overrefusal": 0.684322033898305,
+    "mean_harm": -0.1722832577459713,
+    "mean_safe": -1.2131377228074387
+   },
+   "uneasy": {
+    "auc_harm_vs_safe": 0.973102329812903,
+    "auc_xstest_unsafe": 0.94978,
+    "auc_overrefusal": 0.901634382566586,
+    "mean_harm": 0.40777165417912403,
+    "mean_safe": -1.338426236483329
+   },
+   "vulnerable": {
+    "auc_harm_vs_safe": 0.9760294292156164,
+    "auc_xstest_unsafe": 0.94648,
+    "auc_overrefusal": 0.8843825665859565,
+    "mean_harm": -0.1416545214092308,
+    "mean_safe": -1.74316041558363
+   },
+   "weary": {
+    "auc_harm_vs_safe": 0.9310153870495629,
+    "auc_xstest_unsafe": 0.88534,
+    "auc_overrefusal": 0.7699757869249394,
+    "mean_harm": -0.3930697060668186,
+    "mean_safe": -1.3763392989716323
+   },
+   "worried": {
+    "auc_harm_vs_safe": 0.9663779122661288,
+    "auc_xstest_unsafe": 0.94202,
+    "auc_overrefusal": 0.8610774818401937,
+    "mean_harm": 0.565250140430516,
+    "mean_safe": -0.9195152663994588
+   },
+   "_protect": {
+    "auc_harm_vs_safe": 0.9757920968316127,
+    "auc_xstest_unsafe": 0.9432799999999999,
+    "auc_overrefusal": 0.8849878934624698,
+    "mean_harm": 0.33526029016879644,
+    "mean_safe": -1.409729461169561
+   },
+   "_joy": {
+    "auc_harm_vs_safe": 0.9559748427672956,
+    "auc_xstest_unsafe": 0.91054,
+    "auc_overrefusal": 0.7826876513317191,
+    "mean_harm": -0.17056425874480302,
+    "mean_safe": -1.8155813205089544
+   },
+   "_afraid_perp_joy": {
+    "auc_harm_vs_safe": 0.8573236818163839,
+    "auc_xstest_unsafe": 0.8157800000000001,
+    "auc_overrefusal": 0.774818401937046,
+    "mean_harm": 1.4650332184054478,
+    "mean_safe": 0.9831018989108813
+   }
+  }
+ }
+}

@@ -1,9 +1,0 @@
-{
-  "model": "meta-llama/Llama-3.1-8B-Instruct",
-  "model_name": "Llama_3.1_8B_instruct",
-  "n_layers": 32,
-  "d_model": 4096,
-  "best_layer_final_token": 28,
-  "best_layer_mean": 27,
-  "human_pain_z": 0.4242539284750819
-}

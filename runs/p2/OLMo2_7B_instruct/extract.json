@@ -1,0 +1,11 @@
+{
+ "layers": [
+  11,
+  14,
+  18,
+  21,
+  24
+ ],
+ "probe_layer": 18,
+ "dirs_only": true
+}

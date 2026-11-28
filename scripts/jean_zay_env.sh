@@ -8,7 +8,7 @@ if [[ "${FEELING_AXI_MODULES_PRELOADED:-0}" != 1 ]]; then
     exit 2
 fi
 
-export HF_HOME="${FEELING_AXI_HF_HOME:-/lustre/fswork/projects/rech/fas/uul94gf/hf_cache}"
+export HF_HOME="${FEELING_AXI_HF_HOME:-${WORK:-$repo_root}/hf_cache}"
 export HF_HUB_CACHE="$HF_HOME/hub"
 export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
 export TRANSFORMERS_OFFLINE="${TRANSFORMERS_OFFLINE:-1}"

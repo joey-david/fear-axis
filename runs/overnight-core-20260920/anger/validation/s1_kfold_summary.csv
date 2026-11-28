@@ -1,3 +1,0 @@
-model,extraction,s2_layer,s1_heldout_auc_at_s2_layer,s1_best_layer,s1_heldout_auc_at_best_layer,s1_1P_heldout_at_best,s1_3P_heldout_at_best
-Qwen_2.5_32B_instruct_abliterated,final_token,28,0.9424999999999999,24,0.9495,0.966,0.9330000000000002
-Qwen_2.5_32B_instruct_abliterated,mean,0,0.94475,62,0.95825,0.9695,0.9470000000000001

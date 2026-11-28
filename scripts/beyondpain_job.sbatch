@@ -2,7 +2,7 @@
 # One beyondpain stage. QoS, time, GPU count and job name are set on the sbatch command
 # line by scripts/beyondpain_campaign.sh from `python -m beyondpain plan --emit`.
 # BP_ARGS holds the stage arguments; "&&"-chained stages run in order.
-#SBATCH --account=fas@h100
+#SBATCH --account=tff@h100
 #SBATCH --partition=gpu_p6
 #SBATCH --constraint=h100
 #SBATCH --nodes=1

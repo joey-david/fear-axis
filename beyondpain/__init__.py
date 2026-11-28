@@ -1,5 +1,5 @@
-"""Experiments for "Beyond the Pain Axis": dose-matched steering, blind judging,
-prompt-distilled state vectors and controlled state-reduction choices.
+"""Core code for the unified paper on LLM emotion steering: separating refusal-erosion
+artefacts (Part I) from functional fear-to-refusal circuits (Part II).
 
-Every stage is a subcommand of ``python -m beyondpain``; see docs/PAPER_PLAN.md.
+Run Part II stages via ``python -m beyondpain p2 <stage> ...``.
 """

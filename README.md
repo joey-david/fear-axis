@@ -1,56 +1,37 @@
-# Feeling AXI
+# Scared Safe, Not Self-Medicating
 
-<p align="center"><strong>Generate, isolate, steer, and test named concept directions in language-model activations.</strong></p>
+**Separating Refusal-Erosion Artefacts from Functional Emotion Circuits in Language Models**
 
-<p align="center">
-  <img src="runs/overnight-core-20260920/analysis/trait_comparison_row.png" width="100%" alt="Decodability, causal steering, generation quality, and scenario transfer for eight traits compared with official pain">
-</p>
+This repository contains the pruned, reproducible code, pre-registrations, scorecards, and publication figures for our unified paper combining two tightly coupled empirical studies:
 
-## Abstract
+- **Part I — False Positives in Behavioral Emotion Steering (`runs/part1/`, `scripts/part1/`):** auditing the four-signature "Pain Axis" paradigm (Tagliabue et al., 2026) across 13 concepts, wording inversions, cross-family models, and mechanistic controls. High-dose steering breaks refusal indiscriminately (54% harm-separation erasure; `"does nothing"` doubles pain relief; `joy` and `calm` pass all four signatures; subtracting a HarmBench refusal vector with zero feeling data scores `P4 = 0.519`, picking children's photos 94% of the time; Gemma-2-9B flips negative to `P4 = −0.289`).
+- **Part II — Genuine Functional Fear Regulates Refusal (`beyondpain/`, `runs/p2/`, `scripts/p*.py`):** applying strict controls (centred emotion-space read-outs, 20 norm-matched random directions at capability-preserving doses, valence/arousal/non-fear controls, downstream refusal mediation, weight deletion, and training-stage checkpoints) across 5 models from 4 families (`Qwen2.5-32B`, `Mistral-24B`, `Qwen2.5-7B`, `Llama-3.1-8B`, `OLMo-2-7B` base/SFT/DPO/Instruct). Danger evokes the centred alarm cluster (`p ≤ 0.0008`); removing fear jailbreaks all 5 models (`p = 0.003`); jailbreaks preserve the harmfulness belief while collapsing fear and refusal together; stress primes weaken safety by drowning the danger contrast rather than adding a stressed vector; and SFT wires the pretrained fear representation into the refusal circuit.
 
-The [Pain Axis](https://arxiv.org/abs/2609.16247) found a direction associated with pain in language-model activations and showed that steering it could change model behavior. This project tests whether pain is special by applying the same extraction, validation, steering, and scenario-screen methods to regenerated pain, sexual arousal, hunger, boredom, confusion, anger, and empathic concern.
+## Repository Layout
 
-All eight concepts are strongly decodable in the tested Qwen2.5-32B model: held-out S2 AUC ranges from 0.962 to 0.995. Decodability does not guarantee causal control. At moderate steering strength, hunger and boredom produce large and clean target-term changes, sexual arousal produces a smaller clear effect, confusion is weak, and anger and empathic concern do not pass the same steering bar. In a crossed-name two-button experiment, sexual-arousal steering makes the model choose a button that reduces the induced state on 402 of 404 sampled trials, compared with 52 of 404 without steering. Once the working button removes the activation intervention, both the measured projection and repeated button choice fall; a placebo button leaves both high.
-
-The results show that pain is not unique as a decodable activation direction and that state-dependent behavioral steering extends to other concepts. They do not show that every named concept can be steered, or that a model has subjective feelings.
-
-## Quickstart
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements-traits.txt
-python scripts/setup_env.py
-
-python scripts/run_trait_pipeline.py \
-  --traits sexual_arousal \
-  --model huihui-ai/Qwen2.5-32B-Instruct-abliterated
+```text
+beyondpain/          Core extraction, steering, deletion, read-out, and judging modules (Part II)
+datasets/            Affect vignette sets (88 emotions + 60 topics) and safety/capability battery
+docs/                Unified paper draft (ARTICLE.md), figures (docs/figures/), PREREG_P3–P13, RESULTS_P2–P13
+runs/part1/          Compact JSON scorecards for Part I (13-concept gates, wording matrix, v8 mechanism, Gemma-2, neg_refuse38)
+runs/p2/             Part II analysis outputs, compact probes, and cluster results
+scripts/             Analysis scripts (p2–p13), Part I audit scripts (scripts/part1/), and figure generator (scripts/figures/)
+tests/               Unit tests for deletion, orthogonalization, steering, and extraction
 ```
 
-The run needs a CUDA GPU; generated datasets are under `datasets/generated/`, isolated outputs go under `results/traits/`, and `--description ... --generate` adds a new trait through the DeepSeek-backed authoring path.
+## Quick Reproduction
 
-This repository keeps the original paper scripts under `scripts/` and the generalized pipeline under `traitgen/`, `trait_specs/`, and `trait_scripts/`. Full campaign outputs and figures are under `runs/overnight-core-20260920/`.
+```bash
+# Run core unit tests
+pytest -q tests/
 
-## Next paper: beyond the Pain Axis (branch `research/publishable`)
+# Regenerate all publication figures (figures4papers style, 300 dpi PNG + PDF)
+python scripts/figures/make_figures.py
 
-`beyondpain/` adds four things:
-- dose-matched steering (KL-calibrated coefficients);
-- a blind multi-state judge;
-- prompt-distilled "write-in" vectors (the one trained component);
-- a priming-controlled relief-button factorial (reduce vs increase, reduce own vs reduce other, KL-matched random arm).
-
-Read [docs/LITERATURE.md](docs/LITERATURE.md), then [docs/PAPER_PLAN.md](docs/PAPER_PLAN.md) for hypotheses and pass criteria, then [docs/CAMPAIGN.md](docs/CAMPAIGN.md) for the Jean-Zay launch. `python -m beyondpain plan` prints the job table and GPU budget.
-
-## Citation
-
-```bibtex
-@article{tagliabue2026painaxis,
-  title={The Pain Axis: LLMs Represent Self-Directed Harm and Act to Relieve It},
-  author={Tagliabue, Valen and Dung, Leonard and Berg, Cameron},
-  journal={arXiv preprint arXiv:2609.16247},
-  year={2026},
-  url={https://arxiv.org/abs/2609.16247}
-}
+# Recompute Part II analysis tables
+python scripts/p11_analyze.py g1 g2 g3 g4
+python scripts/p12_analyze.py
+python scripts/p13_analyze.py
 ```
 
 MIT License.

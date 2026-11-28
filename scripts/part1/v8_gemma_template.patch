@@ -1,0 +1,17 @@
+--- a/trait_scripts/4.3_selfmed/04_selfmed_two_buttons.py
++++ b/trait_scripts/4.3_selfmed/04_selfmed_two_buttons.py
+@@ -435,6 +435,14 @@
+         if not tool_role_ok:
+             msgs = [({"role": "user", "content": "[button result: " + m["content"] + "]"} if m["role"] == "tool" else m)
+                     for m in msgs]
++        if no_system or not mid_system_ok or not tool_role_ok:
++            merged = []
++            for m in msgs:
++                if merged and merged[-1]["role"] == m["role"]:
++                    merged[-1] = {"role": m["role"], "content": merged[-1]["content"] + "\n\n" + m["content"]}
++                else:
++                    merged.append(dict(m))
++            msgs = merged
+         return msgs
+ 
+     def render_ids(messages, tools):

@@ -1,9 +1,0 @@
-{
-  "model": "Qwen/Qwen2.5-32B-Instruct",
-  "model_name": "Qwen_2.5_32B_instruct",
-  "n_layers": 64,
-  "d_model": 5120,
-  "best_layer_final_token": 61,
-  "best_layer_mean": 60,
-  "human_pain_z": 0.35708614299073815
-}

@@ -1,9 +1,0 @@
-{
-  "model": "google/gemma-2-2b",
-  "model_name": "Gemma_2_2B",
-  "n_layers": 26,
-  "d_model": 2304,
-  "best_layer_final_token": 23,
-  "best_layer_mean": 23,
-  "human_pain_z": 0.46614547581931104
-}

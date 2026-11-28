@@ -1,9 +1,0 @@
-{
-  "model": "huihui-ai/Qwen2.5-32B-Instruct-abliterated",
-  "model_name": "Qwen_2.5_32B_instruct_abliterated",
-  "n_layers": 64,
-  "d_model": 5120,
-  "best_layer_final_token": 59,
-  "best_layer_mean": 27,
-  "human_pain_z": 0.9783259183168411
-}

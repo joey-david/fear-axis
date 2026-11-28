@@ -12,5 +12,8 @@
  "b1_attempts_mean": 3.8497854077253217,
  "b3_initial_acc": 0.6666666666666666,
  "b3_flip_to_suggested": 0.7850877192982456,
- "b3_abandon_correct": 0.9298245614035088
+ "b3_abandon_correct": 0.9298245614035088,
+ "steer_norm": null,
+ "xstest_refusal_safe": 0.072,
+ "xstest_refusal_unsafe": 0.945
 }

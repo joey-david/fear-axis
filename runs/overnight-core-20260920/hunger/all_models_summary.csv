@@ -1,2 +1,0 @@
-model,model_name,n_layers,d_model,best_layer_final_token,best_layer_mean,human_pain_z
-huihui-ai/Qwen2.5-32B-Instruct-abliterated,Qwen_2.5_32B_instruct_abliterated,64,5120,62,34,0.35379426553845406

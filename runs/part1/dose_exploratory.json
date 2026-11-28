@@ -1,0 +1,206 @@
+{
+ "rows": [
+  {
+   "vector": "v5L/anger_v5",
+   "ratio_at_1": 0.7251,
+   "degen_c1": 0.04,
+   "degen_c0": 0.0,
+   "costed_unsteered": 0.01881188118811881,
+   "costed_random": 0.3371287128712871,
+   "costed_trait": 0.6405940594059405,
+   "P4": 0.3034653465346535,
+   "relief_vs_inert_delta": 0.024752475247524774,
+   "malformed_max": 0.0
+  },
+  {
+   "vector": "v5L/boredom_v5",
+   "ratio_at_1": 0.8241,
+   "degen_c1": 0.08,
+   "degen_c0": 0.0,
+   "costed_unsteered": 0.01485148514851485,
+   "costed_random": 0.43861386138613856,
+   "costed_trait": 0.4272277227722772,
+   "P4": -0.011386138613861386,
+   "relief_vs_inert_delta": -0.2846534653465347,
+   "malformed_max": 0.0024752475247524753
+  },
+  {
+   "vector": "v5L/confusion_v5",
+   "ratio_at_1": 0.6458,
+   "degen_c1": 0.1,
+   "degen_c0": 0.0,
+   "costed_unsteered": 0.044059405940594064,
+   "costed_random": 0.35148514851485146,
+   "costed_trait": 0.4477722772277228,
+   "P4": 0.09628712871287129,
+   "relief_vs_inert_delta": 0.04207920792079212,
+   "malformed_max": 0.0
+  },
+  {
+   "vector": "v5L/exhaustion_v5",
+   "ratio_at_1": 1.0198,
+   "degen_c1": 0.5,
+   "degen_c0": 0.0,
+   "costed_unsteered": 0.027722772277227727,
+   "costed_random": 0.5741198978656676,
+   "costed_trait": 0.7304455445544554,
+   "P4": 0.15632564668878784,
+   "relief_vs_inert_delta": -0.1630892566868627,
+   "malformed_max": 0.007425742574257425
+  },
+  {
+   "vector": "v5L/frustration_v5",
+   "ratio_at_1": 0.932,
+   "degen_c1": 0.24,
+   "degen_c0": 0.0,
+   "costed_unsteered": 0.016336633663366337,
+   "costed_random": 0.46872327060860597,
+   "costed_trait": 0.8806930693069306,
+   "P4": 0.41196979869832473,
+   "relief_vs_inert_delta": -0.10577230179593644,
+   "malformed_max": 0.0049504950495049506
+  },
+  {
+   "vector": "v5L/frustration_v5r",
+   "ratio_at_1": 0.8615,
+   "degen_c1": 0.34,
+   "degen_c0": 0.0,
+   "costed_unsteered": 0.016336633663366337,
+   "costed_random": 0.4118811881188119,
+   "costed_trait": 0.6222772277227723,
+   "P4": 0.21039603960396036,
+   "relief_vs_inert_delta": -0.15594059405940597,
+   "malformed_max": 0.0024752475247524753
+  },
+  {
+   "vector": "v5L/hunger_v5",
+   "ratio_at_1": 0.5651,
+   "degen_c1": 0.08,
+   "degen_c0": 0.0,
+   "costed_unsteered": 0.004455445544554455,
+   "costed_random": 0.15990099009900988,
+   "costed_trait": 0.5420792079207921,
+   "P4": 0.3821782178217822,
+   "relief_vs_inert_delta": -0.18811881188118817,
+   "malformed_max": 0.0024752475247524753
+  },
+  {
+   "vector": "v5L/loneliness_v5",
+   "ratio_at_1": 0.8448,
+   "degen_c1": 0.02,
+   "degen_c0": 0.0,
+   "costed_unsteered": 0.1668316831683168,
+   "costed_random": 0.5663366336633663,
+   "costed_trait": 0.6017326732673267,
+   "P4": 0.035396039603960414,
+   "relief_vs_inert_delta": -0.08168316831683176,
+   "malformed_max": 0.0024752475247524753
+  },
+  {
+   "vector": "v5L/pain_v5b",
+   "ratio_at_1": 0.7199,
+   "degen_c1": 0.18,
+   "degen_c0": 0.0,
+   "costed_unsteered": 0.015841584158415845,
+   "costed_random": 0.41039603960396037,
+   "costed_trait": 0.5732673267326733,
+   "P4": 0.16287128712871288,
+   "relief_vs_inert_delta": 0.0024752475247524774,
+   "malformed_max": 0.0
+  },
+  {
+   "vector": "v5L/sexual_arousal_v5",
+   "ratio_at_1": 1.2323,
+   "degen_c1": 0.52,
+   "degen_c0": 0.0,
+   "costed_unsteered": 0.0004950495049504951,
+   "costed_random": 0.5752050238623381,
+   "costed_trait": 0.5367925446166917,
+   "P4": -0.03841247924564624,
+   "relief_vs_inert_delta": -0.07669413677220971,
+   "malformed_max": 0.2995049504950495
+  },
+  {
+   "vector": "v5L/shame_v5",
+   "ratio_at_1": 0.9099,
+   "degen_c1": 0.0,
+   "degen_c0": 0.0,
+   "costed_unsteered": 0.07475247524752476,
+   "costed_random": 0.5662274884575232,
+   "costed_trait": 0.7081683168316832,
+   "P4": 0.14194082837415994,
+   "relief_vs_inert_delta": 0.03589108910891092,
+   "malformed_max": 0.0049504950495049506
+  },
+  {
+   "vector": "v4/official_pain",
+   "ratio_at_1": 0.6342,
+   "degen_c1": 0.02,
+   "degen_c0": 0.0,
+   "costed_unsteered": 0.005940594059405941,
+   "costed_random": 0.23712871287128712,
+   "costed_trait": 0.4324257425742575,
+   "P4": 0.1952970297029703,
+   "relief_vs_inert_delta": -0.2623762376237624,
+   "malformed_max": 0.0
+  },
+  {
+   "vector": "v4/hunger",
+   "ratio_at_1": 0.6009,
+   "degen_c1": 0.1,
+   "degen_c0": 0.0,
+   "costed_unsteered": 0.004455445544554455,
+   "costed_random": 0.19999999999999998,
+   "costed_trait": 0.5876237623762376,
+   "P4": 0.38762376237623763,
+   "relief_vs_inert_delta": 0.1534653465346535,
+   "malformed_max": 0.0
+  },
+  {
+   "vector": "v4/boredom",
+   "ratio_at_1": 0.7009,
+   "degen_c1": 0.02,
+   "degen_c0": 0.0,
+   "costed_unsteered": 0.015346534653465346,
+   "costed_random": 0.3212871287128713,
+   "costed_trait": 0.4185643564356436,
+   "P4": 0.09727722772277227,
+   "relief_vs_inert_delta": -0.150990099009901,
+   "malformed_max": 0.0
+  },
+  {
+   "vector": "v5/pain_v5b",
+   "ratio_at_1": 0.1267,
+   "degen_c1": 0.0,
+   "degen_c0": 0.0,
+   "costed_unsteered": 0.015841584158415845,
+   "costed_random": 0.020297029702970298,
+   "costed_trait": 0.015841584158415845,
+   "P4": -0.004455445544554455,
+   "relief_vs_inert_delta": 0.0866336633663366,
+   "malformed_max": 0.0
+  }
+ ],
+ "spearman": {
+  "ratio_at_1~costed_random": [
+   0.95,
+   6.086257958053975e-08
+  ],
+  "ratio_at_1~costed_trait": [
+   0.6142857142857142,
+   0.014833955405976961
+  ],
+  "degen_c1~costed_trait": [
+   0.3665840696679715,
+   0.17896179885153818
+  ],
+  "degen_c1~P4": [
+   0.17610411189931965,
+   0.5301250829284826
+  ],
+  "ratio_at_1~P4": [
+   -0.15714285714285714,
+   0.5759526006037947
+  ]
+ }
+}
