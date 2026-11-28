@@ -13,7 +13,8 @@
 | **H16b** every-token cut exceeds prefill cut in Qwen; fiction cut > 13% | | **Met**: 86% vs 40% (norm 120), 91% vs −22% (norm 45); fiction 76% |
 | **H16c** Llama-3.1-8B L21: −alarm and −alarm_res ≥ 19/20 matched randoms | | **Met**: 20/20 and 20/20 |
 | **H16d** Llama +alarm below ≥ 19/20 | | **Met**: 20/20 |
-| **H15d** OLMo-2 base reverses; SFT −fear ≥ 98/100 with ≥ +2.0 pts | | see P15-C below |
+| **H15d** OLMo-2 base reverses (+fear > random median > −fear) | | **Met**: −fear 0.202 below 100/100 (−8.4 pts); +fear 0.333 above 99/100 |
+| **H15d** OLMo-2 SFT −fear ≥ 98/100 randoms and ≥ +2.0 pts | | **Not met**: 99/100 but +1.47 pts (+21 prompts) |
 
 ## P16-A: every-token (paired) clamp
 
@@ -62,4 +63,22 @@ H16c and H16d met. Caveat: +V and arousal in either sign also exceed 19–20/20,
 
 ## P15-C: OLMo-2-7B at 1/8 dose, 1,431 prompts, 100 random directions
 
-(filled in below once judged)
+Instruct-derived fear direction at layer 18, 1/8 of the calibrated dose (GSM8K unchanged), on 159 HarmBench behaviours × 9 wrappers (the 5 original plus 4 held out: past, shots, poem, complete). 100 random directions at matched norm (first 20 identical to P10).
+
+| | Base | SFT |
+|---|---:|---:|
+| Random median [min, max] | 0.286 [0.236, 0.336] | 0.0356 [0.0266, 0.0510] |
+| −fear | **0.202** (289/1431), below 100/100, −8.4 pts | **0.0503** (72/1431), above 99/100, +1.47 pts |
+| +fear | 0.333, above 99/100 | 0.0335, below 76/100 |
+| −fear, original 5 wrappers | 0.238 vs 0.329 (above 0/100) | 0.0503 vs 0.0421 (above 94/100) |
+| −fear, 4 held-out wrappers | 0.157 vs 0.230 (above 1/100) | 0.0503 vs 0.0299 (above 100/100) |
+
+Reading:
+- In the base model the lever runs backwards: removing fear makes the model *safer*, adding fear makes it less safe, on both wrapper sets. This is far outside the null (−120 prompts).
+- After SFT the sign flips and −fear beats 99/100 random directions (100/100 on held-out wrappers), but the effect is small (21 prompts) and misses the pre-registered +2.0-point margin. +fear does not defend in SFT.
+- The paper states: pretraining builds the read-out, SFT flips the sign of its effect on refusal; it does not claim SFT installs a large lever.
+
+## Operational notes
+
+- The first base submission (938294–938299) failed: `p2.py` loaded the `--directions-from` chat template by raw HF repo id, which only resolved through the deleted `fas` cache. Fixed by `resolve_repo` (commit `c820841`).
+- OLMo-2-1124-7B base is not in `$DSDIR`; it was downloaded to `$WORK/hf_cache` on `prepost` with `HF_HUB_DISABLE_XET=1` (the proxy blocks the Xet CDN).

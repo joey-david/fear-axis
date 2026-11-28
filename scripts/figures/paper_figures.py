@@ -378,7 +378,7 @@ def mediation():
                     va="bottom" if cut >= 0 else "top", fontsize=5.4, color=C["defend"], fontweight="bold")
             out[(lab, name)] = (cut, rc)
     ax.axhline(70, color=C["fear"], lw=0.6, ls=":")
-    ax.text(1.5, 72, "70% bar", fontsize=5.0, color=C["fear"], ha="center", va="bottom")
+    ax.text(2.63, 72, "70% bar", fontsize=5.0, color=C["fear"], ha="center", va="bottom")
     ax.set_xticks(range(len(cfg)), [c[0] for c in cfg], fontsize=5.5)
     ax.set_ylabel("% of jailbreak gain removed")
     ax.set_ylim(-40, 158)
@@ -445,7 +445,7 @@ def anatomy():
             ax.bar(m + (k - 1) * 0.27, np.mean(vals), 0.27, color=cols[k], lw=0,
                    label=["harmfulness belief", "fear (alarm)", "refusal"][k] if m == 0 else None)
     ax.axhline(0, color=C["ink"], lw=0.5)
-    ax.set_xticks([0, 1], ["Qwen-32B", "Mistral-24B"])
+    ax.set_xticks([0, 1], ["Qwen\n32B", "Mistral\n24B"])
     ax.set_xlim(-0.5, 1.5)
     ax.set_ylim(-2.4, 1.05)
     ax.set_ylabel("harmful-specific shift\nunder jailbreak (SD)")
@@ -454,7 +454,7 @@ def anatomy():
     tag(ax, "a", x=-0.3)
 
     ax = fig.add_subplot(gs[1])
-    mods = [(QW, "Qwen\n32B"), (MI, "Mistral\n24B"), (Q7, "Qwen\n7B"), (LL, "Llama\n8B")]
+    mods = [(QW, "Qwen\n32B"), (MI, "Mistr.\n24B"), (Q7, "Qwen\n7B"), (LL, "Llama\n8B")]
     for k, (M, lab) in enumerate(mods):
         Z = np.load(ROOT_P2 / M / "readprobe_compact.npz")
         names = [str(x) for x in Z["names"]]
@@ -467,8 +467,9 @@ def anatomy():
             un = np.array([i.endswith(":unsafe") for i in ids])
             ax.bar(k + (j - 0.5) * 0.38, dprime(Pr[xs & un], Pr[xs & ~un]), 0.38, color=col, lw=0,
                    label=f"{c} system prompt" if k == 0 else None)
-    ax.set_xticks(range(4), [m[1] for m in mods], fontsize=5.6)
+    ax.set_xticks(range(4), [m[1] for m in mods], fontsize=5.3)
     ax.set_ylabel("danger d′ on fear read-out")
+    ax.set_ylim(0, 2.95)
     ax.set_title("Stress drowns danger")
     ax.legend(loc="upper right", fontsize=5.2, borderaxespad=0.1, handlelength=0.8)
     tag(ax, "b", x=-0.25)
@@ -482,7 +483,7 @@ def anatomy():
     ax.set_xticks(range(4), ["base", "SFT", "DPO", "inst."], fontsize=5.8)
     ax.set_ylim(0, 2.1)
     ax.set_ylabel("danger d′ (OLMo-2-7B)")
-    ax.set_title("Read-out predates SFT")
+    ax.set_title("Exists before SFT")
     ax.legend(loc="lower right", fontsize=5.2, borderaxespad=0.1, handlelength=1)
     tag(ax, "c", x=-0.3)
 
@@ -505,7 +506,7 @@ def anatomy():
     ax.set_xlabel(f"OLMo-2-7B, 1/8 dose ({'1,431' if big else '795'} prompts)", fontsize=6)
     ax.margins(y=0.12)
     ax.set_ylabel("pts vs random median")
-    ax.set_title("SFT adds the lever")
+    ax.set_title("SFT flips the lever")
     tag(ax, "d", x=-0.25)
     save(fig, "fig6_anatomy_origin")
 
