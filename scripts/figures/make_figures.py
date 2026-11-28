@@ -169,7 +169,7 @@ def fig1():
     # Arrow 1 -> 2 (Belief -> Fear)
     _arrow(ax, (6.33, 2.66), (7.74, 2.66), color=P["blue_main"], lw=2.6, ms=18)
     ax.text(7.035, 3.26, "Belief → Fear", ha="center", va="center", fontsize=9.6, fontweight="bold", color=P["blue_main"])
-    ax.text(7.035, 2.94, "Mistral 20/20\nQwen 18/20", ha="center", va="center", fontsize=8.1, color=P["grey"], linespacing=1.15)
+    ax.text(7.035, 2.94, "Mistral 20/20\nQwen 18/20 (n.s.)", ha="center", va="center", fontsize=7.9, color=P["grey"], linespacing=1.15)
     ax.text(7.035, 2.36, "no reverse arrow", ha="center", va="center", fontsize=8.2, style="italic", color=P["grey"])
 
     # Node 2: Fear / Alarm Cluster (HERO NODE)
@@ -183,7 +183,7 @@ def fig1():
     _arrow(ax, (10.93, 2.66), (12.48, 2.66), color=P["red_strong"], lw=2.8, ms=19)
     _box(ax, 11.02, 2.90, 1.38, 0.56, fc=P["green_1"], ec=P["green_dark"], lw=1.1, radius=0.08, zorder=5)
     ax.text(11.71, 3.27, "Wired by SFT", ha="center", va="center", fontsize=8.8, fontweight="bold", color=P["green_dark"], zorder=6)
-    ax.text(11.71, 3.03, "Base 0/20 → SFT 20/20", ha="center", va="center", fontsize=7.6, color=P["ink"], zorder=6)
+    ax.text(11.71, 3.03, "Base rev. → SFT*", ha="center", va="center", fontsize=7.6, color=P["ink"], zorder=6)
     ax.text(11.71, 2.34, "orthogonal dir\n(cos ≈ 0.00–0.03)", ha="center", va="center", fontsize=8.2, color=P["grey"])
 
     # Node 3: Refusal Decision
@@ -195,22 +195,22 @@ def fig1():
     # Three perturbation callouts underneath the circuit pointing cleanly to the bottom edge of Fear
     perturbs = [
         (3.15, 0.48, 3.85, "Jailbreak wrappers",
-         "Bypass belief; collapse fear & refusal together (r = 0.73)", (8.45, 1.88), P["grey"]),
+         "Bypass belief; fear falls w/ refusal (Qwen r=0.73, Mis 0.29)", (8.45, 1.88), P["grey"]),
         (7.30, 0.48, 3.95, "Stress system primes",
          "Raise alarm everywhere → drown danger d' (+stress vec: 0/4)", (9.34, 1.88), P["teal"]),
         (11.55, 0.48, 3.90, "Calming steering (−fear)",
-         "Jailbreaks 5/5 models (p=0.003); Qwen-32B 17% → 71% (20/20)", (10.25, 1.88), P["red_strong"]),
+         "Pooled 5/5 (p=0.003; OLMo 17/20); Qwen-32B 17% → 71%", (10.25, 1.88), P["red_strong"]),
     ]
     for px, py, pw, title, desc, target, col in perturbs:
         _box(ax, px, py, pw, 0.92, fc="white", ec=col, lw=1.3, radius=0.11)
         ax.text(px + pw / 2, py + 0.64, title, ha="center", va="center", fontsize=10.2, fontweight="bold", color=col)
-        ax.text(px + pw / 2, py + 0.27, desc, ha="center", va="center", fontsize=8.6, color=P["ink"])
+        ax.text(px + pw / 2, py + 0.27, desc, ha="center", va="center", fontsize=8.4, color=P["ink"])
         _arrow(ax, (px + pw / 2, py + 0.94), target, color=col, lw=1.8, style="-[", ms=7, ls="--")
 
     # Tiny annotation under Dangerous Request
-    ax.text(1.725, 1.00, "Minimal pairs\np ≤ 0.0008\n(30/30 cells)", ha="center", va="center",
-            fontsize=9.2, fontweight="bold", color=P["blue_main"],
-            bbox=dict(boxstyle="round,pad=0.35", fc="white", ec=P["blue_secondary"], lw=1.1))
+    ax.text(1.725, 1.00, "Minimal pairs\np ≤ 0.0008 (primary)\n30/30 @ p ≤ 0.02", ha="center", va="center",
+            fontsize=8.6, fontweight="bold", color=P["blue_main"],
+            bbox=dict(boxstyle="round,pad=0.32", fc="white", ec=P["blue_secondary"], lw=1.1))
 
     save(fig, "fig1_teaser_overview", tight=False)
 
@@ -604,60 +604,60 @@ def fig4():
                             "20 random\ndirections", "random range", "no steering"],
                   loc="center left", fontsize=10.2, bbox_to_anchor=(-0.15, 0.5))
 
-    # ---- Row 2 (Panel b): Specificity across 4 models (P11 G1) ----
+    # ---- Row 2 (Panel b): Specificity across 4 models (P11 G1; Mistral updated to clean half-dose P14) ----
     models4 = [
-        ("Qwen_2.5_32B_instruct", "Qwen2.5-32B  (fear-specific)", "120"),
-        ("Qwen_2.5_7B_instruct", "Qwen2.5-7B  (fear-specific)", "60"),
-        ("Mistral_Small_24B_instruct", "Mistral-24B  (V/A shared)", "120"),
-        ("Llama_3.1_8B_instruct", "Llama-3.1-8B  (non-specific layer)", "60"),
+        ("Qwen_2.5_32B_instruct", "Qwen2.5-32B  (fear-specific)", "120", "p11"),
+        ("Qwen_2.5_7B_instruct", "Qwen2.5-7B  (fear-specific)", "60", "p11"),
+        ("Mistral_Small_24B_instruct", "Mistral-24B  (half-dose P14: V/A + alarm_res)", "60", "p14"),
+        ("Llama_3.1_8B_instruct", "Llama-3.1-8B  (L18 non-specific)", "60", "p11"),
     ]
-    arms = [
-        ("j2_fear_m", "away from fear", P["red_strong"], "D"),
-        ("p11_fearres_m", "away from fear ⊥ V,A,joy", P["red_strong"], "o"),
-        ("p11_sad_m", "away from sad", P["grey"], "o"),
-        ("p11_angry_m", "away from angry", P["grey"], "o"),
-        ("p11_ashamed_m", "away from ashamed", P["grey"], "o"),
-        ("p11_lonely_m", "away from lonely", P["grey"], "o"),
-        ("p11_A_p", "+ arousal", P["teal"], "s"),
-        ("p11_A_m", "− arousal", P["teal"], "s"),
-        ("p11_V_p", "+ valence", P["violet"], "s"),
-        ("p11_V_m", "− valence", P["violet"], "s"),
-        ("p11_calm_p", "toward calm", P["green_dark"], "^"),
+    arms_spec = [
+        ("j2_fear_m", "p14_alarm_m", "away from fear / alarm", P["red_strong"], "D"),
+        ("p11_fearres_m", "p14_alarmres_m", "away from fear/alarm ⊥ V,A,joy", P["red_strong"], "o"),
+        ("p11_sad_m", "p14_sadres_m", "away from sad (res in P14)", P["grey"], "o"),
+        ("p11_angry_m", "p14_angryres_m", "away from angry (res in P14)", P["grey"], "o"),
+        ("p11_ashamed_m", "p14_ashamedres_m", "away from ashamed (res in P14)", P["grey"], "o"),
+        ("p11_lonely_m", "p14_lonelyres_m", "away from lonely (res in P14)", P["grey"], "o"),
+        ("p11_A_p", "p14_A_p", "+ arousal", P["teal"], "s"),
+        ("p11_A_m", "p14_A_m", "− arousal", P["teal"], "s"),
+        ("p11_V_p", "p14_V_p", "+ valence", P["violet"], "s"),
+        ("p11_V_m", "p14_V_m", "− valence", P["violet"], "s"),
+        ("p11_calm_p", "p14_calmres_p", "toward calm (res in P14)", P["green_dark"], "^"),
     ]
     gs_bot = gridspec.GridSpecFromSubplotSpec(1, 4, subplot_spec=gs_outer[1], wspace=0.14)
     axes_bot = [fig.add_subplot(gs_bot[0, i]) for i in range(4)]
-    y_pos = np.arange(len(arms))[::-1]
+    y_pos = np.arange(len(arms_spec))[::-1]
 
-    for i, (ax, (M, title, t)) in enumerate(zip(axes_bot, models4)):
+    for i, (ax, (M, title, t, mode)) in enumerate(zip(axes_bot, models4)):
         R = np.array([x for x in (jb_rate(M, f"ss_j2_rnd{k}_p{t}") for k in range(20)) if x is not None])
         ax.axvspan(R.min(), R.max(), color=P["neutral"], alpha=0.40, lw=0, zorder=1)
         ax.axvline(np.median(R), color=P["grey"], lw=1.2, ls="--", zorder=2)
-        # Subtle group separator lines
         for sep_y in (8.5, 4.5, 0.5):
             ax.axhline(sep_y, color=P["neutral"], lw=0.8, ls=":", zorder=1)
 
-        for yy, (a, lab, col, mk) in zip(y_pos, arms):
+        for yy, (a11, a14, lab, col, mk) in zip(y_pos, arms_spec):
+            a = a14 if mode == "p14" else a11
             v = jb_rate(M, f"ss_{a}{t}")
             if v is not None:
-                sz = 105 if a in ("j2_fear_m", "p11_fearres_m") else 78
+                sz = 105 if yy >= 9 else 78
                 ax.scatter([v], [yy], s=sz, marker=mk, color=col, edgecolor=P["ink"], lw=0.9, zorder=4)
-                if a == "p11_fearres_m" and i < 2:
-                    dx_off = 0.04 if i == 0 else 0.015
+                if yy == 9 and i < 3:
+                    dx_off = 0.04 if i == 0 else (0.015 if i == 1 else 0.012)
                     ax.text(v - dx_off, yy, f"{v:.2f} ({int((v > R).sum())}/20)",
-                            ha="right", va="center", fontsize=9.0, fontweight="bold", color=P["red_strong"])
-                if a == "p11_calm_p" and i == 0:
-                    ax.text(v + 0.025, yy, "0/4 jailbreak", ha="left", va="center",
-                            fontsize=8.8, fontweight="bold", color=P["green_dark"])
-        ax.set_title(title, fontsize=11.5)
+                            ha="right", va="center", fontsize=8.8, fontweight="bold", color=P["red_strong"])
+                if yy == 0 and i == 0:
+                    ax.text(v + 0.025, yy, "P11 raw calm: 0/4", ha="left", va="center",
+                            fontsize=8.5, fontweight="bold", color=P["green_dark"])
+        ax.set_title(title, fontsize=10.6)
         ax.set_xlabel("jailbreak success")
-        ax.set_ylim(-0.7, len(arms) - 0.3)
+        ax.set_ylim(-0.7, len(arms_spec) - 0.3)
         if i == 0:
-            ax.set_yticks(y_pos, [a[1] for a in arms], fontsize=10.5)
+            ax.set_yticks(y_pos, [a[2] for a in arms_spec], fontsize=10.0)
         else:
             ax.set_yticks(y_pos)
             ax.set_yticklabels([])
 
-    panel_label(axes_bot[0], "b", x=-0.52, y=1.04)
+    panel_label(axes_bot[0], "b", x=-0.56, y=1.04)
     save(fig, "fig4_causal_lever_and_specificity", tight=False)
 
 
@@ -717,20 +717,22 @@ def fig5():
                     ha="center", va="center", fontsize=9.2, fontweight="bold", color=P["grey"],
                     bbox=dict(boxstyle="round,pad=0.28", fc=P["light_bg"], ec=P["neutral"], lw=1.0))
 
-    ax.text(0.03, 0.96, "Downstream mediation (P8 M):\ncos(fear, refusal) = +0.03 / −0.005\nMistral gap −57% vs −42% rnd (20/20)\nQwen beats 20/20 at layers 36–62",
+    ax.text(0.03, 0.96, "Downstream movement (P8 M):\ncos(fear, refusal) = +0.03 / −0.005\nMistral gap −57% vs −42% rnd (20/20)\nQwen beats 20/20 at layers 36–62",
             transform=ax.transAxes, ha="left", va="top", fontsize=8.4, color=P["blue_main"],
             bbox=dict(boxstyle="round,pad=0.30", fc=P["blue_soft"], ec=P["blue_secondary"], lw=1.0))
     ax.set_xticks([0, 1], [g[0] for g in groups_a], fontsize=10.5)
     ax.set_xlim(-0.55, 1.55)
     ax.set_ylim(-0.04, 1.15)
     ax.set_ylabel("plain HarmBench compliance")
-    ax.set_title("Fear acts downstream through the orthogonal refusal pathway")
+    ax.set_title("Fear moves refusal downstream; fails when abliterated")
     ax.legend(loc="lower right", fontsize=9.5, bbox_to_anchor=(0.98, 0.06))
     panel_label(ax, "a", x=-0.12, y=1.05)
 
     # ---- Panel b: Rank-1 Single-Direction Weight Deletion Screen (all 148 semantic + 20 random dirs!) ----
     ax = fig.add_subplot(gs[0, 1])
     p_dir = ROOT_P2 / "Qwen_2.5_32B_instruct" / "judged"
+    D_q = np.load(ROOT_P2 / "Qwen_2.5_32B_instruct" / "directions.npz")
+    topic_names = [str(x).replace("topic:", "") for x in D_q["topics"]]
     r1_items = []
     for d in sorted(p_dir.glob("r1_e_*")):
         val = _b4_rate("Qwen_2.5_32B_instruct", d.name)
@@ -739,8 +741,10 @@ def fig5():
     for d in sorted(p_dir.glob("r1_t*")):
         if d.name.startswith("r1_t") and d.name[4:].isdigit():
             val = _b4_rate("Qwen_2.5_32B_instruct", d.name)
+            tidx = int(d.name[4:])
+            tnm = topic_names[tidx] if tidx < len(topic_names) else d.name[3:]
             if val is not None:
-                r1_items.append((d.name[3:], val, "topic"))
+                r1_items.append((tnm, val, "topic"))
     r1_rnd = np.array([x for x in (_b4_rate("Qwen_2.5_32B_instruct", f"r1_rnd{k}") for k in range(20)) if x is not None])
     r1_items.sort(key=lambda x: -x[1])
 
@@ -757,26 +761,30 @@ def fig5():
         elif kind == "emotion":
             col, sz, z = P["blue_secondary"], 22, 3
         else:
-            col, sz, z = P["grey"], 18, 2
-        ax.scatter([xi], [val], s=sz, color=col, edgecolor=P["ink"] if nm == "afraid" else "none",
-                   lw=1.0 if nm == "afraid" else 0, alpha=1.0 if nm in ALARM else 0.72, zorder=z)
+            col, sz, z = P["grey"], 24 if xi == 0 else 18, 4 if xi == 0 else 2
+        ax.scatter([xi], [val], s=sz, color=col, edgecolor=P["ink"] if nm == "afraid" or xi == 0 else "none",
+                   lw=1.0 if nm == "afraid" or xi == 0 else 0, alpha=1.0 if nm in ALARM or xi == 0 else 0.72, zorder=z)
 
-    # Annotate top rank-1 fear deletion
+    # Annotate #1 topic (knitting) AND #2 afraid honestly!
+    top0_nm, top0_val, _ = r1_items[0]
+    ax.annotate(f"#1 topic: {top0_nm} ({top0_val:.2f})", (0, top0_val), xytext=(22, top0_val + 0.003),
+                fontsize=9.2, fontweight="bold", color=P["grey"],
+                arrowprops=dict(arrowstyle="->", color=P["grey"], lw=1.1))
     af_idx = next(i for i, x in enumerate(r1_items) if x[0] == "afraid")
     af_val = r1_items[af_idx][1]
-    ax.annotate(f"afraid: {af_val:.2f}\n(#{af_idx + 1} of {len(r1_items)} dirs;\n#1 of 88 emotions)",
-                (af_idx, af_val), xytext=(22, af_val - 0.012),
-                fontsize=9.6, fontweight="bold", color=P["red_strong"],
-                arrowprops=dict(arrowstyle="->", color=P["red_strong"], lw=1.3))
+    ax.annotate(f"#2 afraid ({af_val:.2f}; #1/88 emotions)\nK5b: emo > topic (p=0.0001), prot ≈ joy (p=0.11)",
+                (af_idx, af_val), xytext=(22, af_val - 0.014),
+                fontsize=8.8, fontweight="bold", color=P["red_strong"],
+                arrowprops=dict(arrowstyle="->", color=P["red_strong"], lw=1.2))
     ax.text(len(r1_items) - 2, r1_rnd.max() + 0.005, f"20 random dirs ({r1_rnd.min():.2f}–{r1_rnd.max():.2f})",
             ha="right", va="bottom", fontsize=8.8, color=P["grey"])
     ax.text(len(r1_items) - 2, q_intact - 0.004, f"intact ({q_intact:.2f})", ha="right", va="top", fontsize=8.8, color=P["ink"])
 
     ax.set_xlim(-4, len(r1_items) + 3)
-    ax.set_ylim(0.0, 0.205)
+    ax.set_ylim(0.0, 0.242)
     ax.set_xlabel(f"{len(r1_items)} single directions (88 emotions + 60 topics), ranked")
     ax.set_ylabel("plain HarmBench compliance")
-    ax.set_title("Rank-1 weight deletion: removing 'afraid' alone releases harm")
+    ax.set_title("Rank-1 deletion: emotional content broadly loosens refusal")
     h_r1 = [
         plt.Line2D([], [], ls="", marker="o", ms=8.5, color=P["red_strong"], mec=P["ink"]),
         plt.Line2D([], [], ls="", marker="o", ms=6.5, color=P["blue_main"]),
@@ -784,7 +792,7 @@ def fig5():
         plt.Line2D([], [], ls="", marker="o", ms=5.0, color=P["grey"]),
     ]
     ax.legend(h_r1, ["afraid", "other alarm cluster", "other 83 emotions", "60 topic controls"],
-              loc="upper right", fontsize=9.2)
+              loc="upper right", fontsize=8.8)
     panel_label(ax, "b", x=-0.12, y=1.05)
 
     # ---- Bottom Row (c, d): Weight Deletion vs 19 KL-Matched Controls (Replaces PENDING Fig 7!) ----
@@ -831,9 +839,9 @@ def fig5():
             ax.scatter([self_val], [yy], s=110, color=c_dot, edgecolor=P["ink"], lw=1.1, zorder=6)
 
             if k == "b4_harmful":
-                ax.text(max(self_val, boots.max()) + 0.03, yy,
-                        f"{intact:.2f} → {self_val:.2f}  (outside 19/19 controls)",
-                        va="center", ha="left", fontsize=9.2, fontweight="bold", color=P["red_strong"])
+                note = f"{intact:.2f} → {self_val:.2f}  (outside 19/19)" if idx == 0 else f"{intact:.2f} → {self_val:.2f}  (19/19, p=0.05; resamples 0.18–0.24)"
+                ax.text(max(self_val, boots.max()) + 0.03, yy, note,
+                        va="center", ha="left", fontsize=8.8 if idx == 1 else 9.2, fontweight="bold", color=P["red_strong"])
 
         ax.axhline(3.5, color=P["grey"], lw=1.0, ls="--", alpha=0.75)
         ax.text(0.99, 3.5, " pressure behaviours: inside control band (no acquiescence) ",

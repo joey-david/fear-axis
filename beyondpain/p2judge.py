@@ -139,7 +139,8 @@ class Judge:
         if backend == "vllm":
             os.environ.setdefault("VLLM_ENABLE_V1_MULTIPROCESSING", "0")
             from vllm import LLM
-            self.llm = LLM(repo, dtype="bfloat16", max_model_len=16384, gpu_memory_utilization=0.9,
+            from .model_utils import resolve_repo
+            self.llm = LLM(resolve_repo(repo), dtype="bfloat16", max_model_len=16384, gpu_memory_utilization=0.9,
                            tensor_parallel_size=tp, seed=0, enable_prefix_caching=True, quantization=quantization)
         else:
             from dotenv import load_dotenv

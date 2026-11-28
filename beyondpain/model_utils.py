@@ -1,14 +1,29 @@
 from __future__ import annotations
 
 import contextlib
+import os
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import torch
+
+
+def resolve_repo(repo: str) -> str:
+    """Use Jean-Zay's shared read-only $DSDIR mirror when present and offline."""
+    if Path(repo).exists():
+        return repo
+    dsdir = os.environ.get("DSDIR")
+    if dsdir:
+        cand = Path(dsdir) / "HuggingFace_Models" / repo
+        if cand.exists():
+            return str(cand)
+    return repo
 
 
 def load_model(repo: str, device: str = "cuda", dtype: torch.dtype = torch.bfloat16):
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
+    repo = resolve_repo(repo)
     tok = AutoTokenizer.from_pretrained(repo)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token

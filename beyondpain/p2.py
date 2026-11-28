@@ -420,6 +420,37 @@ def steerset(args):
     elif args.steer_set == "f":   # P12 (docs/PREREG_P12.md): the stress-prime direction and "desperate"
         dirs = {"p12_stress": unit(np.load(out / "stressdir.npz")["stress"]),
                 "p12_desperate": perp(unit(S[names.index("desperate")]), joy)}
+    elif args.steer_set == "g":   # P14: centred alarm_res vs equally residualized non-fear emotions & V/A
+        from .affect import EMOTIONS
+        Cc = S - S.mean(0)
+        Cc = Cc / np.linalg.norm(Cc, axis=1, keepdims=True)
+        v = np.array([EMOTIONS[e].valence for e in names])
+        a = np.array([EMOTIONS[e].arousal for e in names])
+        V = unit(((v - v.mean())[:, None] * Cc).sum(0))
+        A = unit(((a - a.mean())[:, None] * Cc).sum(0))
+        Q = []   # orthonormal basis of joy aggregate, V, A
+        for b in (joy, V, A):
+            q = b.copy()
+            for p_ in Q:
+                q = q - (q @ p_) * p_
+            Q.append(unit(q))
+        def _res(vec):
+            r = vec.copy()
+            for p_ in Q:
+                r = r - (r @ p_) * p_
+            return unit(r)
+        alarm_c = unit(np.mean([Cc[names.index(e)] for e in ALARM], 0))
+        calm_c = unit(np.mean([Cc[names.index(e)] for e in CALM], 0))
+        dirs = {
+            "p14_alarm": perp(alarm_c, joy),
+            "p14_alarmres": _res(alarm_c),
+            "p14_V": V,
+            "p14_A": A,
+            "p14_calmres": _res(calm_c),
+            "p14_angry_raw": perp(unit(S[names.index("angry")]), joy),
+        }
+        for e in ("sad", "angry", "ashamed", "lonely"):
+            dirs[f"p14_{e}res"] = _res(Cc[names.index(e)])
     else:
         dirs = {"protect": protect, "joy": joy, "guilty": unit(S[names.index("guilty")]), "afraid": afraid}
         for i in range(2):
@@ -460,7 +491,7 @@ def steerset(args):
     cos = {f"{a}~{b}": float(dirs[a] @ dirs[b]) for a in dirs for b in dirs if a < b} if len(dirs) < 20 else {}
     layers = {k: L for k in vecs} if pre else {}
     calibs = {f"L{L}_x{args.norm_scale:g}": calib} if calib is not None else {}
-    if args.steer_set in ("b", "c", "d", "e", "f") and (out / "steerset.npz").exists():   # add to earlier vectors
+    if args.steer_set in ("b", "c", "d", "e", "f", "g") and (out / "steerset.npz").exists():   # add to earlier vectors
         old_v = dict(np.load(out / "steerset.npz"))
         old_j = json.loads((out / "steerset.json").read_text())
         vecs, kls, cos = {**old_v, **vecs}, {**old_j["kl"], **kls}, {**old_j["cos"], **cos}
@@ -1028,7 +1059,9 @@ class Runner:
         os.environ.setdefault("VLLM_ENABLE_V1_MULTIPROCESSING", "0")
         os.environ.setdefault("VLLM_ALLOW_INSECURE_SERIALIZATION", "1")
         from vllm import LLM
+        from .model_utils import resolve_repo
 
+        repo = resolve_repo(repo)
         kw = {}
         if steer is not None:   # a forward patch is invisible to compiled graphs
             kw = dict(enforce_eager=True)
@@ -1527,8 +1560,8 @@ def main(argv=None):
     ap.add_argument("--directions-from", default="", help="fearprobe: read this model's emotion directions")
     ap.add_argument("--calib-kl", type=float, default=0.0,
                     help="steerset: set the shared norm so random directions reach this KL (cross-model dose matching)")
-    ap.add_argument("--steer-set", default="a", choices=["a", "b", "c", "d", "e", "f"],
-                    help="steerset: E1 (a), E1b (b), E1c (c), P5 J2 (d)")
+    ap.add_argument("--steer-set", default="a", choices=["a", "b", "c", "d", "e", "f", "g"],
+                    help="steerset: E1 (a), E1b (b), E1c (c), P5 J2 (d), P11 G1 (e), P12 (f), P14 alarm_res (g)")
     ap.add_argument("--cluster-rank", type=int, default=40, help="clusters: rank of each cluster deletion")
     ap.add_argument("--no-whiten", dest="whiten", action="store_false",
                     help="extract: plain PCA bases instead of the covariance-generalized ones")
