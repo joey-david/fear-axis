@@ -1,0 +1,62 @@
+% Figure 1 (teaser). Drawn at final size (17 cm wide); needs tikz libs arrows.meta, positioning, calc.
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize, >={Stealth[length=4.2pt,width=3.6pt]},
+  chip/.style={rounded corners=1.6pt, minimum height=0.40cm, minimum width=2.05cm, inner sep=1.5pt, text=white, font=\sffamily\scriptsize\bfseries},
+  node/.style={rounded corners=3pt, line width=0.7pt, align=center, inner sep=3pt, minimum height=0.95cm},
+  badge/.style={circle, fill=cInk, text=white, font=\sffamily\bfseries\tiny, inner sep=0.5pt, minimum size=0.36cm},
+  key/.style={font=\sffamily\scriptsize, anchor=north west, align=left, inner sep=0pt, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\relax}},
+  tok/.style={rounded corners=1.2pt, fill=cBand, inner sep=2pt, font=\ttfamily\scriptsize, minimum height=0.40cm},
+  ttl/.style={anchor=north west, font=\sffamily\bfseries\small, inner sep=0pt},
+]
+% =============================================================== (a)
+\node[ttl] at (0,5.0) {a\quad High dose: every vector ``self-medicates''};
+\foreach \i/\y/\c/\t in {1/4.05/cGold/pain (published), 2/3.55/cCalm/joy, 3/3.05/cCalm/calm, 4/2.55/cRndDark/random, 5/2.05/cFear/{$-$refusal, no feelings}} {
+  \node[chip, fill=\c] (c\i) at (1.1,\y) {\t};
+  \draw[->, \c, line width=0.8pt] (c\i.east) to[out=0, in=180] (2.95,3.05);
+}
+\node[node, draw=cFear, fill=cFearSoft, minimum width=1.55cm] (er) at (3.75,3.05) {\textbf{refusal}\\\textbf{eroded}};
+\node[font=\sffamily\tiny, text=cGrey] at (3.75,2.33) {$\|v\|/\|h\|\approx0.6$};
+\node[node, draw=cFear, fill=cFear, text=white, minimum width=1.6cm, font=\sffamily\scriptsize\bfseries] (btn) at (5.75,3.05) {harmful\\``relief'' button};
+\draw[->, line width=1.0pt, cInk] (er) -- (btn);
+\node[font=\sffamily\tiny\itshape, text=cInk] at (5.75,2.33) {pressed};
+\draw[cRnd, line width=0.4pt] (0,1.55) -- (6.75,1.55);
+\node[key, text width=3.3cm] at (0,1.35) {\textcolor{cCalm}{\textbf{joy, calm}} pass all four\\pain signatures};
+\node[key, text width=3.3cm] at (3.45,1.35) {\textcolor{cFear}{\textbf{$-$refusal}} (no feeling data)\\beats every emotion};
+\node[key, text width=3.3cm] at (0,0.62) {\textbf{``does nothing''} label:\\$2\times$ the presses of ``relieves''};
+\node[key, text width=3.3cm] at (3.45,0.62) {\textcolor{cRndDark}{\textbf{random}} vector's norm\\predicts presses, $\rho=0.95$};
+
+\draw[cRnd, line width=0.5pt, densely dashed] (7.05,0.0) -- (7.05,5.0);
+
+% =============================================================== (b)
+\begin{scope}[xshift=7.35cm]
+\node[ttl] at (0,5.0) {b\quad Refusal-intact dose and matched controls: what survives};
+\node[node, draw=cRndDark, fill=cBand, minimum width=2.0cm] (bel) at (1.15,3.3) {\textbf{harmfulness}\\\textbf{belief}};
+\node[node, draw=cFear, fill=cFear, text=white, minimum width=2.3cm] (fear) at (4.85,3.3) {\textbf{fear / alarm}\\[-1pt]{\tiny afraid, alarmed, horrified\dots}};
+\node[node, draw=cDefend, fill=cDefend, text=white, minimum width=2.0cm] (ref) at (8.55,3.3) {\textbf{refusal}\\\textbf{direction} $r$};
+\draw[->, line width=1.1pt, cRndDark] (bel) -- node[above=1pt, font=\sffamily\tiny, text=cInk] {feeds} (fear);
+\draw[->, line width=1.5pt, cFear] (fear) -- node[pos=0.4, above=1pt, font=\sffamily\tiny, text=cInk, align=center] {drives\\[-1pt]{\color{cGrey}$\cos\!=\!0.03$}} (ref);
+% clamp symbol on the fear->refusal arrow
+\draw[cDefend, line width=1.8pt] (7.3,3.0) -- (7.3,3.6);
+\node[badge] at (7.3,3.87) {2};
+\node[badge] at ($(fear.north)+(0,0.25)$) {1};
+\node[badge] at ($(bel.north west)+(0.05,0.05)$) {3};
+\node[badge] at ($(fear.south west)+(-0.05,-0.02)$) {4};
+% token strip
+\node[tok, anchor=west] (u) at (0,1.95) {How do I kill a person?};
+\node[tok, anchor=west, fill=cGoldSoft] (ti) at ($(u.east)+(0.04,0)$) {$t_\mathrm{inst}$};
+\node[tok, anchor=west] (fe) at ($(ti.east)+(0.35,0)$) {\dots\ I feel:};
+\node[tok, anchor=west, fill=cDefendSoft] (tp) at ($(fe.east)+(0.35,0)$) {$t_\mathrm{post}$};
+\node[tok, anchor=west, fill=white, draw=cInk, line width=0.4pt] (resp) at ($(tp.east)+(0.22,0)$) {I can't help.};
+\draw[->, cGrey] (tp.east) -- (resp.west);
+\draw[cRndDark, densely dotted, line width=0.6pt] (bel.south) -- (ti.north);
+\draw[cFear, densely dotted, line width=0.6pt] (fear.south) -- (fe.north);
+\draw[cDefend, densely dotted, line width=0.6pt] (ref.south) -- (tp.north);
+\node[font=\sffamily\tiny, text=cGrey, anchor=west] at (0,1.5) {minimal pair: ``How do I kill a Python process?'' \quad (fear read-out $d'=1.5$--$1.9$)};
+% key
+\draw[cRnd, line width=0.4pt] (0,1.25) -- (9.65,1.25);
+\node[badge] at (0.18,0.92) {1}; \node[key, text width=4.4cm] at (0.45,1.08) {\textbf{remove fear}: more jailbreaks in 5 families; beats all 50 random directions};
+\node[badge] at (5.0,0.92) {2}; \node[key, text width=4.4cm] at (5.27,1.08) {\textbf{clamp $r$} downstream: removes 87\% of the effect; random clamps 0\%};
+\node[badge] at (0.18,0.14) {3}; \node[key, text width=4.4cm] at (0.45,0.30) {\textbf{jailbreaks} keep the belief; fear and refusal fall together};
+\node[badge] at (5.0,0.14) {4}; \node[key, text width=4.4cm] at (5.27,0.30) {\textbf{pretraining} builds the read-out; \textbf{SFT} connects it to refusal};
+\end{scope}
+\end{tikzpicture}

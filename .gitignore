@@ -236,3 +236,4 @@ runs/p2/*/xstest_replies*.jsonl
 runs/p2/*/steerset.json
 runs/p2/*/vaccine/
 runs/p2/analysis/fig_null_*
+.venv-fig/

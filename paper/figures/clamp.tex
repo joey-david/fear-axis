@@ -1,0 +1,23 @@
+% Figure 5a: paired, position-matched 1D clamp (P16-A)
+\begin{tikzpicture}[font=\sffamily\tiny, >={Stealth[length=3.5pt,width=3pt]},
+  blk/.style={rounded corners=1.5pt, draw=cInk, line width=0.4pt, minimum width=0.62cm, minimum height=0.5cm, fill=white},
+  lane/.style={font=\sffamily\tiny\bfseries, anchor=east}]
+\foreach \i/\x/\l in {0/0/{$\ell_s$}, 1/1.05/{$\ell_s{+}1$}, 2/2.1/{$\cdots$}, 3/3.15/{$L$}} {
+  \node[blk] (t\i) at (\x,1.25) {\l};
+  \node[blk] (s\i) at (\x,0) {\l};
+}
+\node[blk, fill=cFearSoft] at (s0) {$\ell_s$};
+\node[lane, text=cRndDark] at (-0.62,1.25) {reference};
+\node[lane, text=cFear] at (-0.62,0) {steered};
+\draw[->, cFear, line width=0.8pt] (0,-0.75) node[below, font=\sffamily\tiny, text=cFear] {$+v_{\mathrm{fear}}$} -- (s0.south);
+\foreach \x in {1,2,3} {
+  \draw[->, cDefend, line width=0.7pt] (t\x.south) -- (s\x.north);
+}
+\node[font=\tiny, text=cDefend, align=center, fill=white, inner sep=1pt] at (2.1,0.62) {$h\!\cdot\! r \leftarrow h_{\text{ref}}\!\cdot\! r$};
+\foreach \a/\b in {t0/t1, t1/t2, t2/t3, s0/s1, s1/s2, s2/s3} {\draw[->, cGrey, line width=0.4pt] (\a.east) -- (\b.west);}
+\node[rounded corners=1pt, fill=cBand, font=\ttfamily\tiny, inner sep=2pt] (tok) at (4.35,0) {token};
+\draw[->, cInk, line width=0.5pt] (s3.east) -- (tok.west);
+\draw[->, cInk, line width=0.5pt, rounded corners=3pt] (tok.north) |- node[pos=0.75, above, font=\sffamily\tiny] {token fed to both rows} (-0.47,1.9) |- ($(t0.west)+(0,0.1)$);
+\draw[->, cInk, line width=0.5pt, rounded corners=3pt] (-0.47,1.9) |- ($(s0.west)+(0,0.1)$);
+\node[align=center, text=cGrey, anchor=north] at (2.5,-0.42) {every prompt and decode position;\\control: same clamp on random $z\perp r$};
+\end{tikzpicture}

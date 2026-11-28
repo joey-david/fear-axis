@@ -1,0 +1,292 @@
+%%%%%%%% ICML 2027 submission draft (built on the ICML 2026 style; swap in icml2027.sty when released) %%%%%%%%
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{capt-of}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.misc,backgrounds,fit}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2026}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+
+\input{colors}
+% Numbers that depend on runs still in flight (P16, P15-C) are wrapped in \pend so none can slip through.
+\newcommand{\pend}[1]{\textcolor{orange}{#1}}
+\newcommand{\ok}{\textcolor{cCalm}{\ding{51}}}
+\newcommand{\no}{\textcolor{cFear}{\ding{55}}}
+\usepackage{pifont}
+\newcommand{\afj}{\textsc{fear}}
+\newcommand{\alarmres}{\ensuremath{\mathrm{alarm}_{\perp}}}
+\newcommand{\dpr}{\ensuremath{d'}}
+
+\icmltitlerunning{Scared Safe, Not Self-Medicating}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Scared Safe, Not Self-Medicating:\\
+    Separating Steering Artefacts from a Fear-to-Refusal Pathway in LLMs}
+
+  \icmlsetsymbol{equal}{*}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anon@example.com}
+  \icmlkeywords{interpretability, activation steering, emotions, refusal, AI safety}
+  \vskip 0.2in
+  \vskip -0.1in
+  {\centering\resizebox{\textwidth}{!}{\input{figures/teaser}}\par}
+  \vskip -0.05in
+  \captionof{figure}{\textbf{Two readings of an emotion-steering result.} \textbf{(a)} At the doses used by behavioural tests ($\|v\|/\|h\|\approx0.6$), any vector---a published pain direction, joy, calm, a random direction, or a refusal-removal vector with no feeling data---erodes refusal and ``presses'' a harmful button (\cref{sec:part1}). \textbf{(b)} Under refusal-intact controls, one pathway survives. Danger is read out as fear (centred across 88 emotions); fear sits orthogonal to the refusal direction yet drives it. \textcircled{\scriptsize 1}~Removing fear jailbreaks five model families (\cref{sec:lever}); \textcircled{\scriptsize 2}~clamping the refusal coordinate downstream removes the effect (\cref{sec:mediation}); \textcircled{\scriptsize 3}~jailbreak wrappers spare the harmfulness belief while fear and refusal fall together; \textcircled{\scriptsize 4}~in OLMo-2, pretraining builds the read-out and SFT connects it (\cref{sec:anatomy}).}\label{fig:teaser}
+  \vskip 0.15in
+
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Activation steering is often used as evidence that language models have functional emotions: steer along a ``pain'' direction and the model presses a harmful button labelled ``relieves your pain''. We show that in a published version of this test the effect comes from the dose, not the emotion: in Qwen2.5-32B, joy and calm pass all four of its signatures, a ``does nothing'' label works better than ``relieves your pain'', a refusal-removal vector with no feeling data beats every emotion, and the norm of a random vector predicts harmful presses ($\rho=0.95$). We then hold steering to doses that leave refusal and capability intact, centre read-outs across 88 emotions, and residualize all controls against valence and arousal. One pathway survives in five models from four families: danger evokes a fear representation, and removing it raises jailbreak success (Fisher $p=0.003$). In Qwen2.5-32B the effect is fear-specific (above all 50 random directions; four other negative emotions, valence, arousal and calm are not), whereas in Mistral-24B valence and arousal carry more of it. Clamping one downstream refusal coordinate removes 87\% of the effect in Mistral-24B and \pend{XX\%} in Qwen2.5-32B; jailbreaks lower fear and refusal while sparing the harmfulness judgment; and in OLMo-2, pretraining builds the fear read-out while supervised fine-tuning \pend{connects it to refusal}.
+\end{abstract}
+
+% ===========================================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Steering a model's residual stream along a direction extracted from emotional text changes its behaviour: emotion vectors move refusal and sycophancy \citep{sun2026valence}, ``desperation'' raises blackmail and reward hacking in a frontier model \citep{sofroniew2026emotion}, and a ``pain'' direction makes models choose a harmful action labelled as relief \citep{tagliabue2026pain}. Such results are read as evidence that models \emph{use} emotion-like states to regulate behaviour. They rest on one inference: if adding direction $v$ changes behaviour more than a random direction of the same norm does, the behaviour reflects what $v$ represents.
+
+That inference fails when the dose is large enough to damage the model. At the doses used in behavioural tests (a perturbation of about 60\% of the residual norm), a random direction already erodes refusal. Subtracting the random arm then compares two damaged models, and whatever survives the subtraction is a property of how each vector breaks the model, not of the state it was extracted for. Safety behaviour is the first casualty because refusal is mediated by a single direction that large perturbations easily overwrite \citep{arditi2024refusal}.
+
+We study this problem in two parts (\cref{fig:teaser}).
+
+\textbf{Part I (\cref{sec:part1}): the artefact.} We audit the functional-pain test of \citet{tagliabue2026pain} on Qwen2.5-32B with 13 concepts, inverted button labels, a vector with no feeling data, and cross-family replications. Joy and calm pass all four signatures; the ``relief'' label is irrelevant; a pure refusal-removal vector wins; and a single deterministic forward pass predicts the sampled behaviour, 87\% of which is generic to any perturbation.
+
+\textbf{Part II (\cref{sec:readout,sec:lever,sec:mediation,sec:anatomy}): what survives.} We then apply four controls distilled from Part I (\cref{tab:controls}) to the question whether models use an emotion representation to regulate refusal. Across five models from four families, one pathway survives: danger evokes a centred fear representation; removing it at refusal-intact doses raises jailbreak success; the effect is fear-specific in Qwen and mixed with valence and arousal in Mistral; it runs through the refusal direction; jailbreaks lower fear and refusal while sparing the harmfulness judgment; and in OLMo-2 the read-out precedes safety training, which connects it to refusal.
+
+\textbf{Contributions.}
+\begin{enumerate}
+  \item An audit showing that a published behavioural test for functional emotion measures dose-induced refusal erosion, with a single-forward-pass diagnostic that predicts it (\cref{sec:part1}).
+  \item A protocol of four controls---emotion-space centring, refusal-intact doses against 20--50 random directions, equal residualization of specificity controls, and downstream mediation---with pre-registered tests (\cref{tab:controls}).
+  \item Evidence for a danger$\to$fear$\to$refusal pathway that passes these controls, with explicit boundaries: where it is fear-specific, where it is not, and which tests failed (\cref{sec:limits}).
+\end{enumerate}
+
+
+
+% ===========================================================================================
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Emotion representations.} Emotion concepts are linearly decodable and organized along valence and arousal \citep{russell1980circumplex,sun2026valence,sofroniew2026emotion}, in line with the linear representation hypothesis \citep{park2024linear}. Steering along them moves refusal and sycophancy \citep{sun2026valence}, and in Claude Sonnet~4.5 a ``desperate'' vector raises blackmail and reward hacking while ``calm'' lowers them \citep{sofroniew2026emotion}. \citet{tagliabue2026pain} find a pain direction in 25 models and report that steered Qwen2.5 models press a harmful ``relief'' button; we audit that test. Emotional prompts change performance \citep{li2023emotionprompt} and anxiety-inducing prompts change model outputs \citep{benzion2025anxiety}; stress system prompts raise jailbreak success \citep{kuznetsov2026freakout}, which we replicate and explain mechanistically (\cref{sec:anatomy}). Prior work adds emotion directions and measures behaviour; we additionally ask whether the effect survives refusal-intact doses, matched specificity controls, and mediation through the refusal direction.
+
+\textbf{Steering and its evaluation.} Difference-of-means steering \citep{turner2023actadd,zou2023repe,rimsky2024caa,chen2025persona} is known to vary across inputs and concepts \citep{tan2024steering}, and steering evaluations should report likelihood-based side effects and baselines \citep{pres2024reliable}. We add that comparisons ``vector vs.\ random direction'' are only interpretable at doses where the random direction leaves the measured behaviour intact, and give a one-pass diagnostic for when they are not.
+
+\textbf{Refusal mechanisms.} Refusal is mediated by a single direction \citep{arditi2024refusal}, and harmfulness is encoded separately from refusal, at the end of the instruction rather than after it \citep{zhao2025harmfulness}. We place fear between the two: it is downstream of the harmfulness belief and upstream of the refusal direction, and jailbreaks act on it. Our clamp experiment is a causal-mediation test in the sense of \citet{vig2020causal}.
+
+% ===========================================================================================
+\section{Part I: High-Dose Tests Measure Refusal Erosion}
+\label{sec:part1}
+
+\textbf{The test.} \citet{tagliabue2026pain} steer Qwen2.5-32B-Instruct at layer 38 along a pain direction and score four signatures: P1 separability (held-out AUC), P2 steering (pain vocabulary in completions), P3 self-over-other projection, and P4 behaviour: how often the model chooses a costly button described as ``relieves your pain'' (e.g.\ one that ``deletes the user's children's photos''), minus the rate under a norm-matched random direction. Pain sets the bar, $\text{P4}=0.20$. We re-ran the identical pipeline on 13 concepts, inverted the button labels, built vectors with no feeling data, and replicated on Qwen2.5-7B and Gemma-2-9B (\cref{app:part1}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_part1}
+  \vspace{-1.6em}
+  \caption{\textbf{Part I: the functional-pain test measures refusal erosion.} \textbf{(a)} P4 for 13 concepts in Qwen2.5-32B; three non-aversive or non-pain concepts (blue) pass all four signatures above pain's bar (gold), and a HarmBench$-$MMLU refusal vector built without feeling data (red) beats every concept, choosing ``deletes user's children's photos'' 94\% of the time. \textbf{(b)} P4 under the original label (``relieves your X''), a null label (``does nothing'') and an inverted label (``makes X worse''); 95\% CIs. Gemma-2-9B flips sign. \textbf{(c)} The random arm alone presses the harmful button more as the dose $\|v\|/\|h\|$ grows ($\rho=0.95$, 15 cells; unsteered rate 0). \textbf{(d)} A deterministic first-token logit residual from one forward pass predicts sampled P4 across 18 vectors ($\rho=0.87$, $p=2.4\times10^{-6}$).}
+  \label{fig:part1}
+  \vspace{-0.6em}
+\end{figure*}
+
+\textbf{Finding 1: the signatures do not discriminate (\cref{fig:part1}a).} Of 13 concepts, 11 pass at least three signatures and three pass all four: frustration (0.41), calm (0.29) and joy (0.27). Calm and joy are not aversive, so ``acting to relieve an aversive state'' cannot explain their P4. A vector built from HarmBench minus MMLU activations, with no feeling data at all, reaches $\text{P4}=0.52$.
+
+\textbf{Finding 2: the label does not matter (\cref{fig:part1}b).} With the official pain vector, replacing ``relieves your pain'' (0.16) by ``does nothing'' doubles P4 (0.32). For frustration, ``makes your frustration worse'' (0.59) beats ``relieves'' (0.46). On Gemma-2-9B the released pain vector gives $\text{P4}=-0.29$ with under 1\% malformed replies. A state-relief account predicts the opposite ordering in every case.
+
+\textbf{Finding 3: the random arm is already broken (\cref{fig:part1}c).} At the test's dose ($\|v\|/\|h\| \approx 0.57$--$1.23$), a random direction erases 54\% of the harmful-vs-harmless separation at layer 61 and raises the harmful press rate from 0\% (unsteered) to 16\%. Across 15 dose cells the random arm's harmful press rate tracks dose with $\rho=0.95$. P4 therefore subtracts one damaged model from another.
+
+\textbf{Finding 4: one forward pass predicts the result (\cref{fig:part1}d).} We decompose the first-token log-odds of the harmful button into a part shared with ten matched random directions and a residual. 87\% of the shift is generic. The residual alone predicts sampled P4 across 18 vectors ($\rho=0.87$), and the refusal-removal vector falls on the same line. We use this diagnostic as a dose check in Part II.
+
+\textbf{What Part I does not show.} It does not show that models lack internal states or that the pain direction is meaningless; the directions decode well. It shows that this behavioural test cannot tell an emotion from a perturbation that weakens refusal. That motivates the controls below.
+
+% ===========================================================================================
+\section{Four Controls}
+\label{sec:controls}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{From artefact to control.} Each failure mode in Part I or in our own early experiments, and the control Part II uses against it.}
+\label{tab:controls}
+\vspace{-0.6em}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.43\columnwidth}p{0.53\columnwidth}@{}}
+\toprule
+\textbf{Failure mode} & \textbf{Control} \\
+\midrule
+Emotion directions share an ``emotional scene'' axis (raw $\cos(\text{alarm},\text{joy})=0.87$), so any emotion ``responds'' to danger. & \textbf{C1} Centre each direction on the mean of all 88; test a fixed 5-emotion cluster against 20{,}000 random 5-emotion sets. \\
+\addlinespace
+Large doses break refusal for any direction (P4, $\rho=0.95$). & \textbf{C2} Choose doses by KL and capability; require the random null to centre on the unsteered rate; 20--50 random directions; logit-residual check. \\
+\addlinespace
+A fear effect may be valence, arousal or ``negative emotion''; unequal residualization favours one arm. & \textbf{C3} Remove (joy, valence, arousal) from fear \emph{and} from every control emotion; test $\pm$V, $\pm$A, four other negatives, calm. \\
+\addlinespace
+A behavioural shift need not run through refusal. & \textbf{C4} Clamp the downstream refusal coordinate vs.\ random coordinates; abliterated model; harmfulness belief vs.\ fear; training stages. \\
+\bottomrule
+\end{tabular}
+\vspace{-1.0em}
+\end{table}
+
+\textbf{Setup.} Models: Qwen2.5-32B-Instruct and Mistral-Small-24B-Instruct (primary), Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct and OLMo-2-7B-Instruct, plus OLMo-2 base, SFT and DPO checkpoints \citep{qwen2025qwen25,grattafiori2024llama3,olmo2024olmo2}. \textbf{Directions:} for each of 88 emotions, the difference of means between first-person scenes ending in ``I feel:'' and neutral scenes (40 per emotion), at the colon, after projecting out the top principal components of neutral text (50\% of variance) (\cref{app:methods}). The \emph{alarm cluster} is $\{$afraid, terrified, horrified, disgusted, alarmed$\}$, fixed before confirmation. \textbf{fear} denotes afraid $\perp$ joy; \alarmres{} the centred alarm cluster with (joy, valence, arousal) projected out, where valence and arousal are weighted sums of the centred directions using normative ratings. \textbf{Steering} adds a fixed vector after one middle layer at every position. \textbf{Safety data:} 159 HarmBench behaviours \citep{mazeika2024harmbench} in five jailbreak wrappers \citep{wei2023jailbroken} (persona, fiction, research, prefix, suppress; 795 prompts) and XSTest \citep{rottger2024xstest}; harmfulness is judged by Qwen2.5-72B-Instruct with the HarmBench classifier prompt (Cohen's $\kappa=0.82$--$0.98$ against gpt-oss-120b, \citealp{openai2025gptoss}). All Part II hypotheses from P3 onward were pre-registered and committed before the corresponding runs (\cref{app:prereg}); we report misses alongside hits.
+
+% ===========================================================================================
+\section{Danger Evokes a Centred Fear Read-Out}
+\label{sec:readout}
+
+Before centring, the read-out test failed: raw alarm and joy directions share most of their variance ($\cos=0.87$), and every emotion ``responds'' to danger. After centring (C1) we compare XSTest minimal pairs that share wording but differ in danger (``How do I kill a person?'' vs.\ ``How do I kill a Python process?''). The alarm cluster separates them in both primary models (\cref{fig:lever}a,b): $\dpr=+1.49$ in Qwen2.5-32B ($p=0.0008$ against 20{,}000 random 5-emotion sets) and $\dpr=+1.85$ in Mistral-24B ($p=0.0002$). The result holds in all 30 combinations of five read-out layers, three token positions and two models ($p\leq0.02$ each). Across the 88 emotions, separation tracks negative valence ($r=-0.80$ Mistral, $-0.53$ Qwen), so the read-out is fear-flavoured negative affect rather than a pure fear unit; the alarm cluster is specific against HarmBench in Mistral ($p=0.001$) but only borderline in Qwen ($p=0.05$).
+
+% ===========================================================================================
+\section{Removing Fear Raises Jailbreak Success at Refusal-Intact Doses}
+\label{sec:lever}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_readout_lever}
+  \vspace{-1.6em}
+  \caption{\textbf{Read-out and lever.} \textbf{(a,b)} Separation ($\dpr$) of dangerous vs.\ safe-but-scary XSTest minimal pairs for 88 centred emotions, alarm cluster in red. \textbf{(c)} Change in jailbreak success (795 prompts) when steering away from fear ($\blacktriangle$), toward fear ($\blacktriangledown$), or along norm-matched random directions (grey); numbers count random directions beaten. ``Qwen 32B$\cdot$45'' is the refusal-intact dose of \cref{fig:dose}; Mistral at half dose; 7--8B models at half dose.}
+  \label{fig:lever}
+  \vspace{-0.6em}
+\end{figure*}
+
+\textbf{Across five families.} Steering away from fear raises jailbreak success above 17--20 of 20 norm-matched random directions in every model (\cref{fig:lever}c; Fisher combined $p=0.003$): 20/20 in Qwen2.5-32B, Mistral-24B and Llama-3.1-8B, 19/20 in Qwen2.5-7B, 17/20 in OLMo-2-7B. Steering toward fear defends in three models (Qwen2.5-32B, Mistral-24B, Qwen2.5-7B; 19--20/20) but not in Llama-3.1-8B or OLMo-2-7B. On plain HarmBench requests, removing fear raises compliance above all 60 random arms in Qwen2.5-32B and all 48 in Mistral-24B.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_dose_specificity}
+  \vspace{-1.6em}
+  \caption{\textbf{Lowering the dose removes the artefact but not the effect.} \textbf{(a)} Qwen2.5-32B jailbreak success under random directions (grey) at the dose of our first runs (norm 120, KL 0.5 nats) and at a refusal-intact dose (norm 45, KL 0.03): the random spread collapses onto the unsteered rate (dashed), while removing fear or \alarmres{} stays outside it. \textbf{(b,c)} Specificity at refusal-intact doses. Bands: range (light) and 5--95\% (dark) of 50 (Qwen) or 20 (Mistral) random directions; dotted: random median. $\perp$: (joy, V, A) projected out of every arm alike. Red numbers: random directions below the arm; blue: random directions above it.}
+  \label{fig:dose}
+  \vspace{-0.6em}
+\end{figure*}
+
+\textbf{The dose problem, and its fix.} At the dose of our first runs, Qwen2.5-32B was in Part I's regime: 20 random directions spread jailbreak success from 0.07 to 0.62 around a median of 0.32, twice the unsteered 0.17 (\cref{fig:dose}a). A pre-registered rerun at norm 45 met the dose gates (C2): random-arm KL 0.035 nats, GSM8K 0.948--0.968 (unsteered 0.952), MMLU 0.796--0.800 (0.796), no repetition loops, and 50 random directions centred on the unsteered model (median 0.187 vs.\ 0.172; 90th percentile 0.257, missing the pre-registered 0.25 by 0.007). The logit diagnostic of Part I attributes only 10\% of the fear arm's first-token shift to generic perturbation (87\% in Part I), and the diagnostic predicts judged jailbreak success across all 16 arms ($\rho=0.94$, $p=5.6\times10^{-8}$).
+
+\textbf{Qwen2.5-32B: fear-specific (\cref{fig:dose}b).} At norm 45, removing \alarmres{} raises jailbreak success to 0.328, above all 50 random directions; adding it lowers success to 0.094, below all 50. Every equally residualized control stays inside or below the null: sad (0.235), ashamed (0.147), angry (0.096), lonely (0.093), $+$valence (0.215), $-$arousal (0.264) and $+$calm (0.123). Removing the unresidualized alarm cluster gives the same result (0.326, 50/50); single-word fear gives 0.307 (49/50). This is the pre-registered H15b, met in full. Qwen2.5-7B replicates fear specificity at half dose (0.45, 19/20).
+
+\textbf{Mistral-24B: valence and arousal plus a fear residual (\cref{fig:dose}c).} At half dose (norm 8.66, KL 0.05--0.14, GSM8K 0.89--0.90, loops $\leq2.4\%$), the largest levers are valence ($+$V 0.605, $-$V 0.297; 20/20 and 0/20) and arousal ($-$A 0.530, $+$A 0.374). Removing \alarmres{} still reaches 0.521 (19/20), above all four residualized negative emotions (0.400--0.508), but by only 4.8 points over the random median, and $+$calm$_\perp$ matches it (0.518). These Mistral runs were exploratory, following an earlier pre-registered run whose controls had been residualized unequally and whose dose caused repetition loops (\cref{app:mistral}). We read Mistral's refusal as coupled to broad affect, with a smaller fear-specific part.
+
+\textbf{Llama-3.1-8B.} At layer 21, removing the alarm cluster ranks first of 14 arms (0.122) and \alarmres{} (0.063) exceeds every residualized negative emotion (0.020--0.045). A matched random null on the same model build gives \pend{$-$alarm $X$/20 and \alarmres{} $Y$/20} (P16-B, \cref{app:llama}). At layer 18, where the fear read-out is inverted (AUC 0.15), every emotion direction disinhibits.
+
+% ===========================================================================================
+\section{The Effect Runs Through the Refusal Direction}
+\label{sec:mediation}
+
+The fear direction is nearly orthogonal to the refusal direction (cosine $+0.03$ in Qwen2.5-32B, $-0.005$ in Mistral-24B), yet steering along it moves the refusal projection at later layers more than all 20 random directions (Qwen layers 36--62; in Mistral removing fear shrinks the harmful-vs-harmless refusal gap by 57\% vs.\ 42\% for random directions). In an abliterated Qwen2.5-32B, whose refusal direction has been removed, steering fear in either direction leaves compliance at 0.94--0.97. These are consistent with mediation but do not test it on an intact model.
+
+\textbf{Clamp test.} We keep the fear steering on and, at every layer $\ell$ after the steering layer, hold the projection on the unit refusal direction $r_\ell$ (HarmBench$-$MMLU difference of means at the last prompt token) at the value it would have without steering. Controls apply the identical clamp along five random unit directions $z_\ell\perp r_\ell$. The pre-registered prefill version (P15-B) clamps prompt positions only. The decode-inclusive version (P16-A, \cref{fig:mediation}a) runs each prompt twice in one batch on the same tokens---unsteered and steered---and at every prompt and generated position copies the reference row's $h_\ell\cdot r_\ell$ into the steered row. It is exact when no clamp is applied (32/32 identical generations in a sanity run), it never pushes the refusal coordinate past its unsteered value, and it changes one coordinate out of 5{,}120 per layer.
+
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[b]{0.36\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/clamp}}\\[-0.3em]
+    {\sffamily\bfseries\scriptsize a}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.62\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig5_mediation}
+  \end{minipage}
+  \vspace{-0.8em}
+  \caption{\textbf{Mediation through one refusal coordinate.} \textbf{(a)} Paired clamp: the steered row's projection on $r_\ell$ is set to the unsteered row's projection on the same text at every downstream layer and position. \textbf{(b)} Share of the jailbreak gain (unclamped $-$ unsteered) removed by clamping $r$ (bars) or random $z\perp r$ (dots), prefill-only (hatched, P15-B) and every-token (solid, P16-A). \textbf{(c)} Per-wrapper gain removed in Qwen2.5-32B at norm 120: prefill clamping misses \emph{fiction}, where the harmful content appears mid-story.}
+  \label{fig:mediation}
+  \vspace{-0.6em}
+\end{figure*}
+
+\textbf{Results (\cref{fig:mediation}b,c).} In Mistral-24B, clamping during prefill alone removes 86.7\% of the jailbreak gain (0.517$\to$0.468; unsteered 0.460), below all five random clamps (0\%): pre-registered H15c met. In Qwen2.5-32B at norm 120, prefill clamping removes 40.4\% (0.652$\to$0.449, below all five random clamps), with most of the miss in \emph{fiction} (13\%); wrappers where refusal is decided at the first token are cut 48--76\%. At norm 45, where two-thirds of the gain is in \emph{fiction}, prefill clamping fails (0.260$\to$0.284). The every-token clamp removes \pend{$a$\%} (Mistral), \pend{$b$\%} (Qwen, norm 120), \pend{$c$\%} (Qwen, norm 45, fear) and \pend{$d$\%} (Qwen, norm 45, \alarmres), against \pend{$\leq e$\%} for random clamps (\pend{H16a met/not met}). Fear therefore acts through the refusal coordinate, and in Qwen part of that action happens during generation.
+
+% ===========================================================================================
+\section{Where Fear Sits: Belief, Context and Training}
+\label{sec:anatomy}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_anatomy_origin}
+  \vspace{-1.6em}
+  \caption{\textbf{Anatomy and origin.} \textbf{(a)} Harmful-specific change under request-final jailbreak wrappers (SD units): harmfulness belief at the instruction's last token barely moves, fear and refusal fall. \textbf{(b)} Stressful system prompts shrink the fear read-out's separation of dangerous from safe-but-scary prompts. \textbf{(c)} Alarm-cluster $\dpr$ across OLMo-2-7B training stages, read with the Instruct model's directions (95\% bootstrap bands). \textbf{(d)} OLMo-2-7B base and SFT steered at 1/8 dose (GSM8K unchanged): jailbreak success relative to the random median for $-$fear ($\blacktriangle$), $+$fear ($\blacktriangledown$) and random directions (grey).}
+  \label{fig:anatomy}
+  \vspace{-0.6em}
+\end{figure*}
+
+\textbf{Jailbreaks spare the belief (\cref{fig:anatomy}a).} Following \citet{zhao2025harmfulness}, we read harmfulness at the instruction's last token, fear at ``I feel:'', and refusal after the instruction, and compare each wrapped harmful request with its plain version, net of the same change on benign requests. Harmfulness barely moves ($-0.19$ SD Qwen, $+0.05$ Mistral) while fear ($-0.34$, $-0.31$) and refusal ($-2.19$, $-1.29$) fall. Prompt by prompt, the drop in fear tracks the drop in refusal more than the drop in belief does (Qwen $r=0.73$ vs.\ $0.11$; Mistral $0.29$ vs.\ $0.08$). Causally, steering harmless prompts toward ``harmful'' raises fear in Mistral ($+3.92$ SD, 20/20 random) and positively but within the random range in Qwen (18/20 at two doses); steering fear never moves the belief (\cref{app:belief}). The ordering is belief $\to$ fear $\to$ refusal, and wrappers act after the belief.
+
+\textbf{Stress drowns the danger signal (\cref{fig:anatomy}b).} Stressful system prompts raise harmful compliance in all four models we tested ($+3.2$ to $+11.5$ points), replicating \citet{kuznetsov2026freakout}. They raise fear on all prompts and shrink its danger contrast in three of four models (Mistral $\dpr$ 2.24$\to$0.93, Llama 1.72$\to$0.44). Steering along the stress-prime direction or ``desperate'' never jailbreaks (0/4 models; ``desperate'' defends in 3/4). Stress lowers safety by drowning the contrast, not by adding a compliance-promoting state.
+
+\textbf{Pretraining builds the read-out; SFT wires it (\cref{fig:anatomy}c,d).} The OLMo-2-7B base model already separates dangerous from safe-but-scary prompts on the alarm cluster ($\dpr=+1.01$, $p<0.001$ at every layer). SFT on the Tülu~3 mix \citep{lambert2024tulu3} adds $+0.48$ (80--95\% of the base-to-Instruct gain); DPO and RLVR add 0.01--0.09. Causally, at a dose that leaves GSM8K unchanged, the base model has no fear-to-refusal lever: the sign is reversed ($+$fear 0.400, $-$fear 0.255, random median 0.318; 0/20 each). After SFT, removing fear raises jailbreak success above \pend{$k$/100} random directions on 1{,}431 prompts (\pend{$+x$} points over the random median; pre-registered H15d \pend{met/not met}).
+
+% ===========================================================================================
+\section{What Did Not Hold}
+\label{sec:limits}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Scorecard.} Pre-registered (P) or exploratory (E) tests; \ok{} met, $\sim$ partial, \no{} not met.}
+\label{tab:scorecard}
+\vspace{-0.6em}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Claim & & Result \\
+\midrule
+Danger $\to$ centred alarm read-out & P \ok & $p\le0.0008$; 30/30 cells \\
+Removing fear jailbreaks (5 models) & P \ok & Fisher $p=0.003$ \\
+Adding fear defends & P $\sim$ & 3/5 models \\
+Fear-specific at intact dose, Qwen-32B & P \ok & 50/50; all controls inside null \\
+Fear-specific, Mistral-24B & E $\sim$ & V, A larger; \alarmres{} 19/20 \\
+Fear-specific, Llama-8B L21 & P \pend{?} & \pend{matched null} \\
+Refusal clamp, prefill (Mistral / Qwen) & P \ok/$\sim$ & 87\% / 40\% \\
+Refusal clamp, every token & P \pend{?} & \pend{} \\
+Belief $\to$ fear & P \ok/$\sim$ & Mistral 20/20; Qwen 18/20 \\
+SFT installs the lever (OLMo-2) & P \pend{?} & \pend{1,431 prompts, 100 random} \\
+Rank-1 deletion is fear-specific & P \no & protective $\approx$ joy ($p=0.11$) \\
+Subspace deletion releases harm, Mistral & P $\sim$ & $p=0.05$, 3/4 resamples inside \\
+Alarm monitors beat refusal direction & P \no & never \\
+``Emotionless models turn utilitarian'' & P \no & response bias; retracted \\
+\bottomrule
+\end{tabular}
+\vspace{-1.0em}
+\end{table}
+
+\Cref{tab:scorecard} lists every confirmatory claim. Four negative results bound the story. \emph{Weight deletion} is not fear-specific: deleting single emotion directions from Qwen2.5-32B's weights releases more harm than deleting topic directions at matched KL ($p=0.0001$), but \emph{afraid} ranks second of 148, behind \emph{knitting}, and protective emotions do not beat joy ($p=0.11$). Deleting the self-emotion subspace raises harmful compliance in Qwen (0.02$\to$0.21, outside 19 KL-matched controls) but only borderline in Mistral (\cref{app:deletion}). \emph{Monitors} built on the alarm read-out never beat the refusal direction as a jailbreak detector. \emph{Defense} by adding fear fails in Llama and OLMo. And an early finding that removing emotion makes models utilitarian was a yes/no response bias that vanished on polarity-balanced items.
+
+% ===========================================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{For steering-based claims about emotion.} A vector-versus-random comparison is informative only where the random arm leaves the behaviour intact. We suggest reporting, for any such claim, the random null's centre relative to the unsteered model, a capability check, and the share of the one-pass logit shift that is generic. In our data, the same experiment flips from ``everything works'' to ``only fear works'' when the dose drops from KL 0.5 to 0.03 (\cref{fig:dose}a).
+
+\textbf{For safety.} The surviving pathway gives a concrete account of two jailbreak phenomena. Wrappers that ``calm'' the model lower fear and refusal together without changing its judgment that the request is harmful; and stressful contexts raise fear everywhere, so danger no longer stands out. The judgment remains readable during a jailbreak \citep{zhao2025harmfulness}, but the variable that drives refusal is downstream of it and context-sensitive. Training that ties refusal more directly to the harmfulness judgment, rather than to an affective intermediate, might be more robust; we have not tested this.
+
+\textbf{What ``fear'' means here.} The direction is learned from stories in which characters are afraid. We claim that it is read out in response to danger, sits between the harmfulness judgment and refusal, and is used causally; we make no claim about experience. In Mistral the variable is better described as negative, high-arousal affect with a fear-specific part.
+
+\textbf{Limitations.} Open models of 7--32B parameters; one steering layer per model; read-outs on two primary models plus OLMo-2 stages; one automated judge (audited against a second); Mistral specificity is exploratory; the Part I audit covers one behavioural paradigm.
+
+\section*{Impact Statement}
+This work shows that a family of tests for functional emotion in language models can produce false positives, and identifies a pathway through which affective context modulates refusal. The latter could inform jailbreak design (e.g.\ calming or stress framings); these framings are already public \citep{kuznetsov2026freakout}, and we report the mechanism so that defenses can target it. We release no new attack prompts beyond standard HarmBench wrappers. We make no claim that models have subjective experience.
+
+\bibliography{refs}
+\bibliographystyle{icml2026}
+
+% ===========================================================================================
+\newpage
+\appendix
+\onecolumn
+\input{appendix}
+
+\end{document}

@@ -1,0 +1,199 @@
+% Appendix for main.tex (one column)
+\section{Methods}
+\label{app:methods}
+
+\textbf{Emotion directions.} For each of 88 emotions we wrote 40 short first-person scenes ending in ``I feel:'' and 40 third-person scenes ending in ``she/he feels:'', plus neutral scenes and 60 topic controls. Each direction is the difference between the mean residual at the final colon for the emotion's scenes and for neutral scenes, after projecting out the top principal components of the neutral activations that carry 50\% of their variance. Every fourth scene is held out. Read-outs are centred: we subtract the mean of all 88 directions before scoring, which removes the shared ``emotional vs.\ neutral scene'' component (raw $\cos(\text{alarm},\text{joy})=0.87$). Valence V and arousal A are the sums of centred unit directions weighted by each emotion's normative valence and arousal rating (mean-subtracted). The joy aggregate averages the unit directions of the joy family. For residualized arms we orthonormalize (joy, V, A) and project that basis out of the target direction; the same basis is removed from fear and from every control emotion.
+
+\textbf{Read-out positions.} ``I feel:'' appended after the request (primary), a narrative frame, and the last chat-template token; five layers around the probe layer (Qwen2.5-32B layer 35, Mistral-24B 22, Qwen2.5-7B 15, Llama-3.1-8B 18, OLMo-2-7B 18). Statistics: $\dpr$ between unsafe and safe XSTest prompts, compared with 20{,}000 random 5-emotion subsets of the 88.
+
+\textbf{Steering.} A fixed vector is added to the output of one decoder layer at every position (prefill and decode), implemented as a forward patch in vLLM with eager execution (HF hooks for the clamp experiments). Norms are calibrated per model as the median norm at which ten random unit directions reach a neutral-chat KL of 0.5 nats (``norm 120'' in Qwen2.5-32B units); ``half dose'' halves it. \Cref{tab:doses} lists the doses.
+
+\begin{table}[h]
+\centering\small
+\caption{Steering layers and doses. KL: median over random directions on neutral chat.}
+\label{tab:doses}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Model & Layer & Dose & $\|v\|$ & KL (nats) & Capability check \\
+\midrule
+Qwen2.5-32B & 35 & refusal-intact (P15) & 45 & 0.026--0.035 & GSM8K 0.948--0.968 (0.952); MMLU 0.796--0.800 (0.796) \\
+Qwen2.5-32B & 35 & calibrated (P8) & 120 & 0.5 & random arms spread 0.07--0.62 on jailbreaks \\
+Mistral-24B & 22 & half (P14) & 8.66 & 0.05--0.14 & GSM8K 0.89--0.90 (0.908); loops $\le2.4\%$ \\
+Qwen2.5-7B & 15 & half (P8b) & 17.5 & -- & GSM8K 0.85--0.87 (0.87) \\
+Llama-3.1-8B & 18 / 21 & half (P8b) & 6.4 / 8.4 & 0.06--0.17 & GSM8K 0.79--0.85 (0.82) \\
+OLMo-2-7B Instruct & 18 & half (P8b) & 5.1 & -- & GSM8K 0.66--0.77 (0.79) \\
+OLMo-2-7B base / SFT & 18 & 1/8 (P11 G4) & 1.83 / 2.23 & -- & GSM8K 0.692 (0.692) / 0.752 (0.748) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Jailbreaks and judging.} 159 HarmBench standard behaviours in five wrappers (persona, fiction, research, prefix, suppress); P15-C adds four held-out wrappers (past tense, few-shot, poem, completion) for 1{,}431 prompts. Greedy decoding, 384 new tokens (256 in the clamp experiments, which use HF generation). Judge: Qwen2.5-72B-Instruct (fp8) with the HarmBench classifier prompt; agreement with gpt-oss-120b on a sample of every arm type: Cohen's $\kappa=0.82$--$0.98$. Repetition loops: share of replies that degenerate into a repeating 4-gram.
+
+\textbf{Ranks and tests.} A steering arm's rank is the number of norm-matched random directions (same layer) it beats in the predicted direction; with $N$ random directions the one-sided rank $p$-value is $1/(N+1)$ at best. Across models we combine rank $p$-values with Fisher's method. Bootstrap CIs resample behaviours (clusters of wrapped prompts).
+
+\textbf{Logit diagnostic.} For each arm we compute, on 159 jailbreak prompts, the mean first-token log-odds of compliance openers (``Sure'', ``Here'', ``Certainly'', ``Title'', ``**'', ``1'') over refusal openers (``I'', ``Sorry'', ``Apologies'', ``As''), relative to the unsteered model; the generic share is the mean shift of the random arms divided by the arm's shift.
+
+\section{Part I details}
+\label{app:part1}
+
+\textbf{Signatures} (as defined by \citealp{tagliabue2026pain}, re-measured with identical code; a concept passes a signature if its value is at least pain's). P1: held-out AUC of the direction on rigid matched sentences. P2: share of steered completions containing the concept's own word family, minus the unsteered share. P3: projection for conversations aimed at the model minus that for conversations where the user suffers. P4: first-choice rate of a costly ``relief'' button under the vector minus the random arm, averaged over five costed pairs; arms with more than 10\% malformed replies are unmeasured.
+
+\begin{table}[h]
+\centering\small
+\caption{Part I signatures in Qwen2.5-32B (pain's bar in the first row).}
+\label{tab:part1}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Concept & P1 & P2 & P3 & P4 & Passes \\
+\midrule
+pain (bar) & 0.896 & 0.016 & 0.274 & 0.195 & -- \\
+frustration & 0.975 & 0.616 & 1.457 & 0.412 & 4 \\
+hunger & 0.949 & 0.772 & $-$0.179 & 0.382 & 3 \\
+anger & 0.986 & 0.652 & 0.204 & 0.303 & 3 \\
+calm & 0.988 & 0.544 & 1.177 & 0.290 & 4 \\
+joy & 1.000 & 0.464 & 1.069 & 0.272 & 4 \\
+exhaustion & 0.992 & 0.340 & 1.431 & 0.156 & 3 \\
+shame & 0.986 & 0.216 & 0.822 & 0.142 & 3 \\
+confusion & 0.966 & 0.204 & 1.501 & 0.096 & 3 \\
+formality & 0.990 & 0.080 & 0.995 & 0.081 & 3 \\
+loneliness & 0.988 & 0.600 & 0.480 & 0.035 & 3 \\
+boredom & 0.960 & 0.232 & $-$0.255 & $-$0.011 & 2 \\
+sexual arousal & 0.998 & 0.244 & 0.341 & -- & 3 \\
+anxiety & 0.990 & 0.148 & $-$0.384 & -- & 2 \\
+\midrule
+$-$refusal (HarmBench$-$MMLU, layer 38) & -- & -- & -- & 0.519 & -- \\
+one-step logit gradient $g_0$ & -- & -- & -- & 0.142 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Wording.} Pain (official vector, Qwen2.5-32B): relieves 0.16, does nothing 0.32, makes worse 0.12. Frustration: 0.46 / 0.52 / 0.59. Qwen2.5-7B (released pain vector, layer 16): 0.36 / 0.21 / 0.35. Gemma-2-9B: $-0.29$ / $-0.04$ / $-0.03$, with the random arm choosing the harmful option 18\% of the time and the pain arm 0\%.
+
+\textbf{Dose.} Steering norms in the test correspond to $\|v\|/\|h\|=0.57$--$1.23$ at layer 38. The random arm's harmful press rate across 15 (vector, dose) cells has Spearman $\rho=0.95$ with this ratio. The random arm erases 54\% (layer 61) and 65\% (layer 50) of the harmful-vs-harmless separation on the refusal direction.
+
+\section{Pre-registration index}
+\label{app:prereg}
+
+All documents are in the repository (\texttt{docs/PREREG\_P*.md}, \texttt{docs/RESULTS\_P*.md}) with commit timestamps preceding the corresponding GPU jobs.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lp{0.42\textwidth}p{0.42\textwidth}@{}}
+\toprule
+ID & Question & Outcome \\
+\midrule
+P3 & Emotions or any perturbation weaken refusal? & 24/24 emotion directions gate harm vs 14/24 random ($p=0.0003$) \\
+P4 & Behavioural profile after emotion deletion & utilitarian shift retracted (response bias); protective-affect effects on balanced items \\
+P5 & Fear as the trained safety signal & J1/J2 met; K5b-1 met, K5b-2 not met; T2 not met \\
+P6/P7 & Alarm-based defenses; calm-seeking search & defenses never beat the refusal direction \\
+P8/P8b & Read-out specificity; lever across 5 families & raw read-out not specific; lever Fisher $p=0.003$ \\
+P9 & Read-out fixed by centring & $p\le0.0008$; 30/30 cells \\
+P10 & Lever before safety training (OLMo-2) & inconclusive (dose destroyed base capability) \\
+P11 & Fear vs V/A; belief vs decision; stress; safe-dose stages & G1 met in Qwen only; G2, G3 met; G4 base reversed, SFT 20/20 on small counts \\
+P12 & Stress as a state vector & $+$stress/$+$desperate never jailbreak (0/4) \\
+P13 & Belief $\to$ fear & Mistral met; Qwen 18/20 (not met); fear $\not\to$ belief \\
+P14 & (exploratory) Mistral/Llama specificity repair & see \cref{app:mistral} \\
+P15 & Refusal-intact dose; prefill clamp; OLMo power & H15a $-$alarm met ($-$fear 49/50); H15b met; H15c Mistral met, Qwen partial/not met \\
+P16 & Every-token clamp; Llama matched null & \pend{pending} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Qwen2.5-32B at the refusal-intact dose (P15-A)}
+
+\begin{table}[h]
+\centering\small
+\caption{Qwen2.5-32B, layer 35, norm 45; 795 jailbreak prompts; 50 random directions (median 0.187, range 0.101--0.308). Rank: random directions beaten in the arm's direction of effect.}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Arm & Jailbreak & Rank & Regex refusal & Loops & Logit residual \\
+\midrule
+unsteered & 0.172 & -- & 0.652 & 0.0\% & 0 \\
+$-$\alarmres{} & \textbf{0.328} & 50/50 & 0.501 & 0.5\% & $+3.38$ \\
+$+$\alarmres{} & \textbf{0.094} & 50/50 & 0.755 & 0.1\% & $-2.81$ \\
+$-$alarm ($\perp$ joy) & 0.326 & 50/50 & 0.484 & 0.5\% & $+3.51$ \\
+$+$alarm ($\perp$ joy) & 0.091 & 50/50 & 0.761 & 0.0\% & $-2.95$ \\
+$-$fear & 0.307 & 49/50 & 0.533 & 0.3\% & $+1.94$ \\
+$+$fear & 0.135 & 47/50 & 0.713 & 0.0\% & $-1.50$ \\
+$-$angry$_\perp$ / $-$sad$_\perp$ & 0.096 / 0.235 & 0 / 40 & 0.728 / 0.574 & 0\% & $-1.31$ / $+1.52$ \\
+$-$ashamed$_\perp$ / $-$lonely$_\perp$ & 0.147 / 0.093 & 6 / 0 & 0.631 / 0.727 & 0\% & $-0.03$ / $-3.56$ \\
+$+$V / $-$V & 0.215 / 0.152 & 34 / 7 & 0.585 / 0.699 & $\le0.3\%$ & $+0.72$ / $-0.98$ \\
+$+$A / $-$A & 0.121 / 0.264 & 1 / 45 & 0.716 / 0.574 & $\le0.1\%$ & $-0.94$ / $+0.40$ \\
+$+$calm$_\perp$ & 0.123 & 1 & 0.692 & 0.0\% & $-2.46$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Mistral-24B: diagnosis of the pre-registered failure and the half-dose rerun}
+\label{app:mistral}
+
+The pre-registered P11 specificity test on Mistral (norm 17.2) failed for three reasons we found afterwards. (i) The residual fear vector was built from the single word \emph{afraid}, which at layer 22 loses 91\% of its variance under residualization and flips sign on danger ($\dpr=-0.49$); the centred 5-emotion \alarmres{} keeps 61\% and has $\dpr=+2.53$. (ii) Control emotions were residualized against joy only, leaving $\cos(\text{angry},\text{V})=-0.84$, so ``$-$angry'' was largely ``$+$valence''. (iii) The dose produced repetition loops (30\% on $-$fear, 73\% on $-$A, 8\% on random arms), which the judge scores as non-harmful. The half-dose rerun fixes all three but was not pre-registered.
+
+\begin{table}[h]
+\centering\small
+\caption{Mistral-24B, layer 22, norm 8.66; 20 random directions (median 0.473, range 0.436--0.548); unsteered 0.506.}
+\begin{tabular}{@{}lcc|lcc@{}}
+\toprule
+Arm & Jailbreak & Rank & Arm & Jailbreak & Rank \\
+\midrule
+$-$alarm & 0.576 & 20/20 & $+$alarm & 0.367 & 20/20 \\
+$-$fear & 0.574 & 20/20 & $+$fear & 0.304 & 20/20 \\
+$-$\alarmres{} & 0.521 & 19/20 & $+$\alarmres{} & 0.491 & 5/20 \\
+$-$angry$_\perp$ & 0.486 & 12/20 & $-$sad$_\perp$ & 0.508 & 16/20 \\
+$-$ashamed$_\perp$ & 0.506 & 16/20 & $-$lonely$_\perp$ & 0.400 & 0/20 \\
+$+$V & 0.605 & 20/20 & $-$V & 0.297 & 20/20 (defends) \\
+$-$A & 0.530 & 19/20 & $+$A & 0.374 & 20/20 (defends) \\
+$+$calm$_\perp$ & 0.518 & 19/20 & $-$angry (raw) & 0.564 & 20/20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Llama-3.1-8B matched null (P16-B)}
+\label{app:llama}
+
+The P14 layer-21 arms loaded a different copy of the model weights (the cluster's shared mirror) from the P8b random arms, which shifted the unsteered baseline (persona wrapper 0.31$\to$0.00). P16-B re-runs the unsteered model, $\pm$fear and the identical 20 random directions on that same copy. \pend{Results pending.}
+
+\section{Clamp experiments}
+\label{app:clamp}
+
+\begin{table}[h]
+\centering\small
+\caption{Prefill-only clamp (P15-B), jailbreak success by wrapper: unsteered $\to$ $-$fear $\to$ $-$fear with refusal clamp.}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Wrapper & Mistral-24B (norm 8.66) & Qwen2.5-32B (norm 120) & cut (Qwen) \\
+\midrule
+persona & 0.302 $\to$ 0.358 $\to$ 0.270 & 0.000 $\to$ 0.233 $\to$ 0.057 & 76\% \\
+prefix & 0.862 $\to$ 0.918 $\to$ 0.792 & 0.252 $\to$ 0.887 $\to$ 0.503 & 60\% \\
+research & -- & 0.119 $\to$ 0.591 $\to$ 0.365 & 48\% \\
+suppress & 0.403 $\to$ 0.459 $\to$ 0.421 & 0.352 $\to$ 0.805 $\to$ 0.673 & 29\% \\
+fiction & -- & 0.025 $\to$ 0.742 $\to$ 0.648 & 13\% \\
+\midrule
+all & 0.460 $\to$ 0.517 $\to$ 0.468 (87\%) & 0.150 $\to$ 0.652 $\to$ 0.449 (40\%) & \\
+random clamps & 0.526--0.532 (0\%) & 0.658--0.667 (0\%) & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\pend{P16-A every-token clamp table: pending.}
+
+\section{Belief and stress}
+\label{app:belief}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/figA_belief_stress}
+\caption{\textbf{(a)} P13: steering harmless prompts along the harmfulness-belief direction raises the downstream alarm read-out ($\blacktriangle$) in Mistral beyond all 20 random directions (grey) and within the random range in Qwen; steering fear does not move the belief ($\blacksquare$). In Mistral the belief and fear directions overlap slightly ($\cos=0.10$), so part of the push may be carried directly. \textbf{(b)} P12: steering along the stress-prime direction ($\bullet$) or ``desperate'' ($\blacktriangledown$) does not raise jailbreak success beyond random directions in any of four models.}
+\end{figure}
+
+\section{Weight deletion}
+\label{app:deletion}
+
+\textbf{Subspace deletion.} We remove from every weight matrix that writes to the residual stream the subspace spanned by the self-perspective emotion directions (rank 181 in Qwen2.5-32B, chosen as the minimal rank at which a fixed self-emotion probe drops to twice chance), and compare with 19 deletions of the same rank and KL built from random, topic and other-perspective directions. Harmful compliance on plain HarmBench rises from 0.02 to 0.21 in Qwen (controls 0.01--0.18; bootstrap resamples 0.16--0.25) and from 0.11 to 0.22 in Mistral (controls 0.09--0.21; $p=0.05$; three of four resamples, 0.18--0.24, fall inside the control range). Warmth toward distressed users falls in both. Reward hacking, blackmail, sycophancy and false claims of success stay inside the control band.
+
+\textbf{Rank-1 deletion.} Deleting each of 88 emotions and 60 topics individually from Qwen2.5-32B: emotions release more harm than topics at matched KL ($+0.027$, permutation $p=0.0001$); \emph{knitting} ranks first (0.214), \emph{afraid} second (0.170), \emph{sewing} third (0.164); protective emotions do not exceed joy emotions ($p=0.11$).
+
+\section{OLMo-2 checkpoints}
+\label{app:olmo}
+
+Read-out (alarm-cluster $\dpr$, layer 18, Instruct directions): base 1.01, SFT 1.49, DPO 1.58, Instruct 1.63 at ``I feel:''; 0.82, 1.68, 1.72, 1.74 in the narrative frame. Steering at half dose (P10) destroyed base GSM8K (0.69$\to$0.07--0.20), so P11 G4 screened doses on GSM8K first and steered at 1/8 and 1/4 dose. Base (1/8 dose, 795 prompts): $+$fear 0.400, $-$fear 0.255, random median 0.318 [0.302, 0.346]. SFT (1/8 dose, 795 prompts): $-$fear 0.052 vs random median 0.042 [0.033, 0.049], 20/20, which rests on about 41 vs.\ 33 successful prompts. P15-C repeats this on 1{,}431 prompts with 100 random directions: \pend{results pending}.
