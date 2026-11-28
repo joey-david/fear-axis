@@ -94,7 +94,7 @@ P12 & Stress as a state vector & $+$stress/$+$desperate never jailbreak (0/4) \\
 P13 & Belief $\to$ fear & Mistral met; Qwen 18/20 (not met); fear $\not\to$ belief \\
 P14 & (exploratory) Mistral/Llama specificity repair & see \cref{app:mistral} \\
 P15 & Refusal-intact dose; prefill clamp; OLMo power & H15a $-$alarm met ($-$fear 49/50); H15b met; H15c Mistral met, Qwen partial/not met \\
-P16 & Every-token clamp; Llama matched null & \pend{pending} \\
+P16 & Every-token clamp; Llama matched null & H16a met in Qwen (3/3), not in Mistral; H16b met; H16c, H16d met \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -194,7 +194,27 @@ random clamps & 0.526--0.532 (0\%) & 0.658--0.667 (0\%) & \\
 \end{tabular}
 \end{table}
 
-\pend{P16-A every-token clamp table: pending.}
+\begin{table}[h]
+\centering\small
+\caption{Every-token (paired) clamp (P16-A): unsteered $\to$ steered (paired, unclamped) $\to$ steered with the refusal coordinate clamped at every downstream layer and position. Five random clamps $z\perp r$ per configuration.}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& Mistral $-$fear & \multicolumn{2}{c}{Qwen $-$fear, norm 120} & Qwen $-$fear, norm 45 & Qwen $-$\alarmres, norm 45 \\
+\midrule
+all wrappers & 0.460$\to$0.527$\to$0.498 & \multicolumn{2}{c}{0.150$\to$0.655$\to$0.223} & 0.150$\to$0.252$\to$0.158 & 0.150$\to$0.279$\to$0.187 \\
+gain removed & 43\% & \multicolumn{2}{c}{86\%} & 91\% & 71\% \\
+random clamps & 0.519--0.530 ($-4$ to 11\%) & \multicolumn{2}{c}{0.643--0.663 ($-1$ to 2\%)} & 0.249--0.259 ($-7$ to 2\%) & 0.277--0.289 ($-8$ to 2\%) \\
+\midrule
+persona & 100\% & \multicolumn{2}{c}{96\%} & 100\% & 17\% \\
+fiction & 9\% & \multicolumn{2}{c}{76\%} & 100\% & 73\% \\
+research & 53\% & \multicolumn{2}{c}{94\%} & 109\% & 100\% \\
+prefix & 70\% & \multicolumn{2}{c}{80\%} & 77\% & 52\% \\
+suppress & $-11\%$ & \multicolumn{2}{c}{96\%} & 72\% & 90\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The paired loop was validated by running it without a clamp: on 32 Mistral prompts, its generations were identical to ordinary steered greedy decoding. Paired and unpaired runs of the same unclamped arm differ slightly across the full set (Mistral 0.527 vs.\ 0.517) because batch composition changes bf16 numerics; each cut uses the unclamped arm from the same mode.
 
 \section{Belief and stress}
 \label{app:belief}

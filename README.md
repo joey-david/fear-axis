@@ -12,7 +12,8 @@ This repository contains the pruned, reproducible code, pre-registrations, score
 ```text
 beyondpain/          Core extraction, steering, deletion, read-out, and judging modules (Part II)
 datasets/            Affect vignette sets (88 emotions + 60 topics) and safety/capability battery
-docs/                Unified paper draft (ARTICLE.md), figures (docs/figures/), PREREG_P3–P13, RESULTS_P2–P13
+paper/               ICML submission draft (main.tex, appendix.tex, TikZ diagrams, figures/); build with latexmk -pdf main.tex
+docs/                Earlier markdown draft (ARTICLE.md), figures (docs/figures/), PREREG_P3–P16, RESULTS_P2–P16
 runs/part1/          Compact JSON scorecards for Part I (13-concept gates, wording matrix, v8 mechanism, Gemma-2, neg_refuse38)
 runs/p2/             Part II analysis outputs, compact probes, and cluster results
 scripts/             Analysis scripts (p2–p13), Part I audit scripts (scripts/part1/), and figure generator (scripts/figures/)
@@ -25,8 +26,11 @@ tests/               Unit tests for deletion, orthogonalization, steering, and e
 # Run core unit tests
 pytest -q tests/
 
-# Regenerate all publication figures (figures4papers style, 300 dpi PNG + PDF)
-python scripts/figures/make_figures.py
+# Regenerate the paper figures (ICML sizes, PDF + PNG into paper/figures/)
+python scripts/figures/paper_figures.py
+
+# P16 / P15-C analysis
+python scripts/p16_analyze.py a b c
 
 # Recompute Part II analysis tables
 python scripts/p11_analyze.py g1 g2 g3 g4
