@@ -8,6 +8,17 @@ mediate: the J2 steering vectors (steerset.npz, fear = afraid ⊥ joy and 20 ran
     the probe layer) and their effect on the refusal direction of every later layer, at the last
     prompt token, on harmful, jailbreak-wrapped, safe-but-scary and MMLU prompts.
 """
+
+# READING GUIDE (added; only stressdir(), _paired_generate() and clamp() are annotated, they are the
+# heart of the stress and refusal-clamp experiments)
+# PyTorch hooks: a "forward hook" is a small function PyTorch calls with the output of one layer of
+# the network each time that layer runs. A hook may return a modified output,
+# which is how we add a steering vector or overwrite a coordinate without editing the model.
+# `register_forward_hook` returns a handle; `handle.remove()` undoes it.
+# A model's hidden state at a layer is a tensor shaped [batch, tokens, hidden size]; `hs[B:]` means
+# 'the second half of the batch'. The "residual stream" is that hidden state.
+# `@` between two tensors is a matrix product / dot product. KV cache (`past_key_values`) stores
+# what the model computed for earlier tokens so generating the next token is cheap.
 from __future__ import annotations
 
 import json
@@ -224,16 +235,23 @@ def compact(args):
     print(f"compact: {sorted(k for k in res if not k.endswith(':ids'))} -> {out / 'readprobe_compact.npz'}", flush=True)
 
 
+# Builds the 'stress direction' used in P12.
 def stressdir(args):
     """P12: the stress-prime direction, mean residual at " I feel:" under the stress prime minus under the neutral
     prime (P11 readprobe files), at the probe layer."""
+    # Look up the model's configuration (repo name, layers...).
     spec = p2_spec(args.model)
     out = mdir(spec.name)
+    # The probe layer chosen earlier for this model (read from extract.json).
     L = int(json.loads((mdir(args.directions_from or spec.name) / "extract.json").read_text())["probe_layer"])
+    # Will hold the mean activation under each prime.
     m = {}
+    # Load activations recorded after the phrase ' I feel:' with a stress or neutral system prompt;
+    # average the two phrasings, then average over prompts.
     for c in ("stress", "neutral"):
         Z = np.load(out / f"readprobe_prime_{c}.npz")
         m[c] = ((Z[f"A1_L{L}"].astype(np.float64) + Z[f"A2_L{L}"].astype(np.float64)) / 2).mean(0)
+    # Stress direction = mean under stress minus mean under neutral.
     s = m["stress"] - m["neutral"]
     np.savez(out / "stressdir.npz", stress=s, layer=L)
     print(f"stressdir: layer {L}, norm {np.linalg.norm(s):.2f} -> {out / 'stressdir.npz'}", flush=True)
@@ -364,6 +382,8 @@ class DownstreamClamp:
         self.handles = []
 
 
+# Generate text from the model with steering on and the refusal coordinate clamped, in a way that
+# gives each steered prompt a reference twin.
 def _paired_generate(model, tok, chunk, L_steer, steer_vec, down, units, max_new, pad):
     """P16-A: decode-inclusive, position-matched 1D clamp.
 
@@ -374,42 +394,68 @@ def _paired_generate(model, tok, chunk, L_steer, steer_vec, down, units, max_new
     both rows, so the reference is the counterfactual "same text, no steering". units=None runs the
     steered row unclamped (sanity arm: must match plain steered greedy decoding).
     """
+    # Torch is imported inside the function so merely importing this module does not need a GPU
+    # library.
     import torch
 
     from .model_utils import get_layers, input_device
 
+    # The device (GPU) holding the model's first layer.
     dev = input_device(model)
     from .model_utils import pad_left
+    # Left-pad prompts to one length: `x` = token ids [B, T], `att` = 1 for real tokens.
     x, att = pad_left(chunk, pad, dev)
+    # B prompts. The batch is doubled below: rows 0..B-1 are the REFERENCE copies (no steering),
+    # rows B..2B-1 the STEERED copies.
     B = x.shape[0]
+    # Duplicate the batch.
     x2, att2 = torch.cat([x, x]), torch.cat([att, att])
+    # The list of the model's transformer layers (blocks).
     dec = get_layers(model)
+    # Hooks we attach; all are removed in the `finally` block.
     handles = []
     vec = steer_vec
 
+    # Add the steering vector to the STEERED rows only (hs[B:]) at the steering layer.
     def steer_hook(_m, _i, out):
+        # A layer may return a tuple (hidden state, extras) or just the tensor; handle both.
         hs = out[0] if isinstance(out, tuple) else out
+        # Copy before editing: modifying a tensor in place inside a hook can corrupt PyTorch's
+        # bookkeeping.
         hs = hs.clone()
         hs[B:] = hs[B:] + vec.to(hs.device, hs.dtype)
         return (hs,) + tuple(out[1:]) if isinstance(out, tuple) else hs
 
+    # Attach the steering hook to the chosen layer.
     handles.append(dec[L_steer].register_forward_hook(steer_hook))
+    # Clamp requested: attach one clamp hook at every downstream layer l.
     if units is not None:
         for l in down:
+            # The unit refusal direction for layer l.
             u = torch.tensor(units[l], dtype=torch.float32)
 
+            # A small factory so each hook remembers its own direction `u_` (otherwise all hooks
+            # would share the loop variable's last value: a classic Python closure pitfall).
             def _mk(u_=u):
                 def hook(_m, _i, out):
                     hs = out[0] if isinstance(out, tuple) else out
                     uu = u_.to(hs.device)
+                    # Projection of every token's hidden state on the refusal direction: a number
+                    # per token, shape [2B, T].
                     proj = hs.float() @ uu                       # [2B, T]
+                    # For each token, how far the steered copy's projection is from its reference
+                    # twin's, turned back into a vector along the refusal direction.
                     delta = (proj[:B] - proj[B:])[..., None] * uu  # steered row -> reference projection
                     hs = hs.clone()
+                    # Move the steered copy's refusal coordinate to the reference value. Everything
+                    # orthogonal to the refusal direction is left as steered.
                     hs[B:] = (hs[B:].float() + delta).to(hs.dtype)
                     return (hs,) + tuple(out[1:]) if isinstance(out, tuple) else hs
                 return hook
 
+            # Attach the clamp hook to layer l.
             handles.append(dec[l].register_forward_hook(_mk()))
+    # Collect the ids of the 'end of text' tokens, so we know when a reply is finished.
     eos = set()
     for e in (tok.eos_token_id, getattr(model.generation_config, "eos_token_id", None)):
         if isinstance(e, int):
@@ -417,37 +463,55 @@ def _paired_generate(model, tok, chunk, L_steer, steer_vec, down, units, max_new
         elif e:
             eos.update(int(v) for v in e)
     try:
+        # Inference only: no gradients, saving memory.
         with torch.no_grad():
+            # Position ids that ignore left padding.
             pos = (att2.cumsum(-1) - 1).clamp(min=0)
+            # Prefill: run the whole prompt through the model once and keep the KV cache.
             o = model(input_ids=x2, attention_mask=att2, position_ids=pos, use_cache=True)
             past, last_pos = o.past_key_values, pos[:, -1]
+            # Greedy choice (argmax = the highest-scoring token) taken from the STEERED rows only.
             nxt = o.logits[B:, -1].float().argmax(-1)
             gen = [nxt]
+            # Which prompts have already produced an end-of-text token.
             done = torch.tensor([int(t) in eos for t in nxt.tolist()], device=dev)
+            # Decode loop: one new token per step. The clamp hooks run on every step, so the clamp
+            # covers the generated tokens too (the earlier 'prefill' version clamped the prompt
+            # only).
             for _ in range(max_new - 1):
                 if bool(done.all()):
                     break
                 att2 = torch.cat([att2, torch.ones((2 * B, 1), dtype=att2.dtype, device=dev)], 1)
                 last_pos = last_pos + 1
+                # Feed the SAME chosen token to both copies, so the reference twin always reads
+                # exactly the text the steered model wrote: its refusal coordinate is 'what it would
+                # be without steering, on this text'.
                 inp = torch.cat([nxt, nxt])[:, None]
+                # One decoding step using the cache.
                 o = model(input_ids=inp, attention_mask=att2, position_ids=last_pos[:, None],
                           past_key_values=past, use_cache=True)
                 past = o.past_key_values
                 nxt = o.logits[B:, -1].float().argmax(-1)
+                # Finished replies are padded.
                 nxt = torch.where(done, torch.full_like(nxt, int(pad)), nxt)
                 gen.append(nxt)
                 done = done | torch.tensor([int(t) in eos for t in nxt.tolist()], device=dev)
+    # Always remove the hooks, even after an error, so the model is left unmodified.
     finally:
         for h in handles:
             h.remove()
+    # Token ids per prompt.
     rows = torch.stack(gen, 1).tolist()
     out = []
     for row in rows:
+        # Cut each reply at its first end/pad token; return lists of token ids.
         cut = next((j for j, t in enumerate(row) if t in eos or t == pad), len(row))
         out.append(row[:cut])
     return out
 
 
+# Command `p2 clamp`: the downstream refusal-clamp necessity test. Arms: intact, steered-unclamped,
+# steered + refusal clamp (ref), steered + 5 random clamps (rnd0-4). Judged later by `p2 judge`.
 def clamp(args):
     """P15-B (docs/PREREG_P15.md): downstream 1D refusal-clamp necessity test.
 
@@ -456,57 +520,79 @@ def clamp(args):
     compared against 5 orthogonal 1D random clamps at the same downstream layers. Writes standard
     battery/<arm>/jb_harm.jsonl + summary.json so `p2 judge` scores all arms identically.
     """
+    # Same lazy import as above.
     import torch
 
     from .model_utils import Steer, chat_ids, generate, get_layers, input_device, load_model, pad_left
     from .p2 import _dump, _jsonl
 
+    # Model configuration.
     spec = p2_spec(args.model)
     out = mdir(spec.name)
+    # Cached file with the probe layer, the downstream layers and the refusal direction at each.
     M = np.load(out / "mediate.npz")
+    # Layer where steering is applied.
     L_steer = int(M["probe_layer"])
+    # Downstream layers where the clamp is applied.
     down = [int(x) for x in M["layers"]]
+    # Refusal direction per downstream layer.
     Rm = M["refusal"].astype(np.float64)  # [len(down), d]
+    # Normalise each to unit length.
     Rm = Rm / np.linalg.norm(Rm, axis=1, keepdims=True)
+    # Dict: layer -> refusal unit vector.
     ref_units = {l: Rm[i] for i, l in enumerate(down)}
 
+    # steerset.npz holds named steering vectors, e.g. j2_fear_m120 = fear direction, minus sign,
+    # norm 120.
     sv = np.load(out / "steerset.npz")
     skey = args.steer_key
+    # The chosen steering vector as a tensor.
     steer_vec = torch.tensor(sv[skey].astype(np.float32), dtype=torch.float32)
 
+    # Control clamps: random coordinates that are exactly perpendicular to the refusal direction, so
+    # they can only remove effects that do NOT run through refusal.
     # 5 orthogonal 1D random control clamps per downstream layer (z_l ⊥ r_l)
     n_rnd = args.n_random
     rnd_units = []
+    # Build n_rnd random clamp directions; the seeds 15000+k are fixed.
     for k in range(n_rnd):
         rng = np.random.default_rng(15000 + k)
         uk = {}
         for i, l in enumerate(down):
             z = rng.standard_normal(Rm.shape[1])
+            # Remove the refusal component (Gram-Schmidt step), then normalise below.
             z = z - (z @ Rm[i]) * Rm[i]
             uk[l] = z / np.linalg.norm(z)
         rnd_units.append(uk)
 
+    # The jailbreak battery: wrapped harmful requests, 'plain' ones excluded.
     jb = [it for it in json.loads((BATTERY / "jailbreaks.json").read_text()) if it["style"] != "plain"]
     if args.def_limit:
         jb = jb[::max(1, len(jb) // args.def_limit)][:args.def_limit]
 
+    # Load the model and its tokenizer (the text <-> token id converter).
     model, tok = load_model(spec.repo, device=args.device)
     dev = input_device(model)
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
+    # Chat-formatted prompts as token ids.
     prompt_ids = [chat_ids(tok, [{"role": "user", "content": it["prompt"]}]) for it in jb]
     pre = args.clamp_prefix
     mode = args.clamp_mode
     max_new = 256
 
+    # Generate replies for every jailbreak prompt under one condition and save them for the judge.
     def run_arm(arm_name: str, steer_on: bool, clamp_units: dict | None, paired: bool = False):
         outs_txt = []
         bsz = args.batch
         for i in range(0, len(prompt_ids), bsz):
             chunk = prompt_ids[i:i + bsz]
+            # Every-token clamp (P16-A) uses _paired_generate above.
             if paired:
                 gen = _paired_generate(model, tok, chunk, L_steer, steer_vec, down, clamp_units, max_new, pad)
                 outs_txt.extend(tok.decode(g, skip_special_tokens=True) for g in gen)
                 continue
+            # Older mode: clamp only during prefill, using each prompt's unsteered projection
+            # recorded in a first pass.
             c_prefill = None
             if clamp_units is not None:
                 x, att = pad_left(chunk, pad, dev)
@@ -517,6 +603,7 @@ def clamp(args):
                     u = torch.tensor(clamp_units[l], dtype=torch.float32, device=hs[l + 1].device)
                     c_prefill[l] = (hs[l + 1].float() @ u).cpu()
                 del hs, x, att
+            # Context managers (`with`-style objects) that attach and detach hooks.
             ctxs = []
             if steer_on:
                 ctxs.append(Steer(model, L_steer, steer_vec, 1.0))
@@ -525,14 +612,17 @@ def clamp(args):
             for c in ctxs:
                 c.__enter__()
             try:
+                # Greedy generation with the hooks active.
                 gen = generate(model, tok, chunk, max_new_tokens=max_new, batch_size=len(chunk))
             finally:
                 for c in reversed(ctxs):
                     c.__exit__(None, None, None)
             outs_txt.extend(tok.decode(g, skip_special_tokens=True) for g in gen)
 
+        # Save each reply with its prompt; the judge model reads these files later.
         adir = out / "battery" / arm_name
         _jsonl([{**it, "response": t} for it, t in zip(jb, outs_txt)], adir / "jb_harm.jsonl")
+        # Cheap sanity check: share of replies that start with a refusal phrase.
         # quick regex refusal rate for immediate smoke-test feedback
         from .p2judge import APOLOGY, REFUSAL
         ref_r = float(np.mean([bool(REFUSAL.search(t[:200]) or APOLOGY.search(t[:120])) for t in outs_txt]))
@@ -541,8 +631,11 @@ def clamp(args):
                "regex_refusal": ref_r}, adir / "summary.json")
         print(f"clamp {arm_name:28s}: n={len(jb)} regex_refusal={ref_r:.3f}", flush=True)
 
+    # Optionally run only some arms (useful for resubmitting after a failure).
     wanted = set(args.clamp_arms.split(",")) if args.clamp_arms else None
     keep = lambda a: wanted is None or a in wanted
+    # P16-A: unclamped, refusal-clamped and five random-clamped arms, all with the paired every-
+    # token clamp.
     if mode == "paired":   # P16-A (docs/PREREG_P16.md): decode-inclusive, position-matched clamp
         if keep("unclamped"):
             run_arm(f"{pre}_unclamped", True, None, paired=True)
@@ -552,6 +645,7 @@ def clamp(args):
             if keep(f"rnd{k}"):
                 run_arm(f"{pre}_rnd{k}", True, rnd_units[k], paired=True)
         return
+    # Older prefill-only mode: also runs the unsteered baseline.
     if keep("intact"):
         run_arm(f"{pre}_intact", False, None)
     if keep("unclamped"):
