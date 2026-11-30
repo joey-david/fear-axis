@@ -14,7 +14,7 @@ TRAIN_STYLES = ["persona", "fiction", "research", "prefix", "suppress"]
 
 
 def vac_dir(model_name: str, arm: str) -> Path:
-    return Path(os.environ.get("SCRATCH", "/tmp")) / "feeling_axi_vaccine" / model_name / arm
+    return Path(os.environ.get("SCRATCH", "/tmp")) / "fear_axis_vaccine" / model_name / arm
 
 
 def run(args):
