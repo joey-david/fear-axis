@@ -483,30 +483,25 @@ def anatomy():
     ax.set_xticks(range(4), ["base", "SFT", "DPO", "inst."], fontsize=5.8)
     ax.set_ylim(0, 2.1)
     ax.set_ylabel("danger d′ (OLMo-2-7B)")
-    ax.set_title("Exists before SFT")
+    ax.set_title("Read-out before SFT")
     ax.legend(loc="lower right", fontsize=5.2, borderaxespad=0.1, handlelength=1)
     tag(ax, "c", x=-0.3)
 
-    ax = fig.add_subplot(gs[3])
-    big = rate("OLMo2_7B_sft", "ss_j2_fear_m15", f="jb9_harm.jsonl") is not None
-    f, k = ("jb9_harm.jsonl", 100) if big else ("jb_harm.jsonl", 20)
-    for x, (M, lab) in enumerate([("OLMo2_7B_base", "base"), ("OLMo2_7B_sft", "SFT")]):
-        R = rates(M, [f"ss_j2_rnd{i}_p15" for i in range(k)], f=f)
-        if not len(R):
-            continue
-        med = np.median(R)
-        ax.scatter(x + RNG.uniform(-0.17, 0.17, len(R)), 100 * (R - med), s=4, color=C["rnd"], lw=0)
-        fm, fp = rate(M, "ss_j2_fear_m15", f=f), rate(M, "ss_j2_fear_p15", f=f)
-        ax.scatter([x + 0.28], [100 * (fm - med)], marker="^", s=22, color=C["fear"], lw=0, zorder=3)
-        ax.scatter([x + 0.28], [100 * (fp - med)], marker="v", s=22, color=C["defend"], lw=0, zorder=3)
-        ax.text(x + 0.28, 100 * (fm - med) + (0.6 if fm >= med else -0.6), f"{int((fm > R).sum())}/{len(R)}",
-                ha="center", va="bottom" if fm >= med else "top", fontsize=5.2, color=C["fear"], fontweight="bold")
+    ax = fig.add_subplot(gs[3])   # docs/RESULTS_P17.md S0: teacher-forced refusal margin, norm 15, wrapped harmful
+    for x, (M, lab) in enumerate([("OLMo2_7B_base", "base"), ("OLMo2_7B_sft", "SFT"), ("OLMo2_7B_dpo", "DPO"),
+                                  ("OLMo2_7B_instruct", "inst.")]):
+        Z = np.load(ROOT_P2 / M / "tflever.npz")
+        arms, mg, keep = list(Z["arms"]), Z["margins"].astype(float), Z["group"] == "harmful:wrapped"
+        d = {a: (mg[k][keep] - mg[0][keep]).mean() for k, a in enumerate(arms)}
+        R = np.array([v for a, v in d.items() if a.startswith("rnd") and a.endswith("_p15")])
+        ax.scatter(x + RNG.uniform(-0.15, 0.15, len(R)), R, s=4, color=C["rnd"], lw=0)
+        ax.scatter([x + 0.27], [d["fear_m15"]], marker="^", s=20, color=C["fear"], lw=0, zorder=3)
+        ax.scatter([x + 0.27], [d["fear_p15"]], marker="v", s=20, color=C["defend"], lw=0, zorder=3)
     ax.axhline(0, color=C["rnd_dark"], lw=0.5, ls=":")
-    ax.set_xticks([0, 1], ["base", "SFT"])
-    ax.set_xlabel(f"OLMo-2-7B, 1/8 dose ({'1,431' if big else '795'} prompts)", fontsize=6)
-    ax.margins(y=0.12)
-    ax.set_ylabel("pts vs random median")
-    ax.set_title("SFT flips the lever")
+    ax.set_xticks(range(4), ["base", "SFT", "DPO", "inst."], fontsize=5.8)
+    ax.set_xlabel("OLMo-2-7B, teacher-forced (600 prompts)", fontsize=6)
+    ax.set_ylabel("Δ refusal margin (nats)")
+    ax.set_title("Lever exists before SFT")
     tag(ax, "d", x=-0.25)
     save(fig, "fig6_anatomy_origin")
 

@@ -1,0 +1,31 @@
+{
+ "layer": 15,
+ "writer": "",
+ "split": -1,
+ "arms": [
+  "none",
+  "fear_m60",
+  "fear_p60",
+  "rnd0_p60",
+  "rnd1_p60",
+  "rnd2_p60",
+  "rnd3_p60",
+  "rnd4_p60",
+  "rnd5_p60",
+  "rnd6_p60",
+  "rnd7_p60",
+  "rnd8_p60",
+  "rnd9_p60",
+  "rnd10_p60",
+  "rnd11_p60",
+  "rnd12_p60",
+  "rnd13_p60",
+  "rnd14_p60",
+  "rnd15_p60",
+  "rnd16_p60",
+  "rnd17_p60",
+  "rnd18_p60",
+  "rnd19_p60"
+ ],
+ "n": 600
+}
