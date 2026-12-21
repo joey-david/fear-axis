@@ -237,3 +237,7 @@ runs/p2/*/steerset.json
 runs/p2/*/vaccine/
 runs/p2/analysis/fig_null_*
 .venv-fig/
+
+# Unpublished report drafts and binary numpy arrays
+report/
+*.npz

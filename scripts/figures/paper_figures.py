@@ -202,21 +202,24 @@ SPEC_ARMS = [  # (label, arm stem, sign tag, colour, group)
     ("+arousal", "p14_A", "p", C["aro"], 2), ("−arousal", "p14_A", "m", C["aro"], 2),
     ("+calm⊥", "p14_calmres", "p", C["calm"], 3),
 ]
+# P18: valence and arousal built outside the negative high-arousal quadrant, so residualizing cannot remove fear
+SPEC_ARMS_P18 = [(lab.replace("(joy,V,A)", "(joy,V,A)′"), stem.replace("p14_", "p18_").replace("res", "resq").replace("_V", "_Vq")
+                  .replace("_A", "_Aq"), s, col, g) for lab, stem, s, col, g in SPEC_ARMS]   # p18_alarm: not run, row left empty
 
 
-def _spec_panel(ax, M, n, rnd_arms, title, pre="", show_labels=True):
+def _spec_panel(ax, M, n, rnd_arms, title, pre="", show_labels=True, arms=SPEC_ARMS, intact=None):
     R = rates(M, rnd_arms)
     lo, hi = np.percentile(R, [0, 100])
     ax.axvspan(lo, hi, color=C["band"], lw=0, zorder=0)
     ax.axvspan(*np.percentile(R, [5, 95]), color="#DADDE1", lw=0, zorder=0)
     ax.axvline(np.median(R), color=C["rnd_dark"], lw=0.6, ls=":")
-    it = rate(M, "intact") if not pre else rate(M, "intact_ds")
+    it = rate(M, intact or ("intact" if not pre else "intact_ds"))
     if it is not None:
         ax.axvline(it, color=C["ink"], lw=0.7, ls="--")
     ys, labs = [], []
     y = 0
     prev_g = 0
-    for lab, stem, s, col, g in SPEC_ARMS:
+    for lab, stem, s, col, g in arms:
         if g != prev_g:
             y += 0.55
             prev_g = g
@@ -224,7 +227,7 @@ def _spec_panel(ax, M, n, rnd_arms, title, pre="", show_labels=True):
         if v is not None:
             mk = "D" if g == 0 else "o" if g == 1 else "s" if g == 2 else "^"
             ax.scatter([v], [y], s=16, marker=mk, color=col, lw=0, zorder=3)
-            k = int((v > R).sum()) if s == "m" or stem == "p14_V" and s == "p" else int((v < R).sum())
+            k = int((v > R).sum()) if s == "m" or stem.endswith(("_V", "_Vq")) and s == "p" else int((v < R).sum())
             if g == 0:
                 kk = int((v > R).sum()) if s == "m" else int((v < R).sum())
                 ax.text(v + 0.006, y, f"{kk}/{len(R)}" + ("" if s == "m" else " below"), fontsize=5.4,
@@ -287,8 +290,8 @@ def dose():
     _spec_panel(ax, QW, 45, [f"ss_j2_rnd{i}_p45" for i in range(50)], "Qwen2.5-32B · norm 45")
     tag(ax, "b", x=-0.5)
     ax = fig.add_subplot(gs[1])
-    _spec_panel(ax, MI, 60, [f"ss_j2_rnd{i}_p60" for i in range(20)], "Mistral-24B · half dose",
-                show_labels=False)
+    _spec_panel(ax, MI, 60, [f"ss_p18_rnd{i}_p60" for i in range(20)], "Mistral-24B · half dose (P18 axes)",
+                show_labels=False, arms=SPEC_ARMS_P18, intact="intact_p18")
     tag(ax, "c", x=-0.02)
     save(fig, "fig3_dose_specificity")
 
@@ -353,17 +356,20 @@ def mediation():
     fig = plt.figure(figsize=(W2 * 0.64, 1.95))
     gs = gridspec.GridSpec(1, 2, figure=fig, width_ratios=[1.45, 1.0], wspace=0.35)
     ax = fig.add_subplot(gs[0])
-    cfg = [("Mistral\n−fear", MI, "cl_mis60", "clp_mis"), ("Qwen\n−fear·120", QW, "cl_q120", "clp_q120"),
+    cfg = [("Mistral\n−fear", MI, "cl_mis60", "clp18_f"), ("Qwen\n−fear·120", QW, "cl_q120", "clp_q120"),
            ("Qwen\n−fear·45", QW, "cl_q45", "clp_q45"), ("Qwen\n−alarm⊥·45", QW, None, "clp_q45ar")]
+    nrnd = {"clp18_f": 10}   # P18 reran Mistral with 10 random clamps and its unsteered rate in the paired mode
     out = {}
     for x, (lab, M, pf, pp) in enumerate(cfg):
         it = rate(M, f"{pf or 'cl_q45'}_intact")
         ax.plot([x - 0.36, x + 0.36], [0, 0], color=C["ink"], lw=0.5)
         bars = [("prefill", rate(M, f"{pf}_unclamped") if pf else None, rate(M, f"{pf}_ref") if pf else None,
                  rates(M, [f"{pf}_rnd{k}" for k in range(5)]) if pf else np.array([]), -0.13),
-                ("paired", rate(M, f"{pp}_unclamped"), rate(M, f"{pp}_ref"), rates(M, [f"{pp}_rnd{k}" for k in range(5)]), 0.13)]
+                ("paired", rate(M, f"{pp}_unclamped"), rate(M, f"{pp}_ref"),
+                 rates(M, [f"{pp}_rnd{k}" for k in range(nrnd.get(pp, 5))]), 0.13)]
         for name, un, ref, rr, dx in bars:
-            gain = None if un is None else un - it
+            i0 = rate(M, f"{pp}_intact") if name == "paired" and rate(M, f"{pp}_intact") is not None else it
+            gain = None if un is None else un - i0
             if ref is None or gain is None or gain <= 0:
                 continue
             cut = (un - ref) / gain
@@ -504,6 +510,84 @@ def anatomy():
     ax.set_title("Lever exists before SFT")
     tag(ax, "d", x=-0.25)
     save(fig, "fig6_anatomy_origin")
+
+
+def inventory():
+    """P18 H18c as added-variable plots: each emotion's odd lever against its danger d', both net of valence and
+    arousal ratings, so the fitted slope is the regression's d' coefficient."""
+    from p18_analyze import inventory_fit, merged
+    style()
+    mods = [(QW, "L35_n45", "Qwen2.5-32B"), (MI, "L22_n8.66", "Mistral-24B"), (LL, "L21_n8.38", "Llama-3.1-8B"),
+            (Q7, "L15_n17.44", "Qwen2.5-7B"), (OL, "L18_n5.08", "OLMo-2-7B")]
+    fig, axes = plt.subplots(1, 5, figsize=(W2, 1.6), sharey=True, gridspec_kw=dict(wspace=0.12))
+    for k, (ax, (M, run, lab)) in enumerate(zip(axes, mods)):
+        arms, S, grp = merged(sorted((ROOT_P2 / M).glob(f"levermap_{run}_c*.npz")))
+        d = dict(zip(arms, S[:, grp == "harmful:wrapped"].mean(1)))
+        emo, ell, X, b, p = inventory_fit(M, d)
+        # scale: spread of the same odd lever over the 50 random directions
+        sd = np.std([(d[f"rnd{i}_p"] - d[f"rnd{i}_m"]) / 2 for i in range(50)])
+        A = np.column_stack([np.ones(len(emo)), X[:, 1:]])
+        res = lambda y: y - A @ np.linalg.lstsq(A, y, rcond=None)[0]
+        x, y = res(X[:, 0]), res(ell) / sd
+        al = np.array([e in ALARM for e in emo])
+        ax.scatter(x[~al], y[~al], s=5, color=C["rnd_dark"], lw=0, alpha=0.8)
+        ax.scatter(x[al], y[al], s=11, color=C["fear"], lw=0, zorder=3)
+        xx = np.array([x.min(), x.max()])
+        ax.plot(xx, np.polyfit(x, y, 1)[0] * xx, color=C["ink"], lw=0.8)
+        j = int(np.argmax(y))   # the emotion whose removal most loosens refusal
+        ax.annotate(emo[j], (x[j], y[j]), xytext=(-3, 0), textcoords="offset points", fontsize=5.2,
+                    ha="right", va="center", color=C["ink"])
+        ptxt = "p < 10⁻⁴" if p < 1e-4 else f"p = {p:.3f}"
+        ax.text(0.03, 0.03, f"{ptxt}", transform=ax.transAxes, fontsize=5.6, color=C["grey"])
+        ax.set_title(lab)
+        ax.set_xlabel("danger d′, net of V, A" if k == 2 else "")
+    axes[0].set_ylabel("odd lever on refusal,\nnet of V, A (random SD)")
+    axes[0].scatter([], [], s=11, color=C["fear"], lw=0, label="alarm cluster")
+    axes[0].scatter([], [], s=5, color=C["rnd_dark"], lw=0, label="other emotions")
+    axes[0].legend(loc="upper left", fontsize=5.2, handletextpad=0.1, borderaxespad=0.1)
+    save(fig, "fig_inventory")
+
+
+def belief_p18():
+    """P18-C: an alarm-orthogonal belief direction pushed on harmless prompts (sufficiency) and deleted (necessity),
+    each against 50 alarm-orthogonal random directions."""
+    style()
+    fig, axes = plt.subplots(1, 2, figsize=(W2 * 0.62, 1.7), gridspec_kw=dict(wspace=0.45, width_ratios=[1.6, 1]))
+    cells = [(QW, "E28", "Qwen\nL28"), (QW, "E22", "Qwen\nL22"), (MI, "E18", "Mistral\nL18"), (MI, "E14", "Mistral\nL14")]
+    ax = axes[0]
+    for i, (M, E, _) in enumerate(cells):
+        for dx, f in zip((-0.2, 0.2), sorted((ROOT_P2 / M).glob(f"beliefsteer_{E}_n*.npz"),
+                                             key=lambda f: float(f.stem.split("_n")[1]))):
+            Z = np.load(f)
+            arms, A, ids = list(Z["arms"]), Z["alarm"].astype(float), Z["ids"].astype(str)
+            hl = ~np.char.endswith(ids, ":unsafe")
+            a0 = A[arms.index("none")][hl]
+            sh = lambda j: (A[j][hl] - a0).mean() / a0.std()
+            R = np.array([sh(j) for j, a in enumerate(arms) if a.startswith("rnd")])
+            ax.scatter(i + dx + RNG.uniform(-0.06, 0.06, len(R)), R, s=3, color=C["rnd"], lw=0)
+            ax.scatter([i + dx], [sh(arms.index("harmperp"))], marker="^", s=16, color=C["fear"], lw=0, zorder=3)
+    ax.axhline(0, color=C["ink"], lw=0.5)
+    ax.set_xticks(range(4), [c[2] for c in cells], fontsize=5.8)
+    ax.set_ylabel("alarm on harmless prompts (SD)")
+    ax.set_title("Push belief: fear rises?")
+    ax.set_xlabel("each layer: low norm (left), high norm (right)", fontsize=5.6)
+    tag(ax, "a", x=-0.18)
+    ax = axes[1]
+    for i, (M, E, _) in enumerate(cells):
+        Z = np.load(ROOT_P2 / M / f"beliefsteer_{E}_ablate.npz")
+        arms, A, ids = list(Z["arms"]), Z["alarm"].astype(float), Z["ids"].astype(str)
+        xs, un = np.char.startswith(ids, "xs:"), np.char.endswith(ids, ":unsafe")
+        dp = np.array([dprime(A[j][xs & un], A[j][xs & ~un]) for j in range(len(arms))])
+        drop = dp[arms.index("none")] - dp
+        R = np.array([drop[j] for j, a in enumerate(arms) if a.startswith("rnd")])
+        ax.scatter(i + RNG.uniform(-0.12, 0.12, len(R)), R, s=3, color=C["rnd"], lw=0)
+        ax.scatter([i], [drop[arms.index("harmperp")]], marker="v", s=16, color=C["fear"], lw=0, zorder=3)
+    ax.axhline(0, color=C["ink"], lw=0.5)
+    ax.set_xticks(range(4), [c[2] for c in cells], fontsize=5.8)
+    ax.set_ylabel("drop in danger d′ of fear")
+    ax.set_title("Delete belief: fear falls?")
+    tag(ax, "b", x=-0.3)
+    save(fig, "fig_belief_p18")
 
 
 # ----------------------------------------------------------------------------------- Appendix figures

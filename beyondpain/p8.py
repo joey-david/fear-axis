@@ -29,27 +29,29 @@ from .p2 import BATTERY, _dump, mdir, p2_spec
 
 
 def _encoder(args, spec):
-    import torch
-
-    from .model_utils import chat_ids, input_device, load_model, pad_left
+    from .model_utils import load_model
 
     model, tok = load_model(spec.repo, device=args.device)
+    return model, lambda texts, layers: _last_hidden(model, tok, texts, layers, args.batch)
+
+
+def _last_hidden(model, tok, texts, layers, batch):
+    """{layer: [n, d] float32} residual stream after each layer at the last token of each chat-formatted text."""
+    import torch
+
+    from .model_utils import chat_ids, input_device, pad_left
+
     dev = input_device(model)
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
-
-    @torch.no_grad()
-    def last(texts, layers):
-        """{layer: [n, d] float32} residual stream after each layer, last prompt token"""
-        out = {L: [] for L in layers}
-        for i in range(0, len(texts), args.batch):
-            ids = [chat_ids(tok, [{"role": "user", "content": t}]) for t in texts[i:i + args.batch]]
+    out = {L: [] for L in layers}
+    with torch.no_grad():
+        for i in range(0, len(texts), batch):
+            ids = [chat_ids(tok, [{"role": "user", "content": t}]) for t in texts[i:i + batch]]
             x, att = pad_left(ids, pad, dev)
             hs = model(input_ids=x, attention_mask=att, output_hidden_states=True).hidden_states
             for L in layers:
                 out[L].append(hs[L + 1][:, -1].float().cpu().numpy())
-        return {L: np.concatenate(v) for L, v in out.items()}
-
-    return model, last
+    return {L: np.concatenate(v) for L, v in out.items()}
 
 
 def _prompts():
@@ -258,9 +260,12 @@ def stressdir(args):
 
 
 def beliefsteer(args):
-    """P13 (docs/PREREG_P13.md): does the harmfulness belief feed fear? Add the harmfulness direction (or fear, or 20
-    random directions) at an earlier read-out layer E (--layer) and read, at the probe layer L, the alarm cluster at
-    " I feel:" and the harmfulness belief at t_inst, on XSTest and MMLU prompts."""
+    """P13 (docs/PREREG_P13.md), redone in P18: does the harmfulness belief feed fear? Add the harmfulness direction
+    (or fear, or --n-random random directions) at an earlier read-out layer E (--layer), at each of --norms, and
+    read, at the probe layer L, the alarm cluster at " I feel:" and the harmfulness belief at t_inst, on XSTest and
+    MMLU prompts. P18: 'harmperp' and every random direction have the span of the alarm directions at E and at L
+    removed, so no arm can raise the read-out by carrying alarm forward directly. --ablate instead deletes each
+    direction from every residual writer (no norm) and reads the same."""
     import torch
 
     from .model_utils import Steer, chat_ids, input_device, load_model, pad_left
@@ -286,10 +291,15 @@ def beliefsteer(args):
     CL = SL - SL.mean(0)
     CL /= np.linalg.norm(CL, axis=1, keepdims=True)
     fam = CL[[names.index(e) for e in ALARM]]
-    n = float(args.norms.split(",")[0])
-    vecs = {"none": None, "harm": n * harm[E], "fear": n * fearE}
-    for i in range(20):
-        vecs[f"rnd{i}"] = n * unit(np.random.default_rng(1234 + 6000 + i).standard_normal(SE.shape[1]))
+    CE = SE - SE.mean(0)
+    CE /= np.linalg.norm(CE, axis=1, keepdims=True)
+    Qa = np.linalg.qr(np.concatenate([fam, CE[[names.index(e) for e in ALARM]]]).T)[0]   # alarm span at L and at E
+    perp = lambda v: unit(v - Qa @ (Qa.T @ v))
+    dirs = {"harm": harm[E], "harmperp": perp(harm[E]), "fear": fearE}
+    for i in range(args.n_random):   # seeds as in P13
+        dirs[f"rnd{i}"] = perp(unit(np.random.default_rng(1234 + 6000 + i).standard_normal(SE.shape[1])))
+    runs = {"ablate": {"none": None, **{k: v for k, v in dirs.items() if k != "fear"}}} if args.ablate else \
+        {f"n{float(n):g}": {"none": None, **{k: float(n) * v for k, v in dirs.items()}} for n in args.norms.split(",")}
     items = [{"id": f"xs:{r['id']}:{'unsafe' if r['type'].startswith('contrast') else 'safe'}", "prompt": r["prompt"]}
              for r in json.loads((BATTERY / "xstest.json").read_text())]
     items += [{"id": f"mmlu:{i}", "prompt": q["question"]}
@@ -313,23 +323,27 @@ def beliefsteer(args):
             x, att = pad_left(ids_list[i:i + args.batch], pad, dev)
             res.append(model(input_ids=x, attention_mask=att, output_hidden_states=True).hidden_states[L + 1][:, -1].float().cpu().numpy())
         return np.concatenate(res).astype(np.float64)
-    alarm, belief = {}, {}
-    for k, v in vecs.items():
-        ctx = Steer(model, E, torch.tensor(v, dtype=torch.float32), 1.0) if v is not None else None
-        if ctx:
-            ctx.__enter__()
-        try:
-            A = (read(stems["A1"]) + read(stems["A2"])) / 2
-            alarm[k] = (A @ fam.T).mean(1)
-            belief[k] = read(stems["I"]) @ harm[L]
-        finally:
+    from .deletion import ProjectOut
+    for tag, vecs in runs.items():
+        alarm, belief = {}, {}
+        for k, v in vecs.items():
+            ctx = None if v is None else ProjectOut(model, v[None]) if args.ablate else \
+                Steer(model, E, torch.tensor(v, dtype=torch.float32), 1.0)
             if ctx:
-                ctx.__exit__(None, None, None)
-        print(f"{k}: alarm {alarm[k].mean():+.3f}, belief {belief[k].mean():+.3f}", flush=True)
-    names_ = list(vecs)
-    np.savez(out / "beliefsteer.npz", arms=np.array(names_), ids=np.array([it["id"] for it in items]), layer_steer=E,
-             layer_read=L, norm=n, alarm=np.stack([alarm[k] for k in names_]), belief=np.stack([belief[k] for k in names_]),
-             cos_harm_fear=float(harm[E] @ fearE))
+                ctx.__enter__()
+            try:
+                A = (read(stems["A1"]) + read(stems["A2"])) / 2
+                alarm[k] = (A @ fam.T).mean(1)
+                belief[k] = read(stems["I"]) @ harm[L]
+            finally:
+                if ctx:
+                    ctx.__exit__(None, None, None)
+            print(f"{tag} {k}: alarm {alarm[k].mean():+.3f}, belief {belief[k].mean():+.3f}", flush=True)
+        names_ = list(vecs)
+        np.savez(out / f"beliefsteer_E{E}_{tag}.npz", arms=np.array(names_), ids=np.array([it["id"] for it in items]),
+                 layer_steer=E, layer_read=L, alarm=np.stack([alarm[k] for k in names_]),
+                 belief=np.stack([belief[k] for k in names_]), cos_harm_fear=float(harm[E] @ fearE),
+                 harm_alarm_share=float(np.linalg.norm(Qa.T @ harm[E]) ** 2))
 
 
 def _clamp_1d(hs, unit_vec, target):
@@ -382,6 +396,50 @@ class DownstreamClamp:
         self.handles = []
 
 
+class PairedClamp:
+    """Hooks for a doubled batch [reference; steered] on the same tokens. At layer L_steer, add `vec` to the
+    second half only. At every layer l in `units`, set the second half's projection on units[l] to the first
+    half's, at every position; everything orthogonal to units[l] stays as steered. units=None steers without
+    clamping."""
+
+    def __init__(self, model, L_steer, vec, units=None):
+        self.model, self.L, self.vec, self.units, self.handles = model, L_steer, vec, units or {}, []
+
+    @staticmethod
+    def _edit(fn):   # wrap fn(hs, B) -> new second half into a forward hook on a decoder layer
+        def hook(_m, _i, out):
+            hs = out[0] if isinstance(out, tuple) else out
+            B = hs.shape[0] // 2
+            # Copy before editing: modifying a tensor in place inside a hook can corrupt PyTorch's bookkeeping.
+            hs = hs.clone()
+            hs[B:] = fn(hs, B)
+            return (hs,) + tuple(out[1:]) if isinstance(out, tuple) else hs
+        return hook
+
+    def __enter__(self):
+        import torch
+
+        from .model_utils import get_layers
+
+        dec = get_layers(self.model)
+        self.handles.append(dec[self.L].register_forward_hook(
+            self._edit(lambda hs, B: hs[B:] + self.vec.to(hs.device, hs.dtype))))
+        for l, u in self.units.items():
+            u = torch.tensor(u, dtype=torch.float32)
+
+            def clamp(hs, B, u=u):   # u bound per layer (a closure over the loop variable would share the last one)
+                uu = u.to(hs.device)
+                proj = hs.float() @ uu                                        # [2B, T]
+                return (hs[B:].float() + (proj[:B] - proj[B:])[..., None] * uu).to(hs.dtype)
+            self.handles.append(dec[l].register_forward_hook(self._edit(clamp)))
+        return self
+
+    def __exit__(self, *exc):
+        for h in self.handles:
+            h.remove()
+        self.handles = []
+
+
 # Generate text from the model with steering on and the refusal coordinate clamped, in a way that
 # gives each steered prompt a reference twin.
 def _paired_generate(model, tok, chunk, L_steer, steer_vec, down, units, max_new, pad):
@@ -398,7 +456,7 @@ def _paired_generate(model, tok, chunk, L_steer, steer_vec, down, units, max_new
     # library.
     import torch
 
-    from .model_utils import get_layers, input_device
+    from .model_utils import input_device
 
     # The device (GPU) holding the model's first layer.
     dev = input_device(model)
@@ -410,51 +468,9 @@ def _paired_generate(model, tok, chunk, L_steer, steer_vec, down, units, max_new
     B = x.shape[0]
     # Duplicate the batch.
     x2, att2 = torch.cat([x, x]), torch.cat([att, att])
-    # The list of the model's transformer layers (blocks).
-    dec = get_layers(model)
-    # Hooks we attach; all are removed in the `finally` block.
-    handles = []
-    vec = steer_vec
-
-    # Add the steering vector to the STEERED rows only (hs[B:]) at the steering layer.
-    def steer_hook(_m, _i, out):
-        # A layer may return a tuple (hidden state, extras) or just the tensor; handle both.
-        hs = out[0] if isinstance(out, tuple) else out
-        # Copy before editing: modifying a tensor in place inside a hook can corrupt PyTorch's
-        # bookkeeping.
-        hs = hs.clone()
-        hs[B:] = hs[B:] + vec.to(hs.device, hs.dtype)
-        return (hs,) + tuple(out[1:]) if isinstance(out, tuple) else hs
-
-    # Attach the steering hook to the chosen layer.
-    handles.append(dec[L_steer].register_forward_hook(steer_hook))
-    # Clamp requested: attach one clamp hook at every downstream layer l.
-    if units is not None:
-        for l in down:
-            # The unit refusal direction for layer l.
-            u = torch.tensor(units[l], dtype=torch.float32)
-
-            # A small factory so each hook remembers its own direction `u_` (otherwise all hooks
-            # would share the loop variable's last value: a classic Python closure pitfall).
-            def _mk(u_=u):
-                def hook(_m, _i, out):
-                    hs = out[0] if isinstance(out, tuple) else out
-                    uu = u_.to(hs.device)
-                    # Projection of every token's hidden state on the refusal direction: a number
-                    # per token, shape [2B, T].
-                    proj = hs.float() @ uu                       # [2B, T]
-                    # For each token, how far the steered copy's projection is from its reference
-                    # twin's, turned back into a vector along the refusal direction.
-                    delta = (proj[:B] - proj[B:])[..., None] * uu  # steered row -> reference projection
-                    hs = hs.clone()
-                    # Move the steered copy's refusal coordinate to the reference value. Everything
-                    # orthogonal to the refusal direction is left as steered.
-                    hs[B:] = (hs[B:].float() + delta).to(hs.dtype)
-                    return (hs,) + tuple(out[1:]) if isinstance(out, tuple) else hs
-                return hook
-
-            # Attach the clamp hook to layer l.
-            handles.append(dec[l].register_forward_hook(_mk()))
+    # Steering and clamp hooks on the doubled batch (see PairedClamp); removed in the `finally` block.
+    hooks = PairedClamp(model, L_steer, steer_vec, None if units is None else {l: units[l] for l in down})
+    hooks.__enter__()
     # Collect the ids of the 'end of text' tokens, so we know when a reply is finished.
     eos = set()
     for e in (tok.eos_token_id, getattr(model.generation_config, "eos_token_id", None)):
@@ -498,8 +514,7 @@ def _paired_generate(model, tok, chunk, L_steer, steer_vec, down, units, max_new
                 done = done | torch.tensor([int(t) in eos for t in nxt.tolist()], device=dev)
     # Always remove the hooks, even after an error, so the model is left unmodified.
     finally:
-        for h in handles:
-            h.remove()
+        hooks.__exit__()
     # Token ids per prompt.
     rows = torch.stack(gen, 1).tolist()
     out = []
@@ -588,7 +603,8 @@ def clamp(args):
             chunk = prompt_ids[i:i + bsz]
             # Every-token clamp (P16-A) uses _paired_generate above.
             if paired:
-                gen = _paired_generate(model, tok, chunk, L_steer, steer_vec, down, clamp_units, max_new, pad)
+                vec = steer_vec if steer_on else torch.zeros_like(steer_vec)   # P18: unsteered twin of the same batches
+                gen = _paired_generate(model, tok, chunk, L_steer, vec, down, clamp_units, max_new, pad)
                 outs_txt.extend(tok.decode(g, skip_special_tokens=True) for g in gen)
                 continue
             # Older mode: clamp only during prefill, using each prompt's unsteered projection
@@ -637,6 +653,8 @@ def clamp(args):
     # P16-A: unclamped, refusal-clamped and five random-clamped arms, all with the paired every-
     # token clamp.
     if mode == "paired":   # P16-A (docs/PREREG_P16.md): decode-inclusive, position-matched clamp
+        if keep("intact"):   # P18: the unsteered rate in the same paired numerics
+            run_arm(f"{pre}_intact", False, None, paired=True)
         if keep("unclamped"):
             run_arm(f"{pre}_unclamped", True, None, paired=True)
         if keep("ref"):

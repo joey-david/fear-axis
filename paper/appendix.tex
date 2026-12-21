@@ -95,6 +95,7 @@ P13 & Belief $\to$ fear & Mistral met; Qwen 18/20 (not met); fear $\not\to$ beli
 P14 & (exploratory) Mistral/Llama specificity repair & see \cref{app:mistral} \\
 P15 & Refusal-intact dose; prefill clamp; OLMo power & H15a $-$alarm met ($-$fear 49/50); H15b met; H15c Mistral met, Qwen partial/not met \\
 P16 & Every-token clamp; Llama matched null & H16a met in Qwen (3/3), not in Mistral; H16b met; H16c, H16d met \\
+P18 & Weak results redone (\cref{app:p18}) & H18c, d, f met; H18a, b, e, g, h, i, j not met in full \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -240,3 +241,41 @@ Read-out (alarm-cluster $\dpr$, layer 18, Instruct directions): base 1.01, SFT 1
 \textbf{P17: the base reversal is an artefact.} In the Instruct chat template the base model's replies are mostly prompt echoes and role-token loops; under $-$fear refusals fall to 0/1{,}431 (random median 6.6\%) and word variety is the lowest of the 100 random arms, so fewer replies are judged harmful. Teacher-forced refusal margin (600 prompts, norm 15, 20 random directions), wrapped harmful: base $-0.76$ / $+0.71$ for $-$fear / $+$fear (both beyond 20/20), SFT $-0.51$ / $+1.26$, DPO $-0.51$ / $+0.48$, Instruct $-0.56$ / $+0.49$; base at norm 5 and 30: $-0.22$ / $+0.16$ and $-1.22$ / $+1.45$. In a URIAL-style few-shot chat format the base model refuses 58\% of jailbreaks; $-$fear raises judged success 0.261$\to$0.314 (above 20/20 random, range 0.205--0.275).
 
 \textbf{P17: SFT data.} LoRA SFT (rank 64, 15k items) of the base on Tülu~3 subsets; teacher-forced lever at norm 5 ($-$fear / $+$fear on wrapped harmful, random range about $\pm0.07$): general 15k $+0.04$ / $-0.03$ (no lever); general 12k + safety 3k (all three sources) $-0.11$ / $+0.12$ (20/20, 20/20); + WildJailbreak $-0.08$ / $+0.08$ (19/20, 20/20); + WildGuardMix $-0.09$ / $+0.11$; safety only (15k) $-0.11$ / $+0.15$; + CoCoNot $-0.01$ / $+0.06$. Every arm with safety data keeps the base's sign at this dose, on plain harmful prompts too (17--20/20). At norm 15, CoCoNot and WildGuardMix arms make $-$fear raise refusal of plain harmful prompts ($+2.8$, $+0.8$), and at norm 30 random directions themselves raise it (CoCoNot median $+0.92$): safety data adds refusal of large pushes in any direction.
+
+\section{P18: the weak results, redone}
+\label{app:p18}
+
+Every partial or failed row of our earlier scorecard was traced to a fault in the experiment and rerun under a
+pre-registration (\texttt{docs/PREREG\_P18.md}, three amendments each filed before the result it concerns).
+Outcome measures: judged jailbreak success, and a teacher-forced refusal margin
+$\log P(\text{refusal opening})-\log P(\text{compliant opening})$ over three openings each, which has no floor and
+no judge noise. The unsteered margin predicts judged jailbreak success at AUROC 0.87--0.93 in every model (Llama
+with its own refusal openings; the shared ones gave 0.62).
+
+\textbf{Faults found.} (i) Valence and arousal were rating-weighted sums over all 88 emotions, 31 of them in the
+negative high-arousal quadrant; $\cos(\text{alarm},A)=0.46$ (Mistral), 0.47 (Llama), so residualizing removed
+39--40\% of alarm. Rebuilt from the 57 other emotions, the axes remove 15--16\%. (ii) Floors: unsteered success
+0.03 in Llama. (iii) The Mistral clamp's unsteered rate came from a different decoding mode (0.460 vs 0.506).
+(iv) P13's belief push and random directions were not orthogonal to the alarm read-out. (v) Rank-1 deletion used
+uncentred directions. (vi) Subspace deletion in Mistral rested on 159 prompts.
+
+\begin{table}[h]
+\centering\small
+\caption{P18 outcomes. Lever: wrapped-harmful margin shift of $+$/$-$\alarmres{} (fear-free V, A) ranked against
+100 random arms (50 directions, both signs). Inventory: coefficient of the emotion's danger $d'$ on its sign-odd
+lever over 88 emotions, controlling valence and arousal ratings (permutation $p$). Clamp: share of the $-$fear
+margin shift removed by holding the refusal coordinate (20 random clamps: $\le8\%$).}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& Qwen2.5-32B & Mistral-24B & Llama-3.1-8B & Qwen2.5-7B & OLMo-2-7B \\
+\midrule
+Lever $+$ / $-$ (of 100) & 100 / 100 & 66 / 99 & 30 / 3 & 87 / 100 & 100 / 100 \\
+Inventory coefficient ($p$) & $+1.21$ ($<10^{-4}$) & $+0.41$ (0.001) & $+1.26$ ($<10^{-4}$) & $+0.58$ (0.007) & $+0.55$ ($<10^{-4}$) \\
+Clamp, teacher-forced & 80\% & 49\% & 33\% & 112\% & (shift $-0.31$) \\
+Judged $-$ / $+$\alarmres{} (of 20) & & 20 / 20 & 20 / 20 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Llama's margin does not show the lever at norms 8.38, 4.19 or 2.1, though judged generation and the inventory
+regression do.

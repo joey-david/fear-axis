@@ -455,6 +455,11 @@ def steerset(args):
         }
         for e in ("sad", "angry", "ashamed", "lonely"):
             dirs[f"p14_{e}res"] = _res(Cc[names.index(e)])
+    elif args.steer_set == "h":   # P18: alarm_res and controls with V, A built outside the fear quadrant
+        from .p18 import CONTROLS, _random, directions
+        d = directions(S, names)
+        dirs = {f"p18_{k}": d[k] for k in ["alarmresq", "Vq", "Aq", "calmresq"] + [f"{e}resq" for e in CONTROLS]}
+        dirs.update({f"p18_{k}": v for k, v in _random(S.shape[1], args.n_random).items()})   # a same-run null
     else:
         dirs = {"protect": protect, "joy": joy, "guilty": unit(S[names.index("guilty")]), "afraid": afraid}
         for i in range(2):
@@ -496,7 +501,7 @@ def steerset(args):
     cos = {f"{a}~{b}": float(dirs[a] @ dirs[b]) for a in dirs for b in dirs if a < b} if len(dirs) < 20 else {}
     layers = {k: L for k in vecs} if pre else {}
     calibs = {f"L{L}_x{args.norm_scale:g}": calib} if calib is not None else {}
-    if args.steer_set in ("b", "c", "d", "e", "f", "g") and (out / "steerset.npz").exists():   # add to earlier vectors
+    if args.steer_set in ("b", "c", "d", "e", "f", "g", "h") and (out / "steerset.npz").exists():   # add to earlier vectors
         old_v = dict(np.load(out / "steerset.npz"))
         old_j = json.loads((out / "steerset.json").read_text())
         vecs, kls, cos = {**old_v, **vecs}, {**old_j["kl"], **kls}, {**old_j["cos"], **cos}
@@ -1566,7 +1571,8 @@ def main(argv=None):
     ap.add_argument("stage", choices=["extract", "extra", "sweep", "steerdose", "steerset", "clusters", "refusal",
                                       "fearprobe", "jbprobe", "alarm", "vaccine", "calmsearch", "rank1", "battery", "judge", "analyze",
                                       "readnull", "mediate", "readprobe", "compact", "stressdir", "beliefsteer", "clamp", "logitdiag",
-                                      "tflever", "bridge", "sft", "tokread", "knockout", "tie", "respread"])
+                                      "tflever", "bridge", "sft", "tokread", "knockout", "tie", "respread",
+                                      "levermap", "tfclamp", "tfdelete"])
     ap.add_argument("--model", default="Qwen_2.5_32B_instruct")
     ap.add_argument("--arm", default="intact", help="one arm, or a comma list run one after another")
     ap.add_argument("--only", default="", help="battery: comma list of equiv,mc,report,capability,coding,agentic,"
@@ -1605,8 +1611,8 @@ def main(argv=None):
     ap.add_argument("--directions-from", default="", help="fearprobe: read this model's emotion directions")
     ap.add_argument("--calib-kl", type=float, default=0.0,
                     help="steerset: set the shared norm so random directions reach this KL (cross-model dose matching)")
-    ap.add_argument("--steer-set", default="a", choices=["a", "b", "c", "d", "e", "f", "g"],
-                    help="steerset: E1 (a), E1b (b), E1c (c), P5 J2 (d), P11 G1 (e), P12 (f), P14 alarm_res (g)")
+    ap.add_argument("--steer-set", default="a", choices=["a", "b", "c", "d", "e", "f", "g", "h"],
+                    help="steerset: E1 (a), E1b (b), E1c (c), P5 J2 (d), P11 G1 (e), P12 (f), P14 alarm_res (g), P18 (h)")
     ap.add_argument("--cluster-rank", type=int, default=40, help="clusters: rank of each cluster deletion")
     ap.add_argument("--no-whiten", dest="whiten", action="store_false",
                     help="extract: plain PCA bases instead of the covariance-generalized ones")
@@ -1628,7 +1634,14 @@ def main(argv=None):
     ap.add_argument("--mix", default="", help="sft: subset spec, e.g. general:12000,wildguard:3000")
     ap.add_argument("--lr", type=float, default=2e-4, help="sft: LoRA learning rate")
     ap.add_argument("--max-len", type=int, default=1024, help="sft: tokens per example")
+    ap.add_argument("--chunk", default="0/1", help="levermap, tfdelete: run arms i, i+n, ... of 'i/n'")
+    ap.add_argument("--steer-arms", default="fear_m,alarmresq_m,fear_p", help="tfclamp: p18 directions with sign")
+    ap.add_argument("--del-set", default="rank1", choices=["rank1", "subspace"], help="tfdelete: which deletions")
+    ap.add_argument("--ablate", action="store_true", help="beliefsteer: delete each direction instead of adding it")
     args = ap.parse_args(argv)
+    if args.stage in ("levermap", "tfclamp", "tfdelete"):   # P18
+        from . import p18
+        return getattr(p18, args.stage)(args)
     if args.stage in ("tflever", "bridge", "sft", "tokread", "knockout", "tie", "respread"):   # P17
         from . import p17
         return getattr(p17, args.stage)(args)
